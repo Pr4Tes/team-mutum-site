@@ -27,6 +27,8 @@ function matchesTable(id, headings, rows) {
   table.append(head,body);container.append(table);
 }
 const demoMetrics = {
+  he_damage: ['Dano de HE', 'Dano à vida dos adversários causado por granadas HE.'],
+  hs_pct: ['Porcentagem de HS', 'Abates com headshot divididos pelos abates contra adversários nas demos.'],
   grenade_damage: ['Dano de granadas', 'Dano à vida dos inimigos, incluindo HE e fogo de Molotov ou incendiária.'],
   enemy_flashes: ['Inimigos cegados', 'Ocorrências de cegamento em adversários. Uma flash pode cegar vários.'],
   flash_assists: ['Assistências de flash', 'Assistências de cegamento registradas pela Valve.'],
@@ -52,11 +54,13 @@ function renderDemoRankings(rows,names) {
   const key=control.value;
   const totals=new Map();
   for (const row of demos) {
-    const total=totals.get(row.steam_id)??{value:0,rounds:0,count:0};
+    const total=totals.get(row.steam_id)??{value:0,rounds:0,count:0,kills:0};
     const value=key==='impact'?row.first_kills+row.multi_kill_rounds+row.flash_assists:
+      key==='hs_pct'?(row.headshot_kills??0):
       key==='shotguns'?shotguns.reduce((sum,w)=>sum+(row.weapon_kills[w]??0),0):
       key.startsWith('weapon:')?(row.weapon_kills[key.slice(7)]??0):row[key];
     total.value+=value;
+    total.kills+=row.demo_kills??0;
     total.rounds+=row.rounds;
     total.count++;
     totals.set(row.steam_id,total);
@@ -64,9 +68,31 @@ function renderDemoRankings(rows,names) {
   const covered=new Set(demos.map(r=>r.match_id)).size;
   const explain=demoMetrics[key]?.[1]??'Abates contra adversários registrados na demo.';
   $('demo-summary').textContent=covered?explain+' Cobertura: '+covered+' partida(s) com demo neste recorte.':'Nenhuma demo analisada neste recorte.';
-  const ranking=[...totals].map(([id,t])=>[names.get(id),t.count,t.rounds,key==='impact'?24*t.value/t.rounds:t.value]);
-  ranking.sort((a,b)=>b[3]-a[3]||a[0].localeCompare(b[0],'pt-BR'));
-  matchesTable('demo-ranking',['Jogador','Partidas','Rodadas','Valor'],ranking.map(row=>key==='impact'?[...row.slice(0,3),num(row[3])]:row));
+  const ranking=[...totals].map(([id,t])=>[names.get(id),t.count,t.rounds,
+    key==='impact'?24*t.value/t.rounds:key==='hs_pct'?(t.kills?100*t.value/t.kills:null):t.value]);
+  ranking.sort((a,b)=>(b[3]??-1)-(a[3]??-1)||a[0].localeCompare(b[0],'pt-BR'));
+  matchesTable('demo-ranking',['Jogador','Partidas','Rodadas','Valor'],ranking.map(([name,count,rounds,value])=>
+    [name,count,rounds,key==='impact'?num(value):key==='hs_pct'&&value!==null?num(value)+'%':value]));
+}
+function renderDemoDetails(rows,names,formatDate,player) {
+  const selected=new Set(rows.map(row=>row.match_id).filter(Boolean));
+  const matches=matchRows.filter(row=>selected.has(row.match_id)&&row.demo_match);
+  const teamRows=matches.filter(row=>row.demo_match.team_flashes);
+  const totals=teamRows.reduce((total,row)=>{
+    total.allies+=row.demo_match.team_flashes.allies;
+    total.opponents+=row.demo_match.team_flashes.opponents;
+    return total;
+  },{allies:0,opponents:0});
+  $('demo-team-summary').textContent=teamRows.length
+    ? 'Equipe de '+names.get(teamRows[0].steam_id)+': '+totals.allies+' cegamentos. Adversários: '+totals.opponents+'. Inclui todos os jogadores das duas equipes.'
+    : 'Nenhuma demo com dados por equipe neste recorte.';
+  const matchLabel=row=>[formatDate(row.data),row.mapa,row.placar];
+  matchesTable('demo-teams',['Data','Mapa','Placar','Equipe de referência','Cegamentos da equipe','Cegamentos dos adversários'],
+    teamRows.map(row=>[...matchLabel(row),names.get(row.steam_id),row.demo_match.team_flashes.allies,row.demo_match.team_flashes.opponents]));
+  matchesTable('demo-openings',['Data','Mapa','Placar','Rodada','Primeiro abate','Vítima','Arma'],
+    matches.flatMap(row=>row.demo_match.openings.filter(event=>!player||event.attacker===player)
+      .map(event=>[...matchLabel(row),event.round,names.get(event.attacker)??'Fora do elenco',
+        names.get(event.victim)??'Fora do elenco',weaponNames[event.weapon]??event.weapon.toUpperCase()])));
 }
 function renderMatches() {
   const range=matchWindow($('match-period').value), mode=$('match-mode').value, sid=$('match-player').value;
@@ -74,6 +100,7 @@ function renderMatches() {
   const names=new Map(list.map(p=>[p.steam_id,p.nome_oficial]));
   const filtered=matchRows.filter(r=>(!range||r.data>=range[0]&&r.data<=range[1])&&(!mode||r.modalidade===mode)&&(!sid||r.steam_id===sid));
   renderDemoRankings(filtered,names);
+  renderDemoDetails(filtered,names,formatDate,sid);
   const totals=new Map();
   const fields=['kills','deaths','assists','first_kills'];
   for(const r of filtered){

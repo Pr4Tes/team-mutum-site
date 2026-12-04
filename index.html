@@ -34,7 +34,9 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <div class="scroll" id="match-ranking"></div><details><summary>Rankings das demos Valve</summary>
 <label for="demo-stat">Estatística</label> <select id="demo-stat"></select>
 <p id="demo-summary" class="muted" role="status"></p>
-<div class="scroll" id="demo-ranking"></div></details><details><summary>Ver partidas do recorte</summary><div class="scroll" id="match-rows"></div></details></section>
+<div class="scroll" id="demo-ranking"></div></details>
+<details><summary>Adversários cegados por equipe</summary><p id="demo-team-summary" class="muted"></p><div class="scroll" id="demo-teams"></div></details>
+<details><summary>Primeiro abate de cada rodada</summary><div class="scroll" id="demo-openings"></div></details><details><summary>Ver partidas do recorte</summary><div class="scroll" id="match-rows"></div></details></section>
 
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">OVR e posição geral dependem de cobertura nos oito atributos. A tabela mostra os dados publicados por jogador.</p><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todos</option><option value="matches">Com partidas coletadas</option><option value="notes">Com notas provisórias</option><option value="missing">Sem partidas coletadas</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR</th><th>K/D</th><th>Steam (h)</th><th>Confiança nas notas</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">

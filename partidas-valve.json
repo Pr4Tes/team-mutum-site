@@ -25,7 +25,132 @@
       "fiveseven": 1,
       "mp9": 1,
       "tec9": 2
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "mp9"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "awp"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 11,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "tec9"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        }
+      ],
+      "team_flashes": {
+        "allies": 30,
+        "opponents": 31
+      }
+    },
+    "he_damage": 68,
+    "headshot_kills": 7,
+    "demo_kills": 14
   },
   {
     "match_id": "3857651662189494287",
@@ -53,7 +178,10 @@
       "glock": 1,
       "hegrenade": 1,
       "m4a1": 1
-    }
+    },
+    "he_damage": 47,
+    "headshot_kills": 3,
+    "demo_kills": 5
   },
   {
     "match_id": "3857647049394618462",
@@ -83,7 +211,10 @@
       "mac10": 1,
       "tec9": 1,
       "usp_silencer": 2
-    }
+    },
+    "he_damage": 7,
+    "headshot_kills": 9,
+    "demo_kills": 21
   },
   {
     "match_id": "3857647049394618462",
@@ -113,7 +244,126 @@
       "galilar": 1,
       "m4a1_silencer": 2,
       "mac10": 1
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp9"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "mp9"
+        },
+        {
+          "round": 5,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "tec9"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "ak47"
+        },
+        {
+          "round": 7,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "awp"
+        },
+        {
+          "round": 9,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp7"
+        },
+        {
+          "round": 11,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "deagle"
+        },
+        {
+          "round": 13,
+          "attacker": "76561198025935378",
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198025935378",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 15,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 16,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "galilar"
+        },
+        {
+          "round": 18,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "awp"
+        }
+      ],
+      "team_flashes": {
+        "allies": 32,
+        "opponents": 34
+      }
+    },
+    "he_damage": 86,
+    "headshot_kills": 10,
+    "demo_kills": 18
   },
   {
     "match_id": "3857647049394618462",
@@ -141,7 +391,10 @@
       "m4a1": 2,
       "mp9": 1,
       "tec9": 1
-    }
+    },
+    "he_damage": 18,
+    "headshot_kills": 6,
+    "demo_kills": 12
   },
   {
     "match_id": "3857647049394618462",
@@ -170,7 +423,10 @@
       "m4a1": 2,
       "tec9": 1,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 24,
+    "headshot_kills": 6,
+    "demo_kills": 11
   },
   {
     "match_id": "3857647049394618462",
@@ -200,7 +456,10 @@
       "m4a1": 2,
       "m4a1_silencer": 1,
       "tec9": 2
-    }
+    },
+    "he_damage": 11,
+    "headshot_kills": 7,
+    "demo_kills": 15
   },
   {
     "match_id": "3857641268368638072",
@@ -230,7 +489,10 @@
       "m4a1": 5,
       "mac10": 2,
       "usp_silencer": 4
-    }
+    },
+    "he_damage": 125,
+    "headshot_kills": 14,
+    "demo_kills": 20
   },
   {
     "match_id": "3857641268368638072",
@@ -259,7 +521,10 @@
       "m4a1_silencer": 1,
       "tec9": 1,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 51,
+    "headshot_kills": 6,
+    "demo_kills": 16
   },
   {
     "match_id": "3857641268368638072",
@@ -292,7 +557,162 @@
       "mac10": 2,
       "tec9": 1,
       "xm1014": 1
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "galilar"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "inferno"
+        },
+        {
+          "round": 4,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 7,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "xm1014"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 9,
+          "attacker": "76561198025935378",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 10,
+          "attacker": "76561198025935378",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "ak47"
+        },
+        {
+          "round": 13,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "tec9"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 19,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "tec9"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "ak47"
+        },
+        {
+          "round": 21,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 22,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 23,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "awp"
+        },
+        {
+          "round": 24,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        }
+      ],
+      "team_flashes": {
+        "allies": 62,
+        "opponents": 57
+      }
+    },
+    "he_damage": 82,
+    "headshot_kills": 6,
+    "demo_kills": 19
   },
   {
     "match_id": "3857641268368638072",
@@ -319,7 +739,10 @@
       "famas": 1,
       "galilar": 3,
       "m4a1": 2
-    }
+    },
+    "he_damage": 0,
+    "headshot_kills": 1,
+    "demo_kills": 10
   },
   {
     "match_id": "3857641268368638072",
@@ -348,7 +771,10 @@
       "m4a1": 2,
       "p250": 2,
       "usp_silencer": 2
-    }
+    },
+    "he_damage": 174,
+    "headshot_kills": 4,
+    "demo_kills": 20
   },
   {
     "match_id": "3857635981263896692",
@@ -378,7 +804,144 @@
       "mac10": 1,
       "p250": 1,
       "tec9": 2
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "tec9"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "hkp2000"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "inferno"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "awp"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "awp"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "ak47"
+        },
+        {
+          "round": 13,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "fiveseven"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "p250"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "galilar"
+        },
+        {
+          "round": 16,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 17,
+          "attacker": "76561198025935378",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "galilar"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "deagle"
+        },
+        {
+          "round": 20,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 21,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "mac10"
+        }
+      ],
+      "team_flashes": {
+        "allies": 51,
+        "opponents": 51
+      }
+    },
+    "he_damage": 141,
+    "headshot_kills": 7,
+    "demo_kills": 21
   },
   {
     "match_id": "3857635981263896692",
@@ -410,7 +973,10 @@
       "p250": 1,
       "usp_silencer": 2,
       "xm1014": 1
-    }
+    },
+    "he_damage": 42,
+    "headshot_kills": 12,
+    "demo_kills": 19
   },
   {
     "match_id": "3857635981263896692",
@@ -438,7 +1004,10 @@
       "glock": 1,
       "m4a1": 3,
       "m4a1_silencer": 1
-    }
+    },
+    "he_damage": 221,
+    "headshot_kills": 3,
+    "demo_kills": 9
   },
   {
     "match_id": "3857635981263896692",
@@ -466,7 +1035,10 @@
       "mac10": 1,
       "ssg08": 1,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 182,
+    "headshot_kills": 2,
+    "demo_kills": 6
   },
   {
     "match_id": "3857635981263896692",
@@ -495,7 +1067,10 @@
       "inferno": 1,
       "m4a1_silencer": 2,
       "mp9": 1
-    }
+    },
+    "he_damage": 146,
+    "headshot_kills": 4,
+    "demo_kills": 10
   },
   {
     "match_id": "3857631626167058680",
@@ -524,7 +1099,10 @@
       "mac10": 1,
       "mp9": 1,
       "tec9": 1
-    }
+    },
+    "he_damage": 35,
+    "headshot_kills": 6,
+    "demo_kills": 15
   },
   {
     "match_id": "3857631626167058680",
@@ -554,7 +1132,138 @@
       "m4a1": 2,
       "mac10": 1,
       "mp9": 2
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "mp9"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "mp9"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 7,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "deagle"
+        },
+        {
+          "round": 8,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": "76561198025935378",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 10,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 11,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp9"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": "76561198840007881",
+          "weapon": "glock"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198840007881",
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 15,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 16,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 17,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "xm1014"
+        },
+        {
+          "round": 18,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "fiveseven"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "awp"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "awp"
+        }
+      ],
+      "team_flashes": {
+        "allies": 69,
+        "opponents": 17
+      }
+    },
+    "he_damage": 106,
+    "headshot_kills": 9,
+    "demo_kills": 16
   },
   {
     "match_id": "3857631626167058680",
@@ -582,7 +1291,10 @@
       "hegrenade": 2,
       "taser": 1,
       "xm1014": 3
-    }
+    },
+    "he_damage": 319,
+    "headshot_kills": 3,
+    "demo_kills": 14
   },
   {
     "match_id": "3857631626167058680",
@@ -609,7 +1321,10 @@
       "m4a1": 1,
       "m4a1_silencer": 3,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 0,
+    "headshot_kills": 5,
+    "demo_kills": 8
   },
   {
     "match_id": "3857631626167058680",
@@ -639,7 +1354,10 @@
       "mac10": 1,
       "mp9": 1,
       "tec9": 1
-    }
+    },
+    "he_damage": 140,
+    "headshot_kills": 7,
+    "demo_kills": 17
   },
   {
     "match_id": "3857625555230785753",
@@ -668,7 +1386,156 @@
       "m4a1": 2,
       "m4a1_silencer": 5,
       "p250": 1
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp9"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "xm1014"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 7,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "deagle"
+        },
+        {
+          "round": 10,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ssg08"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "awp"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 21,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 22,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 23,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "awp"
+        }
+      ],
+      "team_flashes": {
+        "allies": 65,
+        "opponents": 63
+      }
+    },
+    "he_damage": 10,
+    "headshot_kills": 7,
+    "demo_kills": 17
   },
   {
     "match_id": "3857625555230785753",
@@ -695,7 +1562,10 @@
       "awp": 7,
       "usp_silencer": 1,
       "xm1014": 1
-    }
+    },
+    "he_damage": 118,
+    "headshot_kills": 2,
+    "demo_kills": 11
   },
   {
     "match_id": "3857625555230785753",
@@ -723,7 +1593,10 @@
       "m4a1": 6,
       "m4a1_silencer": 2,
       "usp_silencer": 2
-    }
+    },
+    "he_damage": 170,
+    "headshot_kills": 5,
+    "demo_kills": 14
   },
   {
     "match_id": "3857461158915080216",
@@ -753,7 +1626,144 @@
       "m4a1_silencer": 1,
       "tec9": 1,
       "xm1014": 1
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": null,
+          "weapon": "p250"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "tec9"
+        },
+        {
+          "round": 5,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "deagle"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "tec9"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 8,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 10,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "famas"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "deagle"
+        },
+        {
+          "round": 21,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        }
+      ],
+      "team_flashes": {
+        "allies": 52,
+        "opponents": 50
+      }
+    },
+    "he_damage": 209,
+    "headshot_kills": 6,
+    "demo_kills": 15
   },
   {
     "match_id": "3857461158915080216",
@@ -780,7 +1790,10 @@
       "famas": 2,
       "m4a1_silencer": 1,
       "xm1014": 1
-    }
+    },
+    "he_damage": 37,
+    "headshot_kills": 5,
+    "demo_kills": 7
   },
   {
     "match_id": "3857461158915080216",
@@ -811,7 +1824,10 @@
       "mp9": 1,
       "p250": 1,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 101,
+    "headshot_kills": 4,
+    "demo_kills": 15
   },
   {
     "match_id": "3857456479548211388",
@@ -844,7 +1860,10 @@
       "mp9": 1,
       "tec9": 1,
       "usp_silencer": 1
-    }
+    },
+    "he_damage": 126,
+    "headshot_kills": 8,
+    "demo_kills": 19
   },
   {
     "match_id": "3857456479548211388",
@@ -873,7 +1892,144 @@
       "glock": 1,
       "m4a1": 5,
       "m4a1_silencer": 1
-    }
+    },
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "fiveseven"
+        },
+        {
+          "round": 2,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "deagle"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 4,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "inferno"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": null,
+          "weapon": "tec9"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": null,
+          "weapon": "p250"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "famas"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "elite"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp9"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 19,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 21,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "awp"
+        }
+      ],
+      "team_flashes": {
+        "allies": 54,
+        "opponents": 54
+      }
+    },
+    "he_damage": 62,
+    "headshot_kills": 7,
+    "demo_kills": 16
   },
   {
     "match_id": "3857456479548211388",
@@ -901,6 +2057,9 @@
       "galilar": 2,
       "m4a1": 1,
       "m4a1_silencer": 1
-    }
+    },
+    "he_damage": 65,
+    "headshot_kills": 2,
+    "demo_kills": 8
   }
 ]
