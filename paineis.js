@@ -12,9 +12,9 @@ function drawMatchSheet() {
     status.textContent=officialScores?'Nenhum placar completo no recorte.':'Carregando placares completos…';
     return;
   }
-  status.textContent='Placar oficial da Valve · '+score.score.join(' : ');
+  status.textContent='Placar oficial da Valve · '+score.score[score.own]+' : '+score.score[1-score.own];
   for (const i of [score.own,1-score.own]) {
-    const panel=node('section',undefined,'match-sheet-team');
+    const panel=node('section',undefined,'match-sheet-team match-sheet-team--'+(i===score.own?'own':'opponent'));
     const title=node('h4',i===score.own?'Equipe do Prates':'Equipe adversária');
     title.append(node('strong',String(score.score[i])));
     const box=node('div',undefined,'scroll');

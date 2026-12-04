@@ -24,23 +24,23 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=lateral-placar-1">
+<link rel="stylesheet" href="painel.css?v=preto-equipes-1">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
 body{--sidebar-current:var(--sidebar-wide)}
 body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 .site-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-current);z-index:10;
-  display:flex;flex-direction:column;gap:14px;padding:14px 10px;background:#171c16;border-right:1px solid #394436;overflow:auto}
+  display:flex;flex-direction:column;gap:14px;padding:14px 10px;background:#08090b;border-right:1px solid #292b31;overflow:auto}
 .site-content{margin-left:var(--sidebar-current);min-width:0}
-.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-bottom:12px;border-bottom:1px solid #394436}
-.site-brand{display:flex;align-items:center;gap:7px;color:#f0f4e9;font-weight:800;text-decoration:none;white-space:nowrap}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-bottom:12px;border-bottom:1px solid #292b31}
+.site-brand{display:flex;align-items:center;gap:7px;color:#f7f8fa;font-weight:800;text-decoration:none;white-space:nowrap}
 .site-brand img{object-fit:contain;mix-blend-mode:screen;clip-path:circle(48%);flex:none}
-.sidebar-toggle{display:grid;place-items:center;flex:none;width:29px;height:29px;padding:0;border:1px solid #495645;border-radius:6px;color:#c6d7c1;background:#20291e}
+.sidebar-toggle{display:grid;place-items:center;flex:none;width:29px;height:29px;padding:0;border:1px solid #3f424a;border-radius:6px;color:#c5c8d0;background:#16181d}
 .site-nav{display:grid;gap:5px}
-.site-nav a{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:7px;text-decoration:none;font-weight:650;color:#c0cabd;white-space:nowrap}
-.site-nav a:hover,.sidebar-toggle:hover{background:#263424;color:#e8f8da}
-.site-nav a[aria-current="page"]{background:#293923;border-color:#506b43;color:#c9f39b}
+.site-nav a{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:7px;text-decoration:none;font-weight:650;color:#c2c5cd;white-space:nowrap}
+.site-nav a:hover,.sidebar-toggle:hover{background:#181b20;color:#f7f8fa}
+.site-nav a[aria-current="page"]{background:#1b2119;border-color:#4a6140;color:#bbf58c}
 .site-nav svg,.sidebar-toggle svg{width:20px;height:20px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sidebar-toggle svg{width:16px;height:16px}
 .sidebar-compact .sidebar-top{flex-direction:column;gap:6px}
@@ -55,7 +55,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
   :root{--sidebar-icon:58px}
   .site-sidebar{padding-inline:7px}
   .site-content{margin-left:var(--sidebar-icon)}
-  .site-sidebar{box-shadow:2px 0 10px #080a0840}
+  .site-sidebar{box-shadow:2px 0 10px #00000080}
   .hero-main{grid-template-columns:minmax(0,1fr) minmax(72px,95px)}
   .hero h1{font-size:clamp(1.9rem,8vw,3.8rem)}
 }
@@ -236,7 +236,7 @@ setInterval(refreshPublishedStats, refreshInterval);
 </script>
 <script src="partidas.js?v=rating-valve-1"></script>
 <script src="jogadores.js?v=rating-valve-1"></script>
-<script src="paineis.js?v=rating-valve-1"></script>
+<script src="paineis.js?v=preto-equipes-1"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
