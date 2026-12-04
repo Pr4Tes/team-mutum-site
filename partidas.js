@@ -219,6 +219,7 @@ function renderMatches() {
   const filtered=matchRows.filter(r=>(!range||r.data>=range[0]&&r.data<=range[1])&&(!mode||r.modalidade===mode)&&(!sid||r.steam_id===sid));
   renderDemoRankings(filtered,names);
   renderDemoDetails(filtered,names,formatDate,sid);
+  if (typeof renderMatchSheet==='function') renderMatchSheet(filtered);
   const totals=new Map();
   const fields=['kills','deaths','assists','first_kills'];
   for(const r of filtered){

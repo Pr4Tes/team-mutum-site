@@ -118,6 +118,7 @@ function renderPlayerHub() {
   [...$('player-match-table').querySelectorAll('tbody tr')].forEach((tr,i)=>{
     tr.cells[4].append(premierBadge(rows[i].modalidade==='Premier'?rows[i].rating_partida:null));
   });
+  if (typeof renderPlayerTrend==='function') renderPlayerTrend(rows);
   if (!rows.length) $('player-match-table').append(node('p',matchLoaded?'Nenhuma partida para exibir.':'Carregando partidas…','muted'));
 }
 

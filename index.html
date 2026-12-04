@@ -24,16 +24,59 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=paginas-2">
+<link rel="stylesheet" href="painel.css?v=lateral-placar-1">
+<style>
+:root{--sidebar-wide:220px;--sidebar-icon:68px}
+[hidden]{display:none!important}
+body{--sidebar-current:var(--sidebar-wide)}
+body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
+.site-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-current);z-index:10;
+  display:flex;flex-direction:column;gap:14px;padding:14px 10px;background:#171c16;border-right:1px solid #394436;overflow:auto}
+.site-content{margin-left:var(--sidebar-current);min-width:0}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-bottom:12px;border-bottom:1px solid #394436}
+.site-brand{display:flex;align-items:center;gap:7px;color:#f0f4e9;font-weight:800;text-decoration:none;white-space:nowrap}
+.site-brand img{object-fit:contain;mix-blend-mode:screen;clip-path:circle(48%);flex:none}
+.sidebar-toggle{display:grid;place-items:center;flex:none;width:29px;height:29px;padding:0;border:1px solid #495645;border-radius:6px;color:#c6d7c1;background:#20291e}
+.site-nav{display:grid;gap:5px}
+.site-nav a{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:7px;text-decoration:none;font-weight:650;color:#c0cabd;white-space:nowrap}
+.site-nav a:hover,.sidebar-toggle:hover{background:#263424;color:#e8f8da}
+.site-nav a[aria-current="page"]{background:#293923;border-color:#506b43;color:#c9f39b}
+.site-nav svg,.sidebar-toggle svg{width:20px;height:20px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-toggle svg{width:16px;height:16px}
+.sidebar-compact .sidebar-top{flex-direction:column;gap:6px}
+.sidebar-compact .site-brand span,.sidebar-compact .site-nav span{display:none}
+.sidebar-compact .site-nav a{justify-content:center;padding:8px}
+.sidebar-compact .sidebar-toggle svg{transform:rotate(180deg)}
+.site-content>footer{padding-top:10px}
+.route-page{min-height:82vh}
+#home-kills-ranking td:nth-child(2),#home-kills-ranking th:nth-child(2){text-align:left}
+#home-kills-ranking td:last-child{color:var(--gold);font-weight:800}
+@media(max-width:800px){
+  :root{--sidebar-icon:58px}
+  .site-sidebar{padding-inline:7px}
+  .site-content{margin-left:var(--sidebar-icon)}
+  .site-sidebar{box-shadow:2px 0 10px #080a0840}
+  .hero-main{grid-template-columns:minmax(0,1fr) minmax(72px,95px)}
+  .hero h1{font-size:clamp(1.9rem,8vw,3.8rem)}
+}
+@media(max-width:520px){
+  .hero-main{grid-template-columns:minmax(0,1fr) 65px;gap:8px}
+  .hero h1{font-size:clamp(1.55rem,7.3vw,2.3rem)}
+  .trend-svg{min-height:130px}
+}
+</style>
 </head>
 <body>
 <aside class="site-sidebar">
-<a class="site-brand" href="#inicio"><img src="escudo-mutum.jpg" width="38" height="38" alt="">Team Mutum</a>
-<nav class="site-nav" aria-label="Páginas do Team Mutum">
-<a href="#inicio" data-route="inicio">Início</a>
-<a href="#historico" data-route="historico">Partidas</a>
-<a href="#ficha" data-route="ficha">Jogadores</a>
-<a href="#comparar" data-route="comparar">Comparar</a>
+<div class="sidebar-top">
+<a class="site-brand" href="#inicio" aria-label="Team Mutum · Início"><img src="escudo-mutum.jpg" width="40" height="40" alt=""><span>Team Mutum</span></a>
+<button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Recolher menu" aria-expanded="true" aria-controls="main-site-nav"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+</div>
+<nav class="site-nav" id="main-site-nav" aria-label="Páginas do Team Mutum">
+<a href="#inicio" data-route="inicio" aria-label="Início" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Início</span></a>
+<a href="#historico" data-route="historico" aria-label="Partidas" title="Partidas"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-9 7h3m4 0h3m-10 3h3"/></svg><span>Partidas</span></a>
+<a href="#ficha" data-route="ficha" aria-label="Jogadores" title="Jogadores"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 2 4v2"/></svg><span>Jogadores</span></a>
+<a href="#comparar" data-route="comparar" aria-label="Comparar" title="Comparar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/><circle cx="7" cy="7" r="1"/><circle cx="17" cy="9" r="1"/></svg><span>Comparar</span></a>
 </nav></aside>
 <div class="site-content">
 <div data-page="inicio" id="inicio">
@@ -57,7 +100,12 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <div id="history-filters"><div id="shared-match-filters"><div class="controls"><label class="control">Período<select id="match-period"><option value="week">Esta semana</option><option value="month">Este mês</option><option value="previous">Mês passado</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
 <label class="control">Modalidade<select id="match-mode"><option value="">Todas</option></select></label><label class="control">Jogador<select id="match-player"><option value="">Todo o elenco</option></select></label></div>
 <p id="match-summary" class="muted" role="status">Carregando partidas…</p>
-</div></div><div class="scroll" id="match-ranking"></div>
+</div></div><section class="match-sheet" aria-labelledby="match-sheet-title">
+<h3 id="match-sheet-title">Placar completo da partida</h3>
+<label class="control">Partida<select id="match-sheet-select"></select></label>
+<p id="match-sheet-status" class="muted" role="status"></p><div id="match-sheet-teams"></div>
+</section>
+<div class="scroll" id="match-ranking"></div>
 <details open><summary>Placares e desempenho por partida</summary><div class="scroll" id="match-rows"></div></details>
 <details><summary>Adversários cegados por equipe</summary><p id="demo-team-summary" class="muted"></p><div class="scroll" id="demo-teams"></div></details>
 <details><summary>Primeiros abates e primeiras mortes do elenco</summary><p id="demo-openings-summary" class="muted"></p><div class="scroll" id="demo-openings"></div></details></section>
@@ -76,7 +124,11 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <button type="button" data-profile-tab="attributes" aria-pressed="false">Atributos</button>
 </div>
 <div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="all">Todas as disponíveis</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
-<section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div></section>
+<section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div>
+<section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3>
+<div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="rating">CS Rating Premier</option><option value="kd">K/D por partida</option><option value="adr">ADR por partida</option></select></label>
+<label class="trend-toggle"><input id="trend-line" type="checkbox" checked> Linha de tendência</label></div>
+<div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section></section>
 <section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
 <section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div></div></section>
@@ -182,8 +234,9 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=paginas-2"></script>
-<script src="jogadores.js?v=paginas-2"></script>
+<script src="partidas.js?v=lateral-placar-1"></script>
+<script src="jogadores.js?v=lateral-placar-1"></script>
+<script src="paineis.js?v=lateral-placar-1"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
@@ -198,7 +251,19 @@ function showPage() {
   $(route==='comparar'?'compare-filters':'history-filters').append($('shared-match-filters'));
   if (homeAnchors.has(hash)) $(hash)?.scrollIntoView();
   else window.scrollTo(0,0);
+  if (compactMedia.matches) setSidebar(true);
 }
+const sidebarToggle=$('sidebar-toggle');
+const compactMedia=matchMedia('(max-width: 800px)');
+function setSidebar(compact) {
+  document.body.classList.toggle('sidebar-compact',compact);
+  sidebarToggle.setAttribute('aria-expanded',String(!compact));
+  sidebarToggle.setAttribute('aria-label',compact?'Expandir menu':'Recolher menu');
+  sidebarToggle.title=sidebarToggle.getAttribute('aria-label');
+}
+setSidebar(compactMedia.matches);
+compactMedia.addEventListener('change',event=>setSidebar(event.matches));
+sidebarToggle.addEventListener('click',()=>setSidebar(!document.body.classList.contains('sidebar-compact')));
 window.addEventListener('hashchange',showPage);
 showPage();
 </script>
