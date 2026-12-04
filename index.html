@@ -87,7 +87,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="site-content">
 <div data-page="inicio" id="inicio">
 <header class="hero" id="topo"><div class="wrap">
-<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><p class="hero-intro">Estatísticas do elenco, placares e destaques das demos.</p><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
+<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><p class="hero-intro">Estatísticas do elenco, placares e destaques das demos.</p><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#home-charts">Ver gráficos</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
 <img class="hero-logo" src="escudo-mutum.jpg" width="1280" height="1280" alt="Escudo oficial do Team Mutum"></div>
 <div class="kpis" id="kpis"></div><div class="hero-meta"><p id="period"></p><p id="sync-status" role="status"></p><p id="profile-source"></p></div></div></header>
 <main id="home-content" class="wrap">
@@ -311,7 +311,7 @@ setInterval(refreshPublishedStats, refreshInterval);
 <script src="jogadores.js?v=rating-valve-1"></script>
 <script src="paineis.js?v=preto-equipes-1"></script>
 <script>
-const homeAnchors=new Set(['topo','partidas','elenco','metricas']);
+const homeAnchors=new Set(['topo','partidas','home-charts','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape'&&!document.body.classList.contains('sidebar-compact')&&compactMedia.matches) {
