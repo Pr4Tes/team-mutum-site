@@ -29,7 +29,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <body>
 <nav class="section-nav" aria-label="Seções do painel"><div class="wrap">
 <a class="brand" href="#topo"><img src="escudo-mutum.jpg" width="36" height="36" alt="">Team Mutum</a>
-<div class="nav-links"><a href="#partidas">Rankings</a><a href="#historico">Partidas</a><a href="#elenco">Elenco</a><a href="#ficha">Perfis</a><a href="#comparar">Comparar</a></div>
+<div class="nav-links"><a href="#partidas">Rankings</a><a href="#historico">Partidas</a><a href="#elenco">Elenco</a><a href="#ficha">Jogadores</a><a href="#comparar">Comparar</a></div>
 </div></nav>
 <header class="hero" id="topo"><div class="wrap">
 <div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><p class="hero-intro">Estatísticas do elenco, placares e destaques das demos.</p><div class="hero-actions"><a class="primary-action" href="#partidas">Explorar rankings</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
@@ -55,8 +55,24 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todos</option><option value="matches">Com partidas coletadas</option><option value="notes">Com notas provisórias</option><option value="missing">Sem partidas coletadas</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR</th><th>K/D</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
-<section class="panel profile" id="ficha" aria-labelledby="title-profile"><h2 id="title-profile">Perfil individual</h2><label class="control">Jogador<select id="player"></select></label><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div>
+<section class="panel profile" id="ficha" aria-labelledby="title-profile">
+<h2 id="title-profile">Jogadores</h2>
+<div class="player-layout">
+<aside class="player-sidebar"><label class="control">Buscar jogador<input id="player-search" type="search" placeholder="Nome ou apelido"></label>
+<div id="player-list" class="player-list" aria-label="Lista de jogadores"></div></aside>
+<div class="player-main"><select id="player" hidden aria-label="Jogador selecionado"></select>
+<div id="player-heading"></div>
+<div class="profile-tabs" id="profile-tabs" role="group" aria-label="Seções do perfil">
+<button type="button" data-profile-tab="overview" aria-pressed="true">Visão geral</button>
+<button type="button" data-profile-tab="matches" aria-pressed="false">Partidas</button>
+<button type="button" data-profile-tab="attributes" aria-pressed="false">Atributos</button>
+</div>
+<div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="all">Todas as disponíveis</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
+<section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div></section>
+<section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
+<section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
+</div></div></section>
 <section class="panel" id="comparar" aria-labelledby="title-compare"><h2 id="title-compare">Comparar jogadores selecionados</h2><div id="checks" class="checks" aria-label="Jogadores para comparar"></div><button class="button" id="clear" type="button">Limpar seleção</button><div id="comparison" class="scroll" style="margin-top:12px"></div></section>
 </main>
 <footer class="wrap">Team Mutum · Dados do CSRep, perfis públicos e demos Valve.</footer>
@@ -106,6 +122,7 @@ function renderProfile(){
   const p=list.find(x=>x.steam_id===$('player').value);const box=$('profile');box.replaceChildren();const dl=node('dl');
   for(const [k,v] of [['Apelido Steam',p.apelido_atual],['Base da avaliação',p.nivel_confianca],['Partidas coletadas',p.quantidade_partidas],['Amostra Premier 90 d',value(p,'match')],['Elo FACEIT',num(value(p,'faceit'))],['Destaque',p.principal_destaque],['Habilidades especiais',p.habilidades_especiais.join(', ')||null]]){const group=node('div');group.append(node('dt',k),node('dd',shown(v)));dl.append(group);}
   const source=node('p',undefined,'source');const a=node('a','Ver fonte CSRep');a.href=p.links.csrep;a.target='_blank';a.rel='noopener';source.append(a);box.append(dl,source);drawRadar(p);
+  if (typeof renderPlayerHub==='function') renderPlayerHub();
 }
 function renderComparison(){
   const chosen=selected();const box=$('comparison');box.replaceChildren();if(chosen.length<2){box.append(node('p','Selecione dois ou mais jogadores para comparar.','muted'));return;}
@@ -152,5 +169,6 @@ refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
 <script src="partidas.js"></script>
+<script src="jogadores.js"></script>
 </body>
 </html>

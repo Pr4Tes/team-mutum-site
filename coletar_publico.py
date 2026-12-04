@@ -2,6 +2,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,6 +24,16 @@ def steam(player):
     if root.findtext('steamID64') != sid:
         raise ValueError('Steam ID diferente do solicitado')
     profile = {'apelido': root.findtext('steamID'), 'privado': root.findtext('privacyState') != 'public', 'horas': None}
+    profile['avatar'] = root.findtext('avatarFull') if not profile['privado'] else None
+    profile['nivel'] = None
+    if not profile['privado']:
+        try:
+            html = request(f'https://steamcommunity.com/profiles/{sid}/').decode('utf-8')
+            level = re.search(r'persona_name persona_level[^>]*>\s*Level\s*<div[^>]*>\s*<span class="friendPlayerLevelNum">([0-9]+)</span>', html)
+            if level:
+                profile['nivel'] = int(level[1])
+        except (OSError, UnicodeError):
+            pass
     for game in root.findall('./mostPlayedGames/mostPlayedGame'):
         if (game.findtext('gameLink') or '').rstrip('/').endswith('/app/730'):
             raw = game.findtext('hoursOnRecord')
@@ -113,6 +124,10 @@ for sid,result,errors in probes:
         identity=result['Steam']
         if identity['apelido'] and p['apelido_atual']!=identity['apelido']:
             p['apelido_atual']=identity['apelido']; changed=True
+        for field in ('avatar', 'nivel'):
+            if identity[field] is not None or identity['privado']:
+                if p.get('steam_'+field) != identity[field]:
+                    p['steam_'+field]=identity[field]; changed=True
         if identity['horas'] is not None or identity['privado']:
             if stats['horas_acumuladas_app_730']!=identity['horas']:
                 stats['horas_acumuladas_app_730']=identity['horas']; changed=True

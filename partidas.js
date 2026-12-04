@@ -244,7 +244,13 @@ async function refreshMatches() {
       }
     }
     const verifiedRows=valveRows.map(row=>({...row,opening_deaths:openingDeaths.get(row.match_id+':'+row.steam_id)??0}));
-    matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...verifiedRows];
+    const enrichedRows=verifiedRows.map(row=>{
+      const candidates=rows.filter(existing=>overlaps(existing,row));
+      const linked=candidates.length===1?candidates[0]:null;
+      return {...row,rating_partida:linked?.rating_partida,ttd_ms:linked?.ttd_ms,preaim_graus:linked?.preaim_graus};
+    });
+    matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...enrichedRows];
+    if (typeof renderPlayerHub==='function') renderPlayerHub();
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
     renderMatches();
