@@ -198,6 +198,18 @@ function renderDemoDetails(rows,names,formatDate,player) {
     : 'Nenhuma abertura do elenco disponível para este recorte.';
   matchesTable('demo-openings',['Data','Mapa','Rodada','Evento','Autor','Vítima','Arma'],openings);
 }
+function renderHomeKills() {
+  const [start,end]=matchWindow('previous');
+  const month=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(start));
+  $('home-ranking-period').textContent='Premier · '+month+' · Todo o elenco';
+  const rows=matchRows.filter(row=>row.modalidade==='Premier'&&row.data>=start&&row.data<=end);
+  const names=new Map(list.map(player=>[player.steam_id,player.nome_oficial]));
+  const leaders=rankingFor(rows,names,'kills');
+  matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map((row,i)=>[
+    leaders.findIndex(leader=>leader.score===row.score)+1,row.name,row.count,row.label,
+  ]));
+  if (!leaders.length) $('home-kills-ranking').append(node('p','Ainda não há abates registrados nesse recorte.','muted'));
+}
 function renderMatches() {
   const range=matchWindow($('match-period').value), mode=$('match-mode').value, sid=$('match-player').value;
   const formatDate=v=>v?v.split('-').reverse().join('/'):'—';
@@ -253,6 +265,7 @@ async function refreshMatches() {
     if (typeof renderPlayerHub==='function') renderPlayerHub();
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
+    renderHomeKills();
     renderMatches();
   } catch {
     if(!matchRows.length) $('match-summary').textContent='Histórico de partidas temporariamente indisponível.';
@@ -263,5 +276,6 @@ for (const id of matchControls) $(id).addEventListener('change',()=>{
   if (id==='demo-stat') activeMetric=$(id).value;
   renderMatches();
 });
+renderHomeKills();
 refreshMatches();
 setInterval(refreshMatches,120000);
