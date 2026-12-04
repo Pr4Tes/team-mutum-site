@@ -1,0 +1,687 @@
+{
+  "data_consulta": "2026-12-04",
+  "cobertura": {
+    "steam_confirmados": 13,
+    "registros_jogador_partida": 515,
+    "csrep_com_partidas": 12,
+    "notas_provisorias": 18
+  },
+  "pesos_ovr_pct": {
+    "AIM": 22,
+    "IMP": 18,
+    "IQ": 12,
+    "CLT": 12,
+    "CON": 12,
+    "UTL": 10,
+    "MOV": 7,
+    "TEAM": 7
+  },
+  "jogadores": [
+    {
+      "numero": 1,
+      "nome_oficial": "Prates",
+      "apelido_atual": "Pr4Tes",
+      "steam_id": "76561198137854808",
+      "quantidade_partidas": 101,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "MÉDIA",
+      "habilidades_especiais": [],
+      "principal_destaque": "80,2 de ADR em 52 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198137854808"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 49
+        },
+        "IMP": {
+          "nota": 73
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 47
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 4467.0,
+        "premier_rating_ultimo_registro": 15000.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 52,
+        "adr": 80.1502,
+        "kd": 0.8912,
+        "winrate": 48.0769
+      }
+    },
+    {
+      "numero": 2,
+      "nome_oficial": "Véio do Corcel",
+      "apelido_atual": "VEIO DO CORCEL",
+      "steam_id": "76561199000030440",
+      "quantidade_partidas": 28,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561199000030440"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 3537.0,
+        "premier_rating_ultimo_registro": 17350.0,
+        "faceit_elo": 1246.0
+      },
+      "premier_recente": {
+        "partidas": 9,
+        "adr": 91.4016,
+        "kd": 1.2326,
+        "winrate": 55.5556
+      }
+    },
+    {
+      "numero": 3,
+      "nome_oficial": "Everton",
+      "apelido_atual": "evercf;",
+      "steam_id": "76561198057441236",
+      "quantidade_partidas": 2,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198057441236"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": null,
+        "faceit_elo": null
+      },
+      "premier_recente": null
+    },
+    {
+      "numero": 4,
+      "nome_oficial": "Magrelo",
+      "apelido_atual": "Magrelo Quase gordo",
+      "steam_id": "76561198918545292",
+      "quantidade_partidas": 30,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198918545292"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": 9155.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 8,
+        "adr": 80.7216,
+        "kd": 1.0741,
+        "winrate": 75.0
+      }
+    },
+    {
+      "numero": 5,
+      "nome_oficial": "Kyo",
+      "apelido_atual": "kyo[F]",
+      "steam_id": "76561197973553682",
+      "quantidade_partidas": 82,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "MÉDIA",
+      "habilidades_especiais": [],
+      "principal_destaque": "81 de ADR em 51 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561197973553682"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 45
+        },
+        "IMP": {
+          "nota": 73
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 50
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": 24411.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 51,
+        "adr": 81.022,
+        "kd": 1.1608,
+        "winrate": 47.0588
+      }
+    },
+    {
+      "numero": 6,
+      "nome_oficial": "Junin do Agro",
+      "apelido_atual": "Junin Agro",
+      "steam_id": "76561199559651405",
+      "quantidade_partidas": 77,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561199559651405"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 1268.0,
+        "premier_rating_ultimo_registro": 7677.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 3,
+        "adr": 72.5034,
+        "kd": 1.0256,
+        "winrate": 66.6667
+      }
+    },
+    {
+      "numero": 7,
+      "nome_oficial": "Léo Amaral",
+      "apelido_atual": "Stronda",
+      "steam_id": "76561198889158216",
+      "quantidade_partidas": null,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198889158216"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": null,
+        "faceit_elo": null
+      },
+      "premier_recente": null
+    },
+    {
+      "numero": 8,
+      "nome_oficial": "Béia",
+      "apelido_atual": "Béia Hasbulla",
+      "steam_id": "76561198963815982",
+      "quantidade_partidas": 49,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "MÉDIA",
+      "habilidades_especiais": [],
+      "principal_destaque": "79,8 de ADR em 22 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198963815982"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 44
+        },
+        "IMP": {
+          "nota": 68
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 44
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 3431.0,
+        "premier_rating_ultimo_registro": 14879.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 22,
+        "adr": 79.8129,
+        "kd": 1.2013,
+        "winrate": 50.0
+      }
+    },
+    {
+      "numero": 9,
+      "nome_oficial": "ÂvvZ",
+      "apelido_atual": "ÂvvZ",
+      "steam_id": "76561198170417547",
+      "quantidade_partidas": 51,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "BAIXA",
+      "habilidades_especiais": [],
+      "principal_destaque": "59,4 de ADR em 14 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198170417547"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 58
+        },
+        "IMP": {
+          "nota": 32
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 48
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 1665.0,
+        "premier_rating_ultimo_registro": 8640.0,
+        "faceit_elo": 970.0
+      },
+      "premier_recente": {
+        "partidas": 14,
+        "adr": 59.4217,
+        "kd": 0.569,
+        "winrate": 35.7143
+      }
+    },
+    {
+      "numero": 10,
+      "nome_oficial": "Novelli",
+      "apelido_atual": "Novelli",
+      "steam_id": "76561198358902431",
+      "quantidade_partidas": 2,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198358902431"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": null,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 1,
+        "adr": 41.1,
+        "kd": 0.3636,
+        "winrate": 0.0
+      }
+    },
+    {
+      "numero": 11,
+      "nome_oficial": "Nestor",
+      "apelido_atual": "NESTOR CERVERÓ",
+      "steam_id": "76561198840007881",
+      "quantidade_partidas": 53,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "MÉDIA",
+      "habilidades_especiais": [],
+      "principal_destaque": "73,4 de ADR em 21 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198840007881"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 54
+        },
+        "IMP": {
+          "nota": 52
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 52
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 5573.0,
+        "premier_rating_ultimo_registro": 16960.0,
+        "faceit_elo": 1053.0
+      },
+      "premier_recente": {
+        "partidas": 21,
+        "adr": 73.387,
+        "kd": 0.8885,
+        "winrate": 47.619
+      }
+    },
+    {
+      "numero": 12,
+      "nome_oficial": "T.r.",
+      "apelido_atual": "T.r.",
+      "steam_id": "76561198025935378",
+      "quantidade_partidas": 39,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "BAIXA",
+      "habilidades_especiais": [],
+      "principal_destaque": "70,4 de ADR em 31 partidas Premier dos últimos 90 dias",
+      "links": {
+        "csrep": "https://csrep.gg/player/76561198025935378"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": 50
+        },
+        "IMP": {
+          "nota": 51
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": 53
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": 5937.0,
+        "premier_rating_ultimo_registro": 10640.0,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 31,
+        "adr": 70.4259,
+        "kd": 0.9172,
+        "winrate": 45.1613
+      }
+    },
+    {
+      "numero": 13,
+      "nome_oficial": "Xerife",
+      "apelido_atual": "MEXERICA",
+      "steam_id": "76561197994986412",
+      "quantidade_partidas": 1,
+      "posicao_ranking_geral": null,
+      "ovr": null,
+      "nivel_confianca": "INDISPONÍVEL",
+      "habilidades_especiais": [],
+      "principal_destaque": null,
+      "links": {
+        "csrep": "https://csrep.gg/player/76561197994986412"
+      },
+      "atributos_principais": {
+        "AIM": {
+          "nota": null
+        },
+        "IMP": {
+          "nota": null
+        },
+        "IQ": {
+          "nota": null
+        },
+        "CLT": {
+          "nota": null
+        },
+        "CON": {
+          "nota": null
+        },
+        "UTL": {
+          "nota": null
+        },
+        "MOV": {
+          "nota": null
+        },
+        "TEAM": {
+          "nota": null
+        }
+      },
+      "estatisticas_verificadas": {
+        "horas_acumuladas_app_730": null,
+        "premier_rating_ultimo_registro": null,
+        "faceit_elo": null
+      },
+      "premier_recente": {
+        "partidas": 1,
+        "adr": 24.8,
+        "kd": 0.125,
+        "winrate": 0.0
+      }
+    }
+  ]
+}
