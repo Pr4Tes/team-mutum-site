@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=preto-equipes-1">
+<link rel="stylesheet" href="painel.css?v=grafico-90d-1">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
@@ -87,10 +87,21 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <main id="home-content" class="wrap">
 <section class="panel" id="partidas" aria-labelledby="title-home-ranking">
 <h2 id="title-home-ranking">Ranking do elenco</h2>
-<p class="muted" id="home-ranking-period">Premier · Mês passado · Todo o elenco</p>
+<p class="muted" id="home-ranking-period">Premier · Últimos 90 dias · Todo o elenco</p>
 <h3>Desempenho · Maior número de abates</h3>
 <div class="scroll" id="home-kills-ranking" aria-live="polite"><p class="muted">Carregando ranking…</p></div>
 </section>
+<section class="panel" id="home-charts" aria-labelledby="home-charts-title">
+<h2 id="home-charts-title">Mapas e abates do elenco</h2>
+<p class="muted">Últimos 90 dias · Todas as modalidades com dados</p>
+<div class="home-chart-grid">
+<article class="home-chart-card"><h3>Partidas por mapa</h3>
+<div class="home-donut-content" id="home-maps"><p class="muted">Carregando partidas…</p></div>
+<p class="muted home-chart-note" id="home-maps-note"></p></article>
+<article class="home-chart-card"><h3>Abates por jogador</h3>
+<div class="home-donut-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
+<p class="muted home-chart-note" id="home-kills-note"></p></article>
+</div></section>
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Jogadores com partidas ou dados recentes. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Elenco recente</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
@@ -290,7 +301,7 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=elenco-90d-1"></script>
+<script src="partidas.js?v=grafico-90d-1"></script>
 <script src="jogadores.js?v=rating-valve-1"></script>
 <script src="paineis.js?v=preto-equipes-1"></script>
 <script>

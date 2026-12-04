@@ -199,17 +199,82 @@ function renderDemoDetails(rows,names,formatDate,player) {
     : 'Nenhuma abertura do elenco disponível para este recorte.';
   matchesTable('demo-openings',['Data','Mapa','Rodada','Evento','Autor','Vítima','Arma'],openings);
 }
-function renderHomeKills() {
-  const [start,end]=matchWindow('previous');
-  const month=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(start));
-  $('home-ranking-period').textContent='Premier · '+month+' · Todo o elenco';
-  const rows=matchRows.filter(row=>row.modalidade==='Premier'&&row.data>=start&&row.data<=end&&list.some(p=>p.steam_id===row.steam_id&&hasRecentData(p)));
+const homeChartColors=['#aeea78','#7ab9ff','#f68b9c','#f7c565','#c899ff','#6ddbc7',
+  '#fb9c61','#91a1fd','#d3d98c','#e894d1','#79cfeb','#f0aaa0','#9ebf8b'];
+function drawHomeDonut(id, entries, unit, empty) {
+  const root=$(id);
+  root.replaceChildren();
+  if (!entries.length) {
+    root.append(node('p',empty,'muted'));
+    return;
+  }
+  const total=entries.reduce((sum,entry)=>sum+entry.value,0);
+  const chart=node('div',undefined,'home-donut');
+  const ring=node('div',undefined,'home-donut-ring');
+  ring.setAttribute('aria-hidden','true');
+  let offset=0;
+  if(total) ring.style.background='conic-gradient('+entries.filter(entry=>entry.value>0).map(entry=>{
+    const start=offset;
+    offset+=100*entry.value/total;
+    return entry.color+' '+start+'% '+offset+'%';
+  }).join(', ')+')';
+  const center=node('div',undefined,'home-donut-center');
+  const chartValue=node('strong',num(total));
+  const chartLabel=node('span',unit);
+  center.append(chartValue,chartLabel);
+  chart.append(ring,center);
+  const legend=node('ol',undefined,'home-donut-legend');
+  const buttons=[];
+  entries.forEach(entry=>{
+    const item=node('li');
+    const button=node('button',undefined,'home-donut-item');
+    button.type='button';
+    button.setAttribute('aria-pressed','false');
+    const dot=node('span',undefined,'home-donut-dot');
+    dot.style.backgroundColor=entry.color;
+    dot.setAttribute('aria-hidden','true');
+    button.append(dot,node('span',entry.label),node('strong',num(entry.value)));
+    button.addEventListener('click',()=>{
+      const active=button.getAttribute('aria-pressed')!=='true';
+      buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+      button.setAttribute('aria-pressed',String(active));
+      chartValue.textContent=num(active?entry.value:total);
+      chartLabel.textContent=active?entry.label:unit;
+    });
+    buttons.push(button);
+    item.append(button);
+    legend.append(item);
+  });
+  root.append(chart,legend);
+}
+function renderHomeStats() {
+  const [start,end]=matchWindow('90days');
+  const date=value=>value.split('-').reverse().join('/');
+  $('home-ranking-period').textContent='Premier · '+date(start)+' a '+date(end)+' · Todo o elenco';
   const names=new Map(list.map(player=>[player.steam_id,player.nome_oficial]));
-  const leaders=rankingFor(rows,names,'kills');
-  matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map((row,i)=>[
+  const rows=matchRows.filter(row=>names.has(row.steam_id)&&row.data>=start&&row.data<=end);
+  const leaders=rankingFor(rows.filter(row=>row.modalidade==='Premier'),names,'kills');
+  matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map(row=>[
     leaders.findIndex(leader=>leader.score===row.score)+1,row.name,row.count,row.label,
   ]));
   if (!leaders.length) $('home-kills-ranking').append(node('p','Ainda não há abates registrados nesse recorte.','muted'));
+
+  const matches=new Map();
+  for (const row of rows) {
+    const id=row.match_id??(row.external_match_id?row.fonte+':'+row.external_match_id:null);
+    if (id&&row.mapa) matches.set(id,row.mapa);
+  }
+  const mapCounts=new Map();
+  for (const map of matches.values()) mapCounts.set(map,(mapCounts.get(map)??0)+1);
+  const maps=[...mapCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+    .map(([map,count],i)=>({label:map,value:count,color:homeChartColors[i%homeChartColors.length]}));
+  const kills=rankingFor(rows,names,'kills').map((row,i)=>({
+    label:row.name,value:row.score,color:homeChartColors[i%homeChartColors.length],
+  }));
+  drawHomeDonut('home-maps',maps,'partidas únicas','Nenhuma partida identificada neste recorte.');
+  drawHomeDonut('home-player-kills',kills,'abates','Nenhum abate registrado neste recorte.');
+  $('home-maps-note').textContent='Conta cada partida identificada uma vez. Registros sem ID ficam fora deste gráfico.';
+  $('home-kills-note').textContent='Soma os abates registrados por jogador, do maior para o menor.';
 }
 function renderMatches() {
   if (!matchLoaded) return;
@@ -278,7 +343,7 @@ async function refreshMatches() {
     if (results[0].status==='fulfilled') updateRecentRoster(matchRows,...matchWindow('90days'));
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
-    renderHomeKills();
+    renderHomeStats();
     renderMatches();
     if (results.some(result=>result.status==='rejected')) {
       $('match-summary').append(' Uma das fontes está temporariamente indisponível.');
@@ -288,6 +353,8 @@ async function refreshMatches() {
     if (!matchLoaded) {
       $('match-summary').textContent='Histórico temporariamente indisponível.';
       $('home-kills-ranking').textContent='O ranking está temporariamente indisponível.';
+      $('home-maps').textContent='Gráfico temporariamente indisponível.';
+      $('home-player-kills').textContent='Gráfico temporariamente indisponível.';
     }
   } finally {matchRefreshing=false;}
 }
