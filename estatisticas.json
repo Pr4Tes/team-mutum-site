@@ -261,7 +261,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": null,
+        "horas_acumuladas_app_730": 3012.0,
         "premier_rating_ultimo_registro": 24411.0,
         "faceit_elo": null
       },
@@ -683,5 +683,6 @@
         "winrate": 0.0
       }
     }
-  ]
+  ],
+  "ultima_atualizacao_perfis": "2026-12-04T18:15:57+00:00"
 }
