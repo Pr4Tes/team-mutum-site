@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css">
+<link rel="stylesheet" href="painel.css?v=paginas-2">
 </head>
 <body>
 <aside class="site-sidebar">
@@ -46,7 +46,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <h2 id="title-home-ranking">Ranking do elenco</h2>
 <p class="muted" id="home-ranking-period">Premier · Mês passado · Todo o elenco</p>
 <h3>Desempenho · Maior número de abates</h3>
-<div class="scroll" id="home-kills-ranking"></div>
+<div class="scroll" id="home-kills-ranking" aria-live="polite"><p class="muted">Carregando ranking…</p></div>
 </section>
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todos</option><option value="matches">Com partidas coletadas</option><option value="notes">Com notas provisórias</option><option value="missing">Sem partidas coletadas</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR</th><th>K/D</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
@@ -56,7 +56,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <main class="wrap route-page" data-page="historico" hidden><section class="panel" id="historico"><h2>Histórico de partidas</h2>
 <div id="history-filters"><div id="shared-match-filters"><div class="controls"><label class="control">Período<select id="match-period"><option value="week">Esta semana</option><option value="month">Este mês</option><option value="previous">Mês passado</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
 <label class="control">Modalidade<select id="match-mode"><option value="">Todas</option></select></label><label class="control">Jogador<select id="match-player"><option value="">Todo o elenco</option></select></label></div>
-<p id="match-summary" class="muted" role="status"></p>
+<p id="match-summary" class="muted" role="status">Carregando partidas…</p>
 </div></div><div class="scroll" id="match-ranking"></div>
 <details open><summary>Placares e desempenho por partida</summary><div class="scroll" id="match-rows"></div></details>
 <details><summary>Adversários cegados por equipe</summary><p id="demo-team-summary" class="muted"></p><div class="scroll" id="demo-teams"></div></details>
@@ -182,8 +182,8 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js"></script>
-<script src="jogadores.js"></script>
+<script src="partidas.js?v=paginas-2"></script>
+<script src="jogadores.js?v=paginas-2"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];

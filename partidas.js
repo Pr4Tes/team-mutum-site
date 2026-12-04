@@ -1,6 +1,7 @@
 'use strict';
 const matchControls = ['match-period','match-mode','match-player','demo-stat'];
 let matchRows = [];
+let matchLoaded = false;
 let matchRefreshing = false;
 const days = 86400000;
 function matchWindow(kind) {
@@ -211,6 +212,7 @@ function renderHomeKills() {
   if (!leaders.length) $('home-kills-ranking').append(node('p','Ainda não há abates registrados nesse recorte.','muted'));
 }
 function renderMatches() {
+  if (!matchLoaded) return;
   const range=matchWindow($('match-period').value), mode=$('match-mode').value, sid=$('match-player').value;
   const formatDate=v=>v?v.split('-').reverse().join('/'):'—';
   const names=new Map(list.map(p=>[p.steam_id,p.nome_oficial]));
@@ -232,16 +234,23 @@ function renderMatches() {
   matchesTable('match-ranking',['Jogador','Registros','Abates','Mortes','Assistências','Primeiros abates','Empates','ADR'],scoreboard.map(([id,t])=>[names.get(id),t.count,...t.stats.map(([n,known])=>known?n:null),t.ties,t.rounds?num(t.damage/t.rounds):null]));
   matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR','Impacto','Fonte'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte),r.weapon_kills?impactPoints(r):null,r.fonte]));
 }
+async function readMatchRows(path) {
+  const response=await fetch(path,{cache:'no-store'});
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  const rows=await response.json();
+  if (!Array.isArray(rows)) throw new Error('Formato inválido');
+  return rows;
+}
 async function refreshMatches() {
   if (matchRefreshing || location.protocol==='file:') return;
   matchRefreshing=true;
   try {
-    const response=await fetch('./partidas.json',{cache:'no-store'});
-    if(!response.ok) throw Error(String(response.status));
-    const rows=await response.json();
-    if(!Array.isArray(rows)) throw Error('Formato inválido');
-    const valveResponse=await fetch('./partidas-valve.json',{cache:'no-store'});
-    const valveRows=valveResponse.ok?await valveResponse.json():[];
+    const results=await Promise.allSettled([
+      readMatchRows('./partidas.json'),
+      readMatchRows('./partidas-valve.json'),
+    ]);
+    if (results.every(result=>result.status==='rejected')) throw new Error('Fontes indisponíveis');
+    const [rows,valveRows]=results.map(result=>result.value??[]);
     const overlaps = (existing, verified) =>
       existing.steam_id===verified.steam_id && existing.modalidade===verified.modalidade &&
       existing.mapa===verified.mapa && existing.placar===verified.placar &&
@@ -262,13 +271,20 @@ async function refreshMatches() {
       return {...row,rating_partida:linked?.rating_partida,ttd_ms:linked?.ttd_ms,preaim_graus:linked?.preaim_graus};
     });
     matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...enrichedRows];
-    if (typeof renderPlayerHub==='function') renderPlayerHub();
+    matchLoaded=true;
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
     renderHomeKills();
     renderMatches();
+    if (results.some(result=>result.status==='rejected')) {
+      $('match-summary').append(' Uma das fontes está temporariamente indisponível.');
+    }
+    if (typeof renderPlayerHub==='function') renderPlayerHub();
   } catch {
-    if(!matchRows.length) $('match-summary').textContent='Histórico de partidas temporariamente indisponível.';
+    if (!matchLoaded) {
+      $('match-summary').textContent='Histórico temporariamente indisponível.';
+      $('home-kills-ranking').textContent='O ranking está temporariamente indisponível.';
+    }
   } finally {matchRefreshing=false;}
 }
 for (const player of list) option($('match-player'),player.steam_id,player.nome_oficial);
@@ -276,6 +292,5 @@ for (const id of matchControls) $(id).addEventListener('change',()=>{
   if (id==='demo-stat') activeMetric=$(id).value;
   renderMatches();
 });
-renderHomeKills();
 refreshMatches();
 setInterval(refreshMatches,120000);

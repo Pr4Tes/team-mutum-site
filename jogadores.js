@@ -101,7 +101,7 @@ function renderPlayerHub() {
   const sum=(items,key)=>items.reduce((n,r)=>n+r[key],0);
   $('player-scope').textContent=rows.length
     ? 'Últimas '+f.format(rows.length)+' partidas disponíveis'+(mode.value?' · '+mode.value:'')+'.'
-    : 'Ainda não há partidas nesse recorte.';
+    : matchLoaded?'Ainda não há partidas nesse recorte.':'Carregando partidas…';
   $('player-stats').replaceChildren(
     profileCard('K/D',deaths?num(kills/deaths):'—',num(kills)+' abates / '+num(deaths)+' mortes',kills+deaths?100*kills/(kills+deaths):null),
     profileCard('ADR',num(adr),f.format(rounds)+' rodadas com dados'),
@@ -118,7 +118,7 @@ function renderPlayerHub() {
   [...$('player-match-table').querySelectorAll('tbody tr')].forEach((tr,i)=>{
     tr.cells[4].append(premierBadge(rows[i].modalidade==='Premier'?rows[i].rating_partida:null));
   });
-  if (!rows.length) $('player-match-table').append(node('p','Nenhuma partida para exibir.','muted'));
+  if (!rows.length) $('player-match-table').append(node('p',matchLoaded?'Nenhuma partida para exibir.':'Carregando partidas…','muted'));
 }
 
 $('profile-tabs').addEventListener('click',event=>{
