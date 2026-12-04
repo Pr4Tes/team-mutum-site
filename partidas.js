@@ -1,5 +1,5 @@
 'use strict';
-const matchControls = ['match-period','match-mode','match-player'];
+const matchControls = ['match-period','match-mode','match-player','demo-stat'];
 let matchRows = [];
 let matchRefreshing = false;
 const days = 86400000;
@@ -26,11 +26,54 @@ function matchesTable(id, headings, rows) {
   for (const values of rows) { const row=node('tr'); for(const v of values) row.append(node('td',v ?? '—')); body.append(row); }
   table.append(head,body);container.append(table);
 }
+const demoMetrics = {
+  grenade_damage: ['Dano de granadas', 'Dano à vida dos inimigos, incluindo HE e fogo de Molotov ou incendiária.'],
+  enemy_flashes: ['Inimigos cegados', 'Ocorrências de cegamento em adversários. Uma flash pode cegar vários.'],
+  flash_assists: ['Assistências de flash', 'Assistências de cegamento registradas pela Valve.'],
+  first_kills: ['Primeiros abates', 'Primeiro abate contra um adversário em cada rodada.'],
+  multi_kill_rounds: ['Rodadas com 2+ abates', 'Rodadas com dois ou mais abates contra adversários.'],
+  impact: ['Impacto por 24 rodadas', 'Soma de primeiros abates, rodadas com 2+ abates e assistências de flash, normalizada para 24 rodadas.'],
+};
+const weaponNames = {nova:'Nova',xm1014:'XM1014',mag7:'MAG-7',sawedoff:'Sawed-Off',
+  ak47:'AK-47',m4a1:'M4A4',m4a1_silencer:'M4A1-S',usp_silencer:'USP-S',awp:'AWP',
+  deagle:'Desert Eagle',hkp2000:'P2000',glock:'Glock-18',knife:'Faca',hegrenade:'Granada HE',
+  inferno:'Fogo de granada',galilar:'Galil AR',sg556:'SG 553',mp5sd:'MP5-SD'};
+const shotguns = ['nova','xm1014','mag7','sawedoff'];
+function renderDemoRankings(rows,names) {
+  const control=$('demo-stat');
+  const selected=control.value;
+  control.replaceChildren();
+  for (const [key,[label]] of Object.entries(demoMetrics)) option(control,key,label);
+  option(control,'shotguns','Abates com escopetas (doze)');
+  const demos=rows.filter(row=>row.weapon_kills);
+  const weapons=[...new Set([...shotguns,...demos.flatMap(row=>Object.keys(row.weapon_kills))])].sort();
+  for (const weapon of weapons) option(control,'weapon:'+weapon,'Abates · '+(weaponNames[weapon]??weapon.toUpperCase()));
+  if ([...control.options].some(o=>o.value===selected)) control.value=selected;
+  const key=control.value;
+  const totals=new Map();
+  for (const row of demos) {
+    const total=totals.get(row.steam_id)??{value:0,rounds:0,count:0};
+    const value=key==='impact'?row.first_kills+row.multi_kill_rounds+row.flash_assists:
+      key==='shotguns'?shotguns.reduce((sum,w)=>sum+(row.weapon_kills[w]??0),0):
+      key.startsWith('weapon:')?(row.weapon_kills[key.slice(7)]??0):row[key];
+    total.value+=value;
+    total.rounds+=row.rounds;
+    total.count++;
+    totals.set(row.steam_id,total);
+  }
+  const covered=new Set(demos.map(r=>r.match_id)).size;
+  const explain=demoMetrics[key]?.[1]??'Abates contra adversários registrados na demo.';
+  $('demo-summary').textContent=covered?explain+' Cobertura: '+covered+' partida(s) com demo neste recorte.':'Nenhuma demo analisada neste recorte.';
+  const ranking=[...totals].map(([id,t])=>[names.get(id),t.count,t.rounds,key==='impact'?24*t.value/t.rounds:t.value]);
+  ranking.sort((a,b)=>b[3]-a[3]||a[0].localeCompare(b[0],'pt-BR'));
+  matchesTable('demo-ranking',['Jogador','Partidas','Rodadas','Valor'],ranking.map(row=>key==='impact'?[...row.slice(0,3),num(row[3])]:row));
+}
 function renderMatches() {
   const range=matchWindow($('match-period').value), mode=$('match-mode').value, sid=$('match-player').value;
   const formatDate=v=>v?v.split('-').reverse().join('/'):'—';
   const names=new Map(list.map(p=>[p.steam_id,p.nome_oficial]));
   const filtered=matchRows.filter(r=>(!range||r.data>=range[0]&&r.data<=range[1])&&(!mode||r.modalidade===mode)&&(!sid||r.steam_id===sid));
+  renderDemoRankings(filtered,names);
   const totals=new Map();
   const fields=['kills','deaths','assists','first_kills'];
   for(const r of filtered){
