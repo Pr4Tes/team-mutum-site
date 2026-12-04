@@ -71,9 +71,13 @@ function renderPlayerHub() {
 
   const history=matchRows.filter(r=>r.steam_id===player.steam_id).sort((a,b)=>b.data.localeCompare(a.data));
   const dated=history.find(r=>r.modalidade==='Premier'&&Number.isFinite(r.rating_partida));
-  const rating=player.estatisticas_verificadas.premier_rating_ultimo_registro??dated?.rating_partida;
+  const reported=player.premier_rating_informado;
+  const useReported=Number.isFinite(reported?.valor)&&(!dated||reported.data>=dated.data);
+  const rating=useReported?reported.valor:(dated?.rating_partida??player.estatisticas_verificadas.premier_rating_ultimo_registro);
+  const ratingNote=useReported?reported.fonte+' · '+reported.data.split('-').reverse().join('/'):
+    Number.isFinite(rating)?'Último rating registrado na base':'Sem rating verificado';
   const ladder=node('div',undefined,'player-ladder');
-  ladder.append(node('span','CS Rating Premier','muted'),premierBadge(rating),node('small',Number.isFinite(rating)?'Último rating registrado':'Sem rating verificado','muted'));
+  ladder.append(node('span','CS Rating Premier','muted'),premierBadge(rating),node('small',ratingNote,'muted'));
   identity.append(playerAvatar(player,'large'),name,ladder);
   $('player-heading').replaceChildren(identity);
 

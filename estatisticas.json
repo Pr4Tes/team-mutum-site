@@ -69,7 +69,12 @@
         "winrate": 48.0769
       },
       "steam_avatar": "https://avatars.fastly.steamstatic.com/f1a7c160fcb71c161e6bf2207712e1c504adb282_full.jpg",
-      "steam_nivel": 87
+      "steam_nivel": 87,
+      "premier_rating_informado": {
+        "valor": 15742,
+        "data": "2026-12-04",
+        "fonte": "Informado pelo jogador, no CS2"
+      }
     },
     {
       "numero": 2,
