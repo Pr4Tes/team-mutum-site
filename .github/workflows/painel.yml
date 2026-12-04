@@ -41,7 +41,7 @@ jobs:
           fi
           echo 'publicar=true' >> "$GITHUB_OUTPUT"
           mkdir public
-          cp index.html partidas.js partidas.json estatisticas.json .nojekyll public/
+          cp index.html partidas.js partidas.json partidas-valve.json estatisticas.json .nojekyll public/
       - uses: actions/upload-pages-artifact@v3
         if: steps.snapshot.outputs.publicar == 'true'
         with:
