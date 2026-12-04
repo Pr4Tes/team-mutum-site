@@ -7,6 +7,7 @@ function matchWindow(kind) {
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Cuiaba',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const [y,m] = today.split('-').map(Number);
   const iso = d => d.toISOString().slice(0,10);
+  if (kind === '90days') return [iso(new Date(Date.parse(today)-89*days)),today];
   if (kind === 'week') {
     const d = new Date(`${today}T00:00:00Z`);
     return [iso(new Date(+d-((d.getUTCDay()+6)%7)*days)),today];
@@ -43,38 +44,130 @@ const weaponNames = {nova:'Nova',xm1014:'XM1014',mag7:'MAG-7',sawedoff:'Sawed-Of
   deagle:'Desert Eagle',hkp2000:'P2000',glock:'Glock-18',knife:'Faca',hegrenade:'Granada HE',
   inferno:'Fogo de granada',galilar:'Galil AR',sg556:'SG 553',mp5sd:'MP5-SD'};
 const shotguns = ['nova','xm1014','mag7','sawedoff'];
-function renderDemoRankings(rows,names) {
-  const control=$('demo-stat');
-  const selected=control.value;
-  control.replaceChildren();
-  for (const [key,[label]] of Object.entries(demoMetrics)) option(control,key,label);
-  option(control,'shotguns','Abates com escopetas (doze)');
-  const demos=rows.filter(row=>row.weapon_kills);
-  const weapons=[...new Set([...shotguns,...demos.flatMap(row=>Object.keys(row.weapon_kills))])].sort();
-  for (const weapon of weapons) option(control,'weapon:'+weapon,'Abates · '+(weaponNames[weapon]??weapon.toUpperCase()));
-  if ([...control.options].some(o=>o.value===selected)) control.value=selected;
-  const key=control.value;
+const generalMetrics = {
+  kills:'Abates', deaths:'Mortes', assists:'Assistências', first_kills:'Primeiros abates',
+  wins:'Vitórias', ties:'Empates', losses:'Derrotas', kd:'K/D', adr:'ADR',
+  win_rate:'Taxa de vitória', best_kills:'Recorde de abates em uma partida',
+};
+const featuredWeapons=['ak47','awp','deagle','m4a1_silencer','m4a1'];
+const groups = {
+  Desempenho:Object.keys(generalMetrics),
+  Utilidade:['he_damage','grenade_damage','enemy_flashes','flash_assists','friendly_flashes_given','friendly_flashes_received'],
+  Armas:['shotguns',...featuredWeapons.map(w=>'weapon:'+w)],
+  Impacto:['impact','impact_match','best_impact','multi_kill_rounds','hs_pct','headshot_kills','demo_openings'],
+};
+const additionalMetrics = {
+  impact_match:['Impacto médio por partida','Soma de primeiros abates, rodadas com 2+ abates e assistências de flash, dividida pelo número de demos.'],
+  best_impact:['Maior impacto em uma partida','Melhor pontuação de impacto bruta em uma demo individual.'],
+  headshot_kills:['Abates com headshot','Total registrado nas demos.'],
+  demo_openings:['Primeiros abates nas demos','Primeiro abate contra um adversário em cada rodada, confirmado pela demo.'],
+};
+const demoDefinitions={...demoMetrics,...additionalMetrics};
+const defaultLeaders=['first_kills','he_damage','friendly_flashes_given','hs_pct'];
+let activeGroup='Desempenho';
+let activeMetric='first_kills';
+
+function metricLabel(key) {
+  if (generalMetrics[key]) return generalMetrics[key];
+  if (demoDefinitions[key]) return demoDefinitions[key][0];
+  if (key==='shotguns') return 'Abates de doze';
+  const weapon=key.slice(7);
+  return 'Abates · '+(weaponNames[weapon]??weapon.toUpperCase());
+}
+function impactPoints(row) {
+  return row.first_kills+row.multi_kill_rounds+row.flash_assists;
+}
+function rankingFor(rows,names,key) {
+  const general=Object.hasOwn(generalMetrics,key);
   const totals=new Map();
-  for (const row of demos) {
-    const total=totals.get(row.steam_id)??{value:0,rounds:0,count:0,kills:0};
-    const value=key==='impact'?row.first_kills+row.multi_kill_rounds+row.flash_assists:
-      key==='hs_pct'?(row.headshot_kills??0):
-      key==='shotguns'?shotguns.reduce((sum,w)=>sum+(row.weapon_kills[w]??0),0):
-      key.startsWith('weapon:')?(row.weapon_kills[key.slice(7)]??0):row[key];
-    total.value+=value;
-    total.kills+=row.demo_kills??0;
-    total.rounds+=row.rounds;
+  for (const row of rows) {
+    if (!general&&!row.weapon_kills) continue;
+    let value=row[key], denominator=0, max=false;
+    switch (key) {
+      case 'wins': case 'ties': case 'losses': case 'win_rate':
+        if (!['W','T','L'].includes(row.resultado)) continue;
+        value=Number(row.resultado===({ties:'T',losses:'L'}[key]??'W'));
+        denominator=1; break;
+      case 'best_kills': value=row.kills; max=true; break;
+      case 'kd':
+        if (!Number.isFinite(row.kills)||!Number.isFinite(row.deaths)) continue;
+        value=row.kills; denominator=row.deaths; break;
+      case 'adr': value=row.adr_fonte*row.rounds; denominator=row.rounds; if (!Number.isFinite(row.adr_fonte)) continue; break;
+      case 'hs_pct': value=row.headshot_kills; denominator=row.demo_kills; break;
+      case 'impact': value=24*impactPoints(row); denominator=row.rounds; break;
+      case 'impact_match': value=impactPoints(row); denominator=1; break;
+      case 'best_impact': value=impactPoints(row); max=true; break;
+      case 'demo_openings': value=row.first_kills; break;
+      case 'shotguns': value=shotguns.reduce((sum,w)=>sum+(row.weapon_kills[w]??0),0); break;
+      default: if (key.startsWith('weapon:')) value=row.weapon_kills[key.slice(7)]??0;
+    }
+    if (!Number.isFinite(value)) continue;
+    const total=totals.get(row.steam_id)??{value:0,denominator:0,count:0,rounds:0};
+    total.value=max?Math.max(total.value,value):total.value+value;
+    total.denominator+=denominator;
     total.count++;
+    total.rounds+=row.rounds??0;
     totals.set(row.steam_id,total);
   }
-  const covered=new Set(demos.map(r=>r.match_id)).size;
-  const explain=demoMetrics[key]?.[1]??'Abates contra adversários registrados na demo.';
-  $('demo-summary').textContent=covered?explain+' Cobertura: '+covered+' partida(s) com demo neste recorte.':'Nenhuma demo analisada neste recorte.';
-  const ranking=[...totals].map(([id,t])=>[names.get(id),t.count,t.rounds,
-    key==='impact'?24*t.value/t.rounds:key==='hs_pct'?(t.kills?100*t.value/t.kills:null):t.value]);
-  ranking.sort((a,b)=>(b[3]??-1)-(a[3]??-1)||a[0].localeCompare(b[0],'pt-BR'));
-  matchesTable('demo-ranking',['Jogador','Partidas','Rodadas','Valor'],ranking.map(([name,count,rounds,value])=>
-    [name,count,rounds,key==='impact'?num(value):key==='hs_pct'&&value!==null?num(value)+'%':value]));
+  const ratio=['kd','adr','hs_pct','impact','impact_match','win_rate'].includes(key);
+  const percent=['hs_pct','win_rate'].includes(key);
+  return [...totals].map(([id,total])=>{
+    const value=ratio?(total.denominator?total.value/total.denominator*(percent?100:1):null):total.value;
+    return {...total,name:names.get(id)??id,score:value,label:value===null?'—':num(value)+(percent?'%':'')};
+  }).sort((a,b)=>(b.score??-Infinity)-(a.score??-Infinity)||a.name.localeCompare(b.name,'pt-BR'));
+}
+function renderDemoRankings(rows,names) {
+  const control=$('demo-stat'), tabs=$('metric-groups'), board=$('ranking-board');
+  const demoRows=rows.filter(row=>row.weapon_kills);
+  const weapons=[...new Set(demoRows.flatMap(row=>Object.keys(row.weapon_kills)))].sort()
+    .filter(w=>!featuredWeapons.includes(w)).map(w=>'weapon:'+w);
+  const allGroups={...groups,Armas:[...groups.Armas,...weapons]};
+  if (!allGroups[activeGroup].includes(activeMetric)) activeMetric=allGroups[activeGroup][0];
+  tabs.replaceChildren();
+  for (const group of Object.keys(allGroups)) {
+    const button=node('button',group);
+    button.type='button';
+    button.setAttribute('aria-pressed',String(group===activeGroup));
+    button.onclick=()=>{
+      activeGroup=group;
+      activeMetric=allGroups[group][0];
+      renderMatches();
+      [...tabs.children].find(item=>item.textContent===group)?.focus();
+    };
+    tabs.append(button);
+  }
+  control.replaceChildren();
+  for (const key of allGroups[activeGroup]) option(control,key,metricLabel(key));
+  control.value=activeMetric;
+
+  board.replaceChildren();
+  const cards=activeGroup==='Desempenho'?defaultLeaders:groups[activeGroup];
+  for (const key of cards) {
+    const leaders=rankingFor(rows,names,key);
+    const top=leaders[0];
+    const tied=top?.score>0?leaders.filter(player=>player.score===top.score).map(player=>player.name):[];
+    const button=node('button');
+    button.type='button';
+    button.className='leader-card';
+    button.setAttribute('aria-pressed',String(key===activeMetric));
+    button.append(node('span',metricLabel(key)),node('strong',top?.label??'—'),
+      node('small',tied.join(', ')||(top?.score===0?'Nenhum registro da métrica':'Sem dados no recorte')));
+    button.onclick=()=>{
+      activeGroup=Object.keys(allGroups).find(group=>allGroups[group].includes(key));
+      activeMetric=key;
+      renderMatches();
+      control.focus();
+    };
+    board.append(button);
+  }
+  const covered=new Set(demoRows.map(r=>r.match_id)).size;
+  const key=activeMetric;
+  const ranking=rankingFor(rows,names,key);
+  $('demo-summary').textContent=Object.hasOwn(generalMetrics,key)
+    ? 'Histórico disponível no recorte, com registros do CSRep e das demos Valve.'
+    : covered?((demoDefinitions[key]?.[1]??'Abates contra adversários registrados na demo.')+' Cobertura: '+covered+' partida(s) com demo.')
+      :'Nenhuma demo analisada neste recorte.';
+  matchesTable('demo-ranking',['Jogador','Partidas','Rodadas',metricLabel(key)],ranking.map(r=>[r.name,r.count,r.rounds,r.label]));
 }
 function renderDemoDetails(rows,names,formatDate,player) {
   const selected=new Set(rows.map(row=>row.match_id).filter(Boolean));
@@ -116,7 +209,7 @@ function renderMatches() {
   const label=range?`${formatDate(range[0])} a ${formatDate(range[1])}`:'Todo o histórico disponível';
   $('match-summary').textContent=filtered.length?`${label} · ${filtered.length} registros de jogador · Fontes: ${[...new Set(filtered.map(r=>r.fonte))].sort().join(', ')}.`:`${label} · Nenhum registro disponível para este filtro.`;
   matchesTable('match-ranking',['Jogador','Registros','Abates','Mortes','Assistências','Primeiros abates','Empates','ADR'],scoreboard.map(([id,t])=>[names.get(id),t.count,...t.stats.map(([n,known])=>known?n:null),t.ties,t.rounds?num(t.damage/t.rounds):null]));
-  matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte)]));
+  matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR','Impacto'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte),r.weapon_kills?impactPoints(r):null]));
 }
 async function refreshMatches() {
   if (matchRefreshing || location.protocol==='file:') return;
@@ -142,6 +235,9 @@ async function refreshMatches() {
   } finally {matchRefreshing=false;}
 }
 for (const player of list) option($('match-player'),player.steam_id,player.nome_oficial);
-for (const id of matchControls) $(id).addEventListener('change',renderMatches);
+for (const id of matchControls) $(id).addEventListener('change',()=>{
+  if (id==='demo-stat') activeMetric=$(id).value;
+  renderMatches();
+});
 refreshMatches();
 setInterval(refreshMatches,120000);
