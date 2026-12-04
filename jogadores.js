@@ -69,12 +69,13 @@ function renderPlayerHub() {
   steam.target='_blank'; steam.rel='noopener noreferrer';
   name.append(node('span',level,'steam-level'),steam);
 
-  const history=matchRows.filter(r=>r.steam_id===player.steam_id).sort((a,b)=>b.data.localeCompare(a.data));
+  const history=matchRows.filter(r=>r.steam_id===player.steam_id).sort((a,b)=>b.data.localeCompare(a.data) || (b.inicio_utc??'').localeCompare(a.inicio_utc??''));
   const dated=history.find(r=>r.modalidade==='Premier'&&Number.isFinite(r.rating_partida));
   const reported=player.premier_rating_informado;
-  const useReported=Number.isFinite(reported?.valor)&&(!dated||reported.data>=dated.data);
+  const useReported=Number.isFinite(reported?.valor)&&(!dated||reported.data>dated.data||reported.data===dated.data&&dated.rating_fonte!=='Demo Valve');
   const rating=useReported?reported.valor:(dated?.rating_partida??player.estatisticas_verificadas.premier_rating_ultimo_registro);
   const ratingNote=useReported?reported.fonte+' · '+reported.data.split('-').reverse().join('/'):
+    dated?'Confirmado em '+(dated.rating_fonte??dated.fonte)+' · '+dated.data.split('-').reverse().join('/'):
     Number.isFinite(rating)?'Último rating registrado na base':'Sem rating verificado';
   const ladder=node('div',undefined,'player-ladder');
   ladder.append(node('span','CS Rating Premier','muted'),premierBadge(rating),node('small',ratingNote,'muted'));
@@ -120,7 +121,12 @@ function renderPlayerHub() {
     num(r.adr_fonte),r.demo_kills?num(100*r.headshot_kills/r.demo_kills)+'%':'—',r.fonte,
   ]));
   [...$('player-match-table').querySelectorAll('tbody tr')].forEach((tr,i)=>{
-    tr.cells[4].append(premierBadge(rows[i].modalidade==='Premier'?rows[i].rating_partida:null));
+    const row=rows[i];
+    const badge=premierBadge(row.modalidade==='Premier'?row.rating_partida:null);
+    if (Number.isFinite(row.rating_anterior)&&row.rating_fonte==='Demo Valve') {
+      badge.title+=' · Demo Valve · Antes: '+num(row.rating_anterior)+' · Depois: '+num(row.rating_partida);
+    }
+    tr.cells[4].append(badge);
   });
   if (typeof renderPlayerTrend==='function') renderPlayerTrend(rows);
   if (!rows.length) $('player-match-table').append(node('p',matchLoaded?'Nenhuma partida para exibir.':'Carregando partidas…','muted'));

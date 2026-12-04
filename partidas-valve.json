@@ -152,7 +152,11 @@
     "headshot_kills": 7,
     "demo_kills": 14,
     "friendly_flashes_given": 4,
-    "friendly_flashes_received": 5
+    "friendly_flashes_received": 5,
+    "rating_anterior": 15850,
+    "rating_partida": 15742,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:37:19Z"
   },
   {
     "match_id": "3857651662189494287",
@@ -185,7 +189,11 @@
     "headshot_kills": 3,
     "demo_kills": 5,
     "friendly_flashes_given": 2,
-    "friendly_flashes_received": 2
+    "friendly_flashes_received": 2,
+    "rating_anterior": 11376,
+    "rating_partida": 11252,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:37:19Z"
   },
   {
     "match_id": "3857647049394618462",
@@ -220,7 +228,11 @@
     "headshot_kills": 9,
     "demo_kills": 21,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 11008,
+    "rating_partida": 11376,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:01:31Z"
   },
   {
     "match_id": "3857647049394618462",
@@ -371,7 +383,11 @@
     "headshot_kills": 10,
     "demo_kills": 18,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 5
+    "friendly_flashes_received": 5,
+    "rating_anterior": 15413,
+    "rating_partida": 15850,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:01:31Z"
   },
   {
     "match_id": "3857647049394618462",
@@ -404,7 +420,11 @@
     "headshot_kills": 6,
     "demo_kills": 12,
     "friendly_flashes_given": 6,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 17325,
+    "rating_partida": 17707,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:01:31Z"
   },
   {
     "match_id": "3857647049394618462",
@@ -438,7 +458,11 @@
     "headshot_kills": 6,
     "demo_kills": 11,
     "friendly_flashes_given": 0,
-    "friendly_flashes_received": 3
+    "friendly_flashes_received": 3,
+    "rating_anterior": 24766,
+    "rating_partida": 24999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:01:31Z"
   },
   {
     "match_id": "3857647049394618462",
@@ -473,7 +497,11 @@
     "headshot_kills": 7,
     "demo_kills": 15,
     "friendly_flashes_given": 4,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 14999,
+    "rating_partida": 15124,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T04:01:31Z"
   },
   {
     "match_id": "3857641268368638072",
@@ -508,7 +536,11 @@
     "headshot_kills": 14,
     "demo_kills": 20,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 2
+    "friendly_flashes_received": 2,
+    "rating_anterior": 24411,
+    "rating_partida": 24766,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T03:16:39Z"
   },
   {
     "match_id": "3857641268368638072",
@@ -542,7 +574,11 @@
     "headshot_kills": 6,
     "demo_kills": 16,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 6
+    "friendly_flashes_received": 6,
+    "rating_anterior": 16960,
+    "rating_partida": 17325,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T03:16:39Z"
   },
   {
     "match_id": "3857641268368638072",
@@ -732,7 +768,11 @@
     "headshot_kills": 6,
     "demo_kills": 19,
     "friendly_flashes_given": 2,
-    "friendly_flashes_received": 10
+    "friendly_flashes_received": 10,
+    "rating_anterior": 15000,
+    "rating_partida": 15413,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T03:16:39Z"
   },
   {
     "match_id": "3857641268368638072",
@@ -764,7 +804,11 @@
     "headshot_kills": 1,
     "demo_kills": 10,
     "friendly_flashes_given": 1,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 10640,
+    "rating_partida": 11008,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T03:16:39Z"
   },
   {
     "match_id": "3857641268368638072",
@@ -798,7 +842,11 @@
     "headshot_kills": 4,
     "demo_kills": 20,
     "friendly_flashes_given": 10,
-    "friendly_flashes_received": 1
+    "friendly_flashes_received": 1,
+    "rating_anterior": 14879,
+    "rating_partida": 14999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T03:16:39Z"
   },
   {
     "match_id": "3857635981263896692",
@@ -967,7 +1015,11 @@
     "headshot_kills": 7,
     "demo_kills": 21,
     "friendly_flashes_given": 1,
-    "friendly_flashes_received": 1
+    "friendly_flashes_received": 1,
+    "rating_anterior": 15001,
+    "rating_partida": 15000,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:35:37Z"
   },
   {
     "match_id": "3857635981263896692",
@@ -1004,7 +1056,11 @@
     "headshot_kills": 12,
     "demo_kills": 19,
     "friendly_flashes_given": 1,
-    "friendly_flashes_received": 3
+    "friendly_flashes_received": 3,
+    "rating_anterior": 24615,
+    "rating_partida": 24411,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:35:37Z"
   },
   {
     "match_id": "3857635981263896692",
@@ -1037,7 +1093,11 @@
     "headshot_kills": 3,
     "demo_kills": 9,
     "friendly_flashes_given": 1,
-    "friendly_flashes_received": 2
+    "friendly_flashes_received": 2,
+    "rating_anterior": 17147,
+    "rating_partida": 16960,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:35:37Z"
   },
   {
     "match_id": "3857635981263896692",
@@ -1070,7 +1130,11 @@
     "headshot_kills": 2,
     "demo_kills": 6,
     "friendly_flashes_given": 3,
-    "friendly_flashes_received": 1
+    "friendly_flashes_received": 1,
+    "rating_anterior": 10841,
+    "rating_partida": 10640,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:35:37Z"
   },
   {
     "match_id": "3857635981263896692",
@@ -1104,7 +1168,11 @@
     "headshot_kills": 4,
     "demo_kills": 10,
     "friendly_flashes_given": 1,
-    "friendly_flashes_received": 0
+    "friendly_flashes_received": 0,
+    "rating_anterior": 15000,
+    "rating_partida": 14879,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:35:37Z"
   },
   {
     "match_id": "3857631626167058680",
@@ -1138,7 +1206,11 @@
     "headshot_kills": 6,
     "demo_kills": 15,
     "friendly_flashes_given": 2,
-    "friendly_flashes_received": 8
+    "friendly_flashes_received": 8,
+    "rating_anterior": 17266,
+    "rating_partida": 17147,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:01:49Z"
   },
   {
     "match_id": "3857631626167058680",
@@ -1301,7 +1373,11 @@
     "headshot_kills": 9,
     "demo_kills": 16,
     "friendly_flashes_given": 12,
-    "friendly_flashes_received": 7
+    "friendly_flashes_received": 7,
+    "rating_anterior": 15101,
+    "rating_partida": 15001,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:01:49Z"
   },
   {
     "match_id": "3857631626167058680",
@@ -1334,7 +1410,11 @@
     "headshot_kills": 3,
     "demo_kills": 14,
     "friendly_flashes_given": 2,
-    "friendly_flashes_received": 11
+    "friendly_flashes_received": 11,
+    "rating_anterior": 24722,
+    "rating_partida": 24615,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:01:49Z"
   },
   {
     "match_id": "3857631626167058680",
@@ -1366,7 +1446,11 @@
     "headshot_kills": 5,
     "demo_kills": 8,
     "friendly_flashes_given": 14,
-    "friendly_flashes_received": 3
+    "friendly_flashes_received": 3,
+    "rating_anterior": 11114,
+    "rating_partida": 10841,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:01:49Z"
   },
   {
     "match_id": "3857631626167058680",
@@ -1401,7 +1485,11 @@
     "headshot_kills": 7,
     "demo_kills": 17,
     "friendly_flashes_given": 8,
-    "friendly_flashes_received": 9
+    "friendly_flashes_received": 9,
+    "rating_anterior": 15104,
+    "rating_partida": 15000,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T02:01:49Z"
   },
   {
     "match_id": "3857625555230785753",
@@ -1581,7 +1669,11 @@
     "headshot_kills": 7,
     "demo_kills": 17,
     "friendly_flashes_given": 6,
-    "friendly_flashes_received": 5
+    "friendly_flashes_received": 5,
+    "rating_anterior": 14999,
+    "rating_partida": 15101,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T01:14:42Z"
   },
   {
     "match_id": "3857625555230785753",
@@ -1613,7 +1705,11 @@
     "headshot_kills": 2,
     "demo_kills": 11,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 24345,
+    "rating_partida": 24722,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T01:14:42Z"
   },
   {
     "match_id": "3857625555230785753",
@@ -1646,7 +1742,11 @@
     "headshot_kills": 5,
     "demo_kills": 14,
     "friendly_flashes_given": 4,
-    "friendly_flashes_received": 6
+    "friendly_flashes_received": 6,
+    "rating_anterior": 14999,
+    "rating_partida": 15104,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-04T01:14:42Z"
   },
   {
     "match_id": "3857461158915080216",
@@ -1815,7 +1915,11 @@
     "headshot_kills": 6,
     "demo_kills": 15,
     "friendly_flashes_given": 3,
-    "friendly_flashes_received": 4
+    "friendly_flashes_received": 4,
+    "rating_anterior": 14897,
+    "rating_partida": 14999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:58:49Z"
   },
   {
     "match_id": "3857461158915080216",
@@ -1847,7 +1951,11 @@
     "headshot_kills": 5,
     "demo_kills": 7,
     "friendly_flashes_given": 3,
-    "friendly_flashes_received": 6
+    "friendly_flashes_received": 6,
+    "rating_anterior": 23973,
+    "rating_partida": 24345,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:58:49Z"
   },
   {
     "match_id": "3857461158915080216",
@@ -1883,7 +1991,11 @@
     "headshot_kills": 4,
     "demo_kills": 15,
     "friendly_flashes_given": 3,
-    "friendly_flashes_received": 3
+    "friendly_flashes_received": 3,
+    "rating_anterior": 14878,
+    "rating_partida": 14999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:58:49Z"
   },
   {
     "match_id": "3857456479548211388",
@@ -1921,7 +2033,11 @@
     "headshot_kills": 8,
     "demo_kills": 19,
     "friendly_flashes_given": 8,
-    "friendly_flashes_received": 8
+    "friendly_flashes_received": 8,
+    "rating_anterior": 24075,
+    "rating_partida": 23973,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:22:30Z"
   },
   {
     "match_id": "3857456479548211388",
@@ -2089,7 +2205,11 @@
     "headshot_kills": 7,
     "demo_kills": 16,
     "friendly_flashes_given": 10,
-    "friendly_flashes_received": 6
+    "friendly_flashes_received": 6,
+    "rating_anterior": 14999,
+    "rating_partida": 14897,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:22:30Z"
   },
   {
     "match_id": "3857456479548211388",
@@ -2122,7 +2242,11 @@
     "headshot_kills": 2,
     "demo_kills": 8,
     "friendly_flashes_given": 5,
-    "friendly_flashes_received": 6
+    "friendly_flashes_received": 6,
+    "rating_anterior": 14999,
+    "rating_partida": 14878,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-03T03:22:30Z"
   },
   {
     "match_id": "valve-outcome:3857273378649931860",
@@ -2155,7 +2279,11 @@
       "deagle": 1,
       "fiveseven": 2,
       "glock": 2
-    }
+    },
+    "rating_anterior": 14709,
+    "rating_partida": 14999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T03:09:23Z"
   },
   {
     "match_id": "valve-outcome:3857273378649931860",
@@ -2311,7 +2439,11 @@
       "fiveseven": 1,
       "mac10": 3,
       "mp9": 3
-    }
+    },
+    "rating_anterior": 14792,
+    "rating_partida": 14999,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T03:09:23Z"
   },
   {
     "match_id": "valve-outcome:3857273378649931860",
@@ -2343,7 +2475,11 @@
       "glock": 1,
       "mac10": 1,
       "xm1014": 4
-    }
+    },
+    "rating_anterior": 23694,
+    "rating_partida": 24075,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T03:09:23Z"
   },
   {
     "match_id": "valve-outcome:3857269047175413841",
@@ -2380,7 +2516,11 @@
       "m4a1": 2,
       "m4a1_silencer": 2,
       "usp_silencer": 1
-    }
+    },
+    "rating_anterior": 8640,
+    "rating_partida": 8995,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T02:23:52Z"
   },
   {
     "match_id": "valve-outcome:3857269047175413841",
@@ -2413,7 +2553,11 @@
       "glock": 2,
       "m4a1": 1,
       "usp_silencer": 1
-    }
+    },
+    "rating_anterior": 14326,
+    "rating_partida": 14709,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T02:23:52Z"
   },
   {
     "match_id": "valve-outcome:3857269047175413841",
@@ -2587,7 +2731,11 @@
       "m4a1_silencer": 5,
       "mac10": 2,
       "tec9": 1
-    }
+    },
+    "rating_anterior": 14405,
+    "rating_partida": 14792,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T02:23:52Z"
   },
   {
     "match_id": "valve-outcome:3857269047175413841",
@@ -2620,7 +2768,11 @@
       "m4a1_silencer": 3,
       "mac10": 1,
       "usp_silencer": 1
-    }
+    },
+    "rating_anterior": 17720,
+    "rating_partida": 18104,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T02:23:52Z"
   },
   {
     "match_id": "valve-outcome:3857269047175413841",
@@ -2655,7 +2807,11 @@
       "mac10": 1,
       "usp_silencer": 1,
       "xm1014": 2
-    }
+    },
+    "rating_anterior": 23306,
+    "rating_partida": 23694,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T02:23:52Z"
   },
   {
     "match_id": "valve-outcome:3857262926847017124",
@@ -2831,7 +2987,11 @@
       "m4a1": 8,
       "mac10": 1,
       "tec9": 2
-    }
+    },
+    "rating_anterior": 14035,
+    "rating_partida": 14405,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:35:13Z"
   },
   {
     "match_id": "valve-outcome:3857262926847017124",
@@ -2866,7 +3026,11 @@
       "galilar": 1,
       "glock": 2,
       "mp9": 1
-    }
+    },
+    "rating_anterior": 13973,
+    "rating_partida": 14326,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:35:13Z"
   },
   {
     "match_id": "valve-outcome:3857262926847017124",
@@ -2902,7 +3066,11 @@
       "mp9": 1,
       "tec9": 1,
       "usp_silencer": 1
-    }
+    },
+    "rating_anterior": 22943,
+    "rating_partida": 23306,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:35:13Z"
   },
   {
     "match_id": "valve-outcome:3857262926847017124",
@@ -2936,7 +3104,11 @@
       "mp9": 3,
       "tec9": 1,
       "usp_silencer": 2
-    }
+    },
+    "rating_anterior": 17350,
+    "rating_partida": 17720,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:35:13Z"
   },
   {
     "match_id": "valve-outcome:3857256563852968068",
@@ -2970,7 +3142,11 @@
       "glock": 2,
       "m4a1_silencer": 7,
       "mac10": 2
-    }
+    },
+    "rating_anterior": 17638,
+    "rating_partida": 17350,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:00:40Z"
   },
   {
     "match_id": "valve-outcome:3857256563852968068",
@@ -3129,7 +3305,11 @@
       "m4a1_silencer": 1,
       "ssg08": 1,
       "tec9": 4
-    }
+    },
+    "rating_anterior": 14351,
+    "rating_partida": 14035,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:00:40Z"
   },
   {
     "match_id": "valve-outcome:3857256563852968068",
@@ -3161,7 +3341,11 @@
       "galilar": 2,
       "m4a1": 2,
       "mac10": 1
-    }
+    },
+    "rating_anterior": 8828,
+    "rating_partida": 8640,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-02T01:00:40Z"
   },
   {
     "match_id": "valve-outcome:3857249135707029660",
@@ -3348,6 +3532,10 @@
       "m4a1_silencer": 3,
       "tec9": 1,
       "usp_silencer": 1
-    }
+    },
+    "rating_anterior": 14115,
+    "rating_partida": 14351,
+    "rating_fonte": "Demo Valve",
+    "inicio_utc": "2026-12-01T23:46:07Z"
   }
 ]

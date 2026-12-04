@@ -269,7 +269,9 @@ async function refreshMatches() {
     const enrichedRows=verifiedRows.map(row=>{
       const candidates=rows.filter(existing=>overlaps(existing,row));
       const linked=candidates.length===1?candidates[0]:null;
-      return {...row,rating_partida:linked?.rating_partida,ttd_ms:linked?.ttd_ms,preaim_graus:linked?.preaim_graus};
+      return {...row,rating_partida:row.rating_partida??linked?.rating_partida,
+        rating_fonte:row.rating_fonte??(Number.isFinite(linked?.rating_partida)?linked.fonte:null),
+        ttd_ms:linked?.ttd_ms,preaim_graus:linked?.preaim_graus};
     });
     matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...enrichedRows];
     matchLoaded=true;

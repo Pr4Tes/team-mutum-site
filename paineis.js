@@ -64,7 +64,7 @@ function renderPlayerTrend(rows) {
   const summary=$('trend-summary');
   box.replaceChildren();
   const metric=historyMetric[$('trend-metric').value];
-  const points=[...rows].reverse().map(row=>({date:row.data,value:metric.get(row)}))
+  const points=[...rows].reverse().map(row=>({date:row.data,value:metric.get(row),source:row.rating_fonte??row.fonte}))
     .filter(point=>Number.isFinite(point.value));
   if (!points.length) {
     summary.textContent='Sem dados para este gráfico na amostra escolhida.';
@@ -95,7 +95,7 @@ function renderPlayerTrend(rows) {
   if(last) chart.append(trendElement('polyline',{points:points.map((p,i)=>x(i)+','+y(p.value)).join(' '),class:'trend-series'}));
   points.forEach((point,i)=>{
     const dot=trendElement('circle',{cx:x(i),cy:y(point.value),r:points.length>40?2:3});
-    dot.append(trendElement('title',{},point.date.split('-').reverse().join('/')+' · '+num(point.value)));
+    dot.append(trendElement('title',{},point.date.split('-').reverse().join('/')+' · '+num(point.value)+($('trend-metric').value==='rating'&&point.source?' · '+point.source:'')));
     chart.append(dot);
   });
   const format=point=>point.date.slice(5).split('-').reverse().join('/');
