@@ -122,3 +122,67 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
 .home-chart-note{margin:12px 0 0!important;font-size:.875rem}
 @media(max-width:1050px){.home-chart-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.home-donut-content{grid-template-columns:1fr}.home-donut{width:115px}.home-donut-legend{width:100%}}
+@media(max-width:800px){
+  .site-content .wrap{padding-inline:clamp(8px,2.3vw,16px)}
+  .panel,.match-sheet,.home-chart-card,.trend-panel{min-width:0;padding:clamp(9px,2.8vw,16px)}
+  .panel[id]{scroll-margin-top:12px}
+  .hero{padding-block:20px 12px}
+  .hero-intro,.hero-meta p{overflow-wrap:anywhere}
+  .hero-actions{margin-top:13px;gap:6px}
+  .hero-actions a,.profile-tabs button,.metric-groups button,.home-donut-item,.player-link{min-height:44px}
+  .hero-actions a{display:grid;place-items:center;padding:6px 8px;text-align:center}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  .kpi{min-width:0;padding:8px}.kpi span{overflow-wrap:anywhere}
+  .hero-meta{display:block}
+  label.control{min-width:0}
+  .controls{align-items:stretch;padding:8px}
+  .controls .control{flex:1 1 120px}
+  .control select,.control input{min-height:44px;max-width:100%;font-size:16px}
+  .match-sheet .control select{width:100%}
+  .scroll{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#4a505a transparent}
+  .scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .scroll table{font-size:.875rem}
+  .scroll th,.scroll td{padding:8px}
+  #elenco .scroll th:first-child,#elenco .scroll td:first-child,
+  .match-sheet-team th:first-child,.match-sheet-team td:first-child,
+  #comparison th:first-child,#comparison td:first-child{
+    position:sticky;left:0;z-index:1;background:#0f1115;white-space:normal;min-width:88px;max-width:132px;overflow-wrap:anywhere
+  }
+  #elenco .scroll th:first-child,.match-sheet-team th:first-child,#comparison th:first-child{background:#191b20}
+  #home-kills-ranking table{white-space:normal}
+  #home-kills-ranking th,#home-kills-ranking td{padding:7px 4px}
+  #home-kills-ranking td:nth-child(2){overflow-wrap:anywhere}
+  .match-sheet-team h4{padding:8px 9px}
+  .trend-controls{gap:6px}
+  .trend-controls .control{width:100%}
+  #trend-chart{overflow-x:auto;overscroll-behavior-x:contain}
+  #trend-chart .trend-svg{width:100%;min-width:440px}
+  .player-sidebar,.player-main{min-width:0}
+  .player-list{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .player-link{scroll-snap-align:start}
+  .player-name .secondary-action{min-height:44px;display:inline-flex;align-items:center}
+  .player-name h3,.player-name p{overflow-wrap:anywhere}
+}
+@media(max-width:540px){
+  .hero-main{grid-template-columns:minmax(0,1fr) 60px}
+  .hero-main>div{min-width:0}
+  .hero h1{letter-spacing:-.055em;overflow-wrap:anywhere}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ranking-board{gap:6px}
+  .home-chart-card{overflow-wrap:anywhere}
+  .home-donut-content{grid-template-columns:minmax(0,1fr)}
+  .home-donut{width:min(100%,155px)}
+  .player-identity{gap:9px;padding:9px}
+  .avatar-large{width:48px}
+  .player-name{flex-basis:95px}
+  .profile-tabs button{padding-inline:8px;font-size:.875rem}
+  .profile-metrics{gap:6px}
+  .profile-metric{flex-wrap:wrap;align-items:start;overflow-wrap:anywhere}
+  .profile-donut{width:28px}
+  .profile dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  .hero-main{grid-template-columns:minmax(0,1fr) 45px}
+  .profile-metrics{grid-template-columns:minmax(0,1fr)}
+  .controls .control{flex-basis:100%}
+}

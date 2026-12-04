@@ -20,7 +20,13 @@ function matchWindow(kind) {
 function matchesTable(id, headings, rows) {
   const container = $(id);
   container.replaceChildren();
-  if (!rows.length) return;
+  if (!rows.length) {
+    container.removeAttribute('tabindex');
+    return;
+  }
+  container.tabIndex=0;
+  container.setAttribute('role','region');
+  container.setAttribute('aria-label','Tabela · '+headings.slice(0,3).join(', '));
   const table = node('table'), head = node('thead'), body = node('tbody');
   const header = node('tr');
   for (const label of headings) { const th = node('th',label); th.scope='col'; header.append(th); }
