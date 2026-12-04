@@ -31,6 +31,8 @@ const demoMetrics = {
   hs_pct: ['Porcentagem de HS', 'Abates com headshot divididos pelos abates contra adversários nas demos.'],
   grenade_damage: ['Dano de granadas', 'Dano à vida dos inimigos, incluindo HE e fogo de Molotov ou incendiária.'],
   enemy_flashes: ['Inimigos cegados', 'Ocorrências de cegamento em adversários. Uma flash pode cegar vários.'],
+  friendly_flashes_given: ['Aliados cegados', 'Vezes que suas flashes cegaram colegas. Uma flash pode contar para vários colegas.'],
+  friendly_flashes_received: ['Cegamentos recebidos de aliados', 'Vezes que você foi cegado por flashes de colegas. Exclui suas próprias flashes.'],
   flash_assists: ['Assistências de flash', 'Assistências de cegamento registradas pela Valve.'],
   first_kills: ['Primeiros abates', 'Primeiro abate contra um adversário em cada rodada.'],
   multi_kill_rounds: ['Rodadas com 2+ abates', 'Rodadas com dois ou mais abates contra adversários.'],

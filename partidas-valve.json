@@ -150,7 +150,9 @@
     },
     "he_damage": 68,
     "headshot_kills": 7,
-    "demo_kills": 14
+    "demo_kills": 14,
+    "friendly_flashes_given": 4,
+    "friendly_flashes_received": 5
   },
   {
     "match_id": "3857651662189494287",
@@ -181,7 +183,9 @@
     },
     "he_damage": 47,
     "headshot_kills": 3,
-    "demo_kills": 5
+    "demo_kills": 5,
+    "friendly_flashes_given": 2,
+    "friendly_flashes_received": 2
   },
   {
     "match_id": "3857647049394618462",
@@ -214,7 +218,9 @@
     },
     "he_damage": 7,
     "headshot_kills": 9,
-    "demo_kills": 21
+    "demo_kills": 21,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857647049394618462",
@@ -363,7 +369,9 @@
     },
     "he_damage": 86,
     "headshot_kills": 10,
-    "demo_kills": 18
+    "demo_kills": 18,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 5
   },
   {
     "match_id": "3857647049394618462",
@@ -394,7 +402,9 @@
     },
     "he_damage": 18,
     "headshot_kills": 6,
-    "demo_kills": 12
+    "demo_kills": 12,
+    "friendly_flashes_given": 6,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857647049394618462",
@@ -426,7 +436,9 @@
     },
     "he_damage": 24,
     "headshot_kills": 6,
-    "demo_kills": 11
+    "demo_kills": 11,
+    "friendly_flashes_given": 0,
+    "friendly_flashes_received": 3
   },
   {
     "match_id": "3857647049394618462",
@@ -459,7 +471,9 @@
     },
     "he_damage": 11,
     "headshot_kills": 7,
-    "demo_kills": 15
+    "demo_kills": 15,
+    "friendly_flashes_given": 4,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857641268368638072",
@@ -492,7 +506,9 @@
     },
     "he_damage": 125,
     "headshot_kills": 14,
-    "demo_kills": 20
+    "demo_kills": 20,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 2
   },
   {
     "match_id": "3857641268368638072",
@@ -524,7 +540,9 @@
     },
     "he_damage": 51,
     "headshot_kills": 6,
-    "demo_kills": 16
+    "demo_kills": 16,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 6
   },
   {
     "match_id": "3857641268368638072",
@@ -712,7 +730,9 @@
     },
     "he_damage": 82,
     "headshot_kills": 6,
-    "demo_kills": 19
+    "demo_kills": 19,
+    "friendly_flashes_given": 2,
+    "friendly_flashes_received": 10
   },
   {
     "match_id": "3857641268368638072",
@@ -742,7 +762,9 @@
     },
     "he_damage": 0,
     "headshot_kills": 1,
-    "demo_kills": 10
+    "demo_kills": 10,
+    "friendly_flashes_given": 1,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857641268368638072",
@@ -774,7 +796,9 @@
     },
     "he_damage": 174,
     "headshot_kills": 4,
-    "demo_kills": 20
+    "demo_kills": 20,
+    "friendly_flashes_given": 10,
+    "friendly_flashes_received": 1
   },
   {
     "match_id": "3857635981263896692",
@@ -941,7 +965,9 @@
     },
     "he_damage": 141,
     "headshot_kills": 7,
-    "demo_kills": 21
+    "demo_kills": 21,
+    "friendly_flashes_given": 1,
+    "friendly_flashes_received": 1
   },
   {
     "match_id": "3857635981263896692",
@@ -976,7 +1002,9 @@
     },
     "he_damage": 42,
     "headshot_kills": 12,
-    "demo_kills": 19
+    "demo_kills": 19,
+    "friendly_flashes_given": 1,
+    "friendly_flashes_received": 3
   },
   {
     "match_id": "3857635981263896692",
@@ -1007,7 +1035,9 @@
     },
     "he_damage": 221,
     "headshot_kills": 3,
-    "demo_kills": 9
+    "demo_kills": 9,
+    "friendly_flashes_given": 1,
+    "friendly_flashes_received": 2
   },
   {
     "match_id": "3857635981263896692",
@@ -1038,7 +1068,9 @@
     },
     "he_damage": 182,
     "headshot_kills": 2,
-    "demo_kills": 6
+    "demo_kills": 6,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 1
   },
   {
     "match_id": "3857635981263896692",
@@ -1070,7 +1102,9 @@
     },
     "he_damage": 146,
     "headshot_kills": 4,
-    "demo_kills": 10
+    "demo_kills": 10,
+    "friendly_flashes_given": 1,
+    "friendly_flashes_received": 0
   },
   {
     "match_id": "3857631626167058680",
@@ -1102,7 +1136,9 @@
     },
     "he_damage": 35,
     "headshot_kills": 6,
-    "demo_kills": 15
+    "demo_kills": 15,
+    "friendly_flashes_given": 2,
+    "friendly_flashes_received": 8
   },
   {
     "match_id": "3857631626167058680",
@@ -1263,7 +1299,9 @@
     },
     "he_damage": 106,
     "headshot_kills": 9,
-    "demo_kills": 16
+    "demo_kills": 16,
+    "friendly_flashes_given": 12,
+    "friendly_flashes_received": 7
   },
   {
     "match_id": "3857631626167058680",
@@ -1294,7 +1332,9 @@
     },
     "he_damage": 319,
     "headshot_kills": 3,
-    "demo_kills": 14
+    "demo_kills": 14,
+    "friendly_flashes_given": 2,
+    "friendly_flashes_received": 11
   },
   {
     "match_id": "3857631626167058680",
@@ -1324,7 +1364,9 @@
     },
     "he_damage": 0,
     "headshot_kills": 5,
-    "demo_kills": 8
+    "demo_kills": 8,
+    "friendly_flashes_given": 14,
+    "friendly_flashes_received": 3
   },
   {
     "match_id": "3857631626167058680",
@@ -1357,7 +1399,9 @@
     },
     "he_damage": 140,
     "headshot_kills": 7,
-    "demo_kills": 17
+    "demo_kills": 17,
+    "friendly_flashes_given": 8,
+    "friendly_flashes_received": 9
   },
   {
     "match_id": "3857625555230785753",
@@ -1535,7 +1579,9 @@
     },
     "he_damage": 10,
     "headshot_kills": 7,
-    "demo_kills": 17
+    "demo_kills": 17,
+    "friendly_flashes_given": 6,
+    "friendly_flashes_received": 5
   },
   {
     "match_id": "3857625555230785753",
@@ -1565,7 +1611,9 @@
     },
     "he_damage": 118,
     "headshot_kills": 2,
-    "demo_kills": 11
+    "demo_kills": 11,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857625555230785753",
@@ -1596,7 +1644,9 @@
     },
     "he_damage": 170,
     "headshot_kills": 5,
-    "demo_kills": 14
+    "demo_kills": 14,
+    "friendly_flashes_given": 4,
+    "friendly_flashes_received": 6
   },
   {
     "match_id": "3857461158915080216",
@@ -1763,7 +1813,9 @@
     },
     "he_damage": 209,
     "headshot_kills": 6,
-    "demo_kills": 15
+    "demo_kills": 15,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 4
   },
   {
     "match_id": "3857461158915080216",
@@ -1793,7 +1845,9 @@
     },
     "he_damage": 37,
     "headshot_kills": 5,
-    "demo_kills": 7
+    "demo_kills": 7,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 6
   },
   {
     "match_id": "3857461158915080216",
@@ -1827,7 +1881,9 @@
     },
     "he_damage": 101,
     "headshot_kills": 4,
-    "demo_kills": 15
+    "demo_kills": 15,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 3
   },
   {
     "match_id": "3857456479548211388",
@@ -1863,7 +1919,9 @@
     },
     "he_damage": 126,
     "headshot_kills": 8,
-    "demo_kills": 19
+    "demo_kills": 19,
+    "friendly_flashes_given": 8,
+    "friendly_flashes_received": 8
   },
   {
     "match_id": "3857456479548211388",
@@ -2029,7 +2087,9 @@
     },
     "he_damage": 62,
     "headshot_kills": 7,
-    "demo_kills": 16
+    "demo_kills": 16,
+    "friendly_flashes_given": 10,
+    "friendly_flashes_received": 6
   },
   {
     "match_id": "3857456479548211388",
@@ -2060,6 +2120,8 @@
     },
     "he_damage": 65,
     "headshot_kills": 2,
-    "demo_kills": 8
+    "demo_kills": 8,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 6
   }
 ]
