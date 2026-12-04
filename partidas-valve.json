@@ -2123,5 +2123,1231 @@
     "demo_kills": 8,
     "friendly_flashes_given": 5,
     "friendly_flashes_received": 6
+  },
+  {
+    "match_id": "valve-outcome:3857273378649931860",
+    "steam_id": "76561198963815982",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:6",
+    "rounds": 19,
+    "kills": 16,
+    "deaths": 8,
+    "assists": 8,
+    "first_kills": 2,
+    "adr_fonte": 144.5,
+    "fonte": "Valve",
+    "multi_kill_rounds": 3,
+    "flash_assists": 2,
+    "grenade_damage": 358,
+    "enemy_flashes": 9,
+    "he_damage": 319,
+    "headshot_kills": 10,
+    "demo_kills": 16,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 5,
+    "weapon_kills": {
+      "ak47": 5,
+      "awp": 6,
+      "deagle": 1,
+      "fiveseven": 2,
+      "glock": 2
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857273378649931860",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:6",
+    "rounds": 19,
+    "kills": 15,
+    "deaths": 14,
+    "assists": 5,
+    "first_kills": 4,
+    "adr_fonte": 143.3,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "xm1014"
+        },
+        {
+          "round": 7,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 8,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 9,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "mag7"
+        },
+        {
+          "round": 11,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 13,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "fiveseven"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mp7"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "ak47"
+        },
+        {
+          "round": 16,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        }
+      ],
+      "team_flashes": {
+        "allies": 45,
+        "opponents": 15
+      }
+    },
+    "multi_kill_rounds": 4,
+    "flash_assists": 0,
+    "grenade_damage": 113,
+    "enemy_flashes": 8,
+    "he_damage": 93,
+    "headshot_kills": 8,
+    "demo_kills": 15,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 3,
+    "weapon_kills": {
+      "ak47": 3,
+      "awp": 4,
+      "deagle": 1,
+      "fiveseven": 1,
+      "mac10": 3,
+      "mp9": 3
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857273378649931860",
+    "steam_id": "76561197973553682",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:6",
+    "rounds": 19,
+    "kills": 10,
+    "deaths": 12,
+    "assists": 6,
+    "first_kills": 1,
+    "adr_fonte": 87.7,
+    "fonte": "Valve",
+    "multi_kill_rounds": 1,
+    "flash_assists": 0,
+    "grenade_damage": 78,
+    "enemy_flashes": 13,
+    "he_damage": 53,
+    "headshot_kills": 8,
+    "demo_kills": 10,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 2,
+    "weapon_kills": {
+      "ak47": 4,
+      "glock": 1,
+      "mac10": 1,
+      "xm1014": 4
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857269047175413841",
+    "steam_id": "76561198170417547",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:9",
+    "rounds": 22,
+    "kills": 22,
+    "deaths": 12,
+    "assists": 5,
+    "first_kills": 3,
+    "adr_fonte": 119.5,
+    "fonte": "Valve",
+    "multi_kill_rounds": 5,
+    "flash_assists": 0,
+    "grenade_damage": 265,
+    "enemy_flashes": 10,
+    "he_damage": 250,
+    "headshot_kills": 9,
+    "demo_kills": 21,
+    "friendly_flashes_given": 8,
+    "friendly_flashes_received": 3,
+    "weapon_kills": {
+      "ak47": 3,
+      "awp": 4,
+      "fiveseven": 1,
+      "galilar": 5,
+      "glock": 2,
+      "inferno": 1,
+      "m4a1": 2,
+      "m4a1_silencer": 2,
+      "usp_silencer": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857269047175413841",
+    "steam_id": "76561198963815982",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:9",
+    "rounds": 22,
+    "kills": 14,
+    "deaths": 13,
+    "assists": 10,
+    "first_kills": 2,
+    "adr_fonte": 89.9,
+    "fonte": "Valve",
+    "multi_kill_rounds": 2,
+    "flash_assists": 0,
+    "grenade_damage": 420,
+    "enemy_flashes": 12,
+    "he_damage": 311,
+    "headshot_kills": 4,
+    "demo_kills": 13,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 1,
+    "weapon_kills": {
+      "ak47": 8,
+      "galilar": 1,
+      "glock": 2,
+      "m4a1": 1,
+      "usp_silencer": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857269047175413841",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:9",
+    "rounds": 22,
+    "kills": 21,
+    "deaths": 15,
+    "assists": 4,
+    "first_kills": 2,
+    "adr_fonte": 121.8,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 2,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "mac10"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 4,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "famas"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "famas"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "galilar"
+        },
+        {
+          "round": 9,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 10,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 11,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "glock"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 15,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "xm1014"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "hegrenade"
+        },
+        {
+          "round": 17,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 18,
+          "attacker": "76561198963815982",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": "76561198170417547",
+          "weapon": "ak47"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "ak47"
+        },
+        {
+          "round": 21,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 22,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        }
+      ],
+      "team_flashes": {
+        "allies": 48,
+        "opponents": 66
+      }
+    },
+    "multi_kill_rounds": 5,
+    "flash_assists": 0,
+    "grenade_damage": 169,
+    "enemy_flashes": 9,
+    "he_damage": 169,
+    "headshot_kills": 13,
+    "demo_kills": 21,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 2,
+    "weapon_kills": {
+      "ak47": 11,
+      "fiveseven": 1,
+      "knife": 1,
+      "m4a1_silencer": 5,
+      "mac10": 2,
+      "tec9": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857269047175413841",
+    "steam_id": "76561199000030440",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:9",
+    "rounds": 22,
+    "kills": 15,
+    "deaths": 14,
+    "assists": 11,
+    "first_kills": 4,
+    "adr_fonte": 117.7,
+    "fonte": "Valve",
+    "multi_kill_rounds": 3,
+    "flash_assists": 0,
+    "grenade_damage": 228,
+    "enemy_flashes": 7,
+    "he_damage": 198,
+    "headshot_kills": 5,
+    "demo_kills": 15,
+    "friendly_flashes_given": 0,
+    "friendly_flashes_received": 6,
+    "weapon_kills": {
+      "ak47": 8,
+      "awp": 2,
+      "m4a1_silencer": 3,
+      "mac10": 1,
+      "usp_silencer": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857269047175413841",
+    "steam_id": "76561197973553682",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:9",
+    "rounds": 22,
+    "kills": 11,
+    "deaths": 12,
+    "assists": 5,
+    "first_kills": 2,
+    "adr_fonte": 68.0,
+    "fonte": "Valve",
+    "multi_kill_rounds": 2,
+    "flash_assists": 0,
+    "grenade_damage": 200,
+    "enemy_flashes": 10,
+    "he_damage": 174,
+    "headshot_kills": 5,
+    "demo_kills": 11,
+    "friendly_flashes_given": 2,
+    "friendly_flashes_received": 4,
+    "weapon_kills": {
+      "ak47": 4,
+      "bizon": 1,
+      "m4a1": 1,
+      "m4a1_silencer": 1,
+      "mac10": 1,
+      "usp_silencer": 1,
+      "xm1014": 2
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857262926847017124",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "ANCIENT",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:10",
+    "rounds": 23,
+    "kills": 26,
+    "deaths": 17,
+    "assists": 10,
+    "first_kills": 3,
+    "adr_fonte": 143.6,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "ak47"
+        },
+        {
+          "round": 11,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 14,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 15,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 16,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": "76561197973553682",
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 20,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 21,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 22,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "ak47"
+        },
+        {
+          "round": 23,
+          "attacker": "76561197973553682",
+          "victim": null,
+          "weapon": "m4a1"
+        }
+      ],
+      "team_flashes": null
+    },
+    "multi_kill_rounds": 7,
+    "flash_assists": 1,
+    "grenade_damage": 101,
+    "enemy_flashes": 10,
+    "he_damage": 76,
+    "headshot_kills": 11,
+    "demo_kills": 26,
+    "friendly_flashes_given": 13,
+    "friendly_flashes_received": 8,
+    "weapon_kills": {
+      "ak47": 14,
+      "fiveseven": 1,
+      "m4a1": 8,
+      "mac10": 1,
+      "tec9": 2
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857262926847017124",
+    "steam_id": "76561198963815982",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "ANCIENT",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:10",
+    "rounds": 23,
+    "kills": 18,
+    "deaths": 12,
+    "assists": 5,
+    "first_kills": 0,
+    "adr_fonte": 102.0,
+    "fonte": "Valve",
+    "multi_kill_rounds": 5,
+    "flash_assists": 0,
+    "grenade_damage": 110,
+    "enemy_flashes": 16,
+    "he_damage": 78,
+    "headshot_kills": 10,
+    "demo_kills": 18,
+    "friendly_flashes_given": 9,
+    "friendly_flashes_received": 5,
+    "weapon_kills": {
+      "ak47": 8,
+      "awp": 2,
+      "deagle": 3,
+      "elite": 1,
+      "galilar": 1,
+      "glock": 2,
+      "mp9": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857262926847017124",
+    "steam_id": "76561197973553682",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "ANCIENT",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:10",
+    "rounds": 23,
+    "kills": 18,
+    "deaths": 13,
+    "assists": 14,
+    "first_kills": 2,
+    "adr_fonte": 99.8,
+    "fonte": "Valve",
+    "multi_kill_rounds": 3,
+    "flash_assists": 4,
+    "grenade_damage": 209,
+    "enemy_flashes": 27,
+    "he_damage": 163,
+    "headshot_kills": 7,
+    "demo_kills": 18,
+    "friendly_flashes_given": 5,
+    "friendly_flashes_received": 7,
+    "weapon_kills": {
+      "ak47": 6,
+      "galilar": 2,
+      "m4a1": 5,
+      "m4a1_silencer": 1,
+      "mac10": 1,
+      "mp9": 1,
+      "tec9": 1,
+      "usp_silencer": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857262926847017124",
+    "steam_id": "76561199000030440",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "ANCIENT",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:10",
+    "rounds": 23,
+    "kills": 18,
+    "deaths": 15,
+    "assists": 10,
+    "first_kills": 3,
+    "adr_fonte": 97.7,
+    "fonte": "Valve",
+    "multi_kill_rounds": 6,
+    "flash_assists": 0,
+    "grenade_damage": 229,
+    "enemy_flashes": 12,
+    "he_damage": 191,
+    "headshot_kills": 8,
+    "demo_kills": 18,
+    "friendly_flashes_given": 9,
+    "friendly_flashes_received": 13,
+    "weapon_kills": {
+      "ak47": 7,
+      "famas": 1,
+      "m4a1": 4,
+      "mp9": 3,
+      "tec9": 1,
+      "usp_silencer": 2
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857256563852968068",
+    "steam_id": "76561199000030440",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "MIRAGE",
+    "modalidade": "Premier",
+    "resultado": "L",
+    "placar": "L6:13",
+    "rounds": 19,
+    "kills": 20,
+    "deaths": 14,
+    "assists": 0,
+    "first_kills": 2,
+    "adr_fonte": 138.5,
+    "fonte": "Valve",
+    "multi_kill_rounds": 8,
+    "flash_assists": 0,
+    "grenade_damage": 24,
+    "enemy_flashes": 6,
+    "he_damage": 18,
+    "headshot_kills": 11,
+    "demo_kills": 20,
+    "friendly_flashes_given": 0,
+    "friendly_flashes_received": 1,
+    "weapon_kills": {
+      "ak47": 5,
+      "awp": 3,
+      "galilar": 1,
+      "glock": 2,
+      "m4a1_silencer": 7,
+      "mac10": 2
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857256563852968068",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "MIRAGE",
+    "modalidade": "Premier",
+    "resultado": "L",
+    "placar": "L6:13",
+    "rounds": 19,
+    "kills": 16,
+    "deaths": 15,
+    "assists": 4,
+    "first_kills": 1,
+    "adr_fonte": 140.9,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "mac10"
+        },
+        {
+          "round": 3,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mac10"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": "76561198170417547",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": "76561198170417547",
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "mac10"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": "76561198170417547",
+          "weapon": "ak47"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "ak47"
+        },
+        {
+          "round": 10,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561199000030440",
+          "weapon": "mac10"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 13,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 14,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "galilar"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 16,
+          "attacker": "76561198170417547",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": "76561199000030440",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 19,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ssg08"
+        }
+      ],
+      "team_flashes": {
+        "allies": 27,
+        "opponents": 34
+      }
+    },
+    "multi_kill_rounds": 4,
+    "flash_assists": 0,
+    "grenade_damage": 266,
+    "enemy_flashes": 9,
+    "he_damage": 186,
+    "headshot_kills": 3,
+    "demo_kills": 16,
+    "friendly_flashes_given": 4,
+    "friendly_flashes_received": 3,
+    "weapon_kills": {
+      "ak47": 2,
+      "awp": 2,
+      "famas": 1,
+      "fiveseven": 1,
+      "knife": 2,
+      "m4a1": 2,
+      "m4a1_silencer": 1,
+      "ssg08": 1,
+      "tec9": 4
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857256563852968068",
+    "steam_id": "76561198170417547",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "MIRAGE",
+    "modalidade": "Premier",
+    "resultado": "L",
+    "placar": "L6:13",
+    "rounds": 19,
+    "kills": 7,
+    "deaths": 17,
+    "assists": 3,
+    "first_kills": 3,
+    "adr_fonte": 58.5,
+    "fonte": "Valve",
+    "multi_kill_rounds": 1,
+    "flash_assists": 0,
+    "grenade_damage": 13,
+    "enemy_flashes": 0,
+    "he_damage": 11,
+    "headshot_kills": 4,
+    "demo_kills": 7,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 3,
+    "weapon_kills": {
+      "ak47": 2,
+      "galilar": 2,
+      "m4a1": 2,
+      "mac10": 1
+    }
+  },
+  {
+    "match_id": "valve-outcome:3857249135707029660",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-01",
+    "precisao_data": "oficial",
+    "mapa": "INFERNO",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:11",
+    "rounds": 24,
+    "kills": 29,
+    "deaths": 15,
+    "assists": 7,
+    "first_kills": 4,
+    "adr_fonte": 154.9,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "glock"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": null,
+          "weapon": "deagle"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 8,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 9,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "famas"
+        },
+        {
+          "round": 12,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": null,
+          "weapon": "hegrenade"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mp9"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": null,
+          "weapon": "galilar"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "awp"
+        },
+        {
+          "round": 18,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 20,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 21,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 22,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 23,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1"
+        },
+        {
+          "round": 24,
+          "attacker": null,
+          "victim": null,
+          "weapon": "galilar"
+        }
+      ],
+      "team_flashes": {
+        "allies": 41,
+        "opponents": 69
+      }
+    },
+    "multi_kill_rounds": 9,
+    "flash_assists": 0,
+    "grenade_damage": 222,
+    "enemy_flashes": 13,
+    "he_damage": 221,
+    "headshot_kills": 15,
+    "demo_kills": 29,
+    "friendly_flashes_given": 8,
+    "friendly_flashes_received": 5,
+    "weapon_kills": {
+      "ak47": 19,
+      "fiveseven": 1,
+      "hegrenade": 1,
+      "m4a1": 3,
+      "m4a1_silencer": 3,
+      "tec9": 1,
+      "usp_silencer": 1
+    }
   }
 ]
