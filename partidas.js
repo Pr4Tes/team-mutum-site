@@ -54,13 +54,14 @@ const groups = {
   Desempenho:Object.keys(generalMetrics),
   Utilidade:['he_damage','grenade_damage','enemy_flashes','flash_assists','friendly_flashes_given','friendly_flashes_received'],
   Armas:['shotguns',...featuredWeapons.map(w=>'weapon:'+w)],
-  Impacto:['impact','impact_match','best_impact','multi_kill_rounds','hs_pct','headshot_kills','demo_openings'],
+  Impacto:['impact','impact_match','best_impact','multi_kill_rounds','hs_pct','headshot_kills','demo_openings','opening_deaths'],
 };
 const additionalMetrics = {
   impact_match:['Impacto médio por partida','Soma de primeiros abates, rodadas com 2+ abates e assistências de flash, dividida pelo número de demos.'],
   best_impact:['Maior impacto em uma partida','Melhor pontuação de impacto bruta em uma demo individual.'],
   headshot_kills:['Abates com headshot','Total registrado nas demos.'],
   demo_openings:['Primeiros abates nas demos','Primeiro abate contra um adversário em cada rodada, confirmado pela demo.'],
+  opening_deaths:['Primeiras mortes nas demos','Vezes que o jogador do elenco foi a vítima do primeiro abate da rodada.'],
 };
 const demoDefinitions={...demoMetrics,...additionalMetrics};
 const defaultLeaders=['first_kills','he_damage','friendly_flashes_given','hs_pct'];
@@ -184,10 +185,18 @@ function renderDemoDetails(rows,names,formatDate,player) {
   const matchLabel=row=>[formatDate(row.data),row.mapa,row.placar];
   matchesTable('demo-teams',['Data','Mapa','Placar','Equipe de referência','Cegamentos da equipe','Cegamentos dos adversários'],
     teamRows.map(row=>[...matchLabel(row),names.get(row.steam_id),row.demo_match.team_flashes.allies,row.demo_match.team_flashes.opponents]));
-  matchesTable('demo-openings',['Data','Mapa','Placar','Rodada','Primeiro abate','Vítima','Arma'],
-    matches.flatMap(row=>row.demo_match.openings.filter(event=>!player||event.attacker===player)
-      .map(event=>[...matchLabel(row),event.round,names.get(event.attacker)??'Fora do elenco',
-        names.get(event.victim)??'Fora do elenco',weaponNames[event.weapon]??event.weapon.toUpperCase()])));
+  const openings=matches.flatMap(row=>row.demo_match.openings
+    .filter(event=>(names.has(event.attacker)||names.has(event.victim))&&
+      (!player||event.attacker===player||event.victim===player))
+    .map(event=>[formatDate(row.data),row.mapa,event.round,
+      names.has(event.attacker)&&names.has(event.victim)?'Abate e morte do elenco':
+        names.has(event.attacker)?'Primeiro abate':'Primeira morte',
+      names.get(event.attacker)??'Adversário',names.get(event.victim)??'Adversário',
+      weaponNames[event.weapon]??event.weapon.toUpperCase()]));
+  $('demo-openings-summary').textContent=openings.length
+    ? openings.length+' aberturas com participação do elenco.'
+    : 'Nenhuma abertura do elenco disponível para este recorte.';
+  matchesTable('demo-openings',['Data','Mapa','Rodada','Evento','Autor','Vítima','Arma'],openings);
 }
 function renderMatches() {
   const range=matchWindow($('match-period').value), mode=$('match-mode').value, sid=$('match-player').value;
@@ -209,7 +218,7 @@ function renderMatches() {
   const label=range?`${formatDate(range[0])} a ${formatDate(range[1])}`:'Todo o histórico disponível';
   $('match-summary').textContent=filtered.length?`${label} · ${filtered.length} registros de jogador · Fontes: ${[...new Set(filtered.map(r=>r.fonte))].sort().join(', ')}.`:`${label} · Nenhum registro disponível para este filtro.`;
   matchesTable('match-ranking',['Jogador','Registros','Abates','Mortes','Assistências','Primeiros abates','Empates','ADR'],scoreboard.map(([id,t])=>[names.get(id),t.count,...t.stats.map(([n,known])=>known?n:null),t.ties,t.rounds?num(t.damage/t.rounds):null]));
-  matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR','Impacto'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte),r.weapon_kills?impactPoints(r):null]));
+  matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR','Impacto','Fonte'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte),r.weapon_kills?impactPoints(r):null,r.fonte]));
 }
 async function refreshMatches() {
   if (matchRefreshing || location.protocol==='file:') return;
@@ -226,7 +235,16 @@ async function refreshMatches() {
       existing.mapa===verified.mapa && existing.placar===verified.placar &&
       existing.kills===verified.kills && existing.deaths===verified.deaths &&
       Math.abs(Date.parse(existing.data)-Date.parse(verified.data))<=days;
-    matchRows=[...rows.filter(row=>!valveRows.some(verified=>overlaps(row,verified))), ...valveRows];
+    const openingDeaths=new Map();
+    for (const row of valveRows) {
+      for (const event of row.demo_match?.openings??[]) {
+        if (!event.victim) continue;
+        const key=row.match_id+':'+event.victim;
+        openingDeaths.set(key,(openingDeaths.get(key)??0)+1);
+      }
+    }
+    const verifiedRows=valveRows.map(row=>({...row,opening_deaths:openingDeaths.get(row.match_id+':'+row.steam_id)??0}));
+    matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...verifiedRows];
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
     renderMatches();

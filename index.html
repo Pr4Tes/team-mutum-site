@@ -37,7 +37,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <div class="kpis" id="kpis"></div><div class="hero-meta"><p id="period"></p><p id="sync-status" role="status"></p><p id="profile-source"></p></div></div></header>
 <main class="wrap">
 <section class="panel" id="partidas" aria-labelledby="title-matches"><h2 id="title-matches">Rankings do elenco</h2>
-<div class="controls"><label class="control">Período<select id="match-period"><option value="week">Esta semana</option><option value="month" selected>Este mês</option><option value="previous">Mês passado</option><option value="90days">Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
+<div class="controls"><label class="control">Período<select id="match-period"><option value="week">Esta semana</option><option value="month">Este mês</option><option value="previous">Mês passado</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
 <label class="control">Modalidade<select id="match-mode"><option value="">Todas</option></select></label><label class="control">Jogador<select id="match-player"><option value="">Todo o elenco</option></select></label></div>
 <p id="match-summary" class="muted" role="status"></p>
 <div class="ranking-board" id="ranking-board" aria-label="Líderes do recorte"></div>
@@ -50,7 +50,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 <div class="scroll" id="match-ranking"></div>
 <details open><summary>Placares e desempenho por partida</summary><div class="scroll" id="match-rows"></div></details>
 <details><summary>Adversários cegados por equipe</summary><p id="demo-team-summary" class="muted"></p><div class="scroll" id="demo-teams"></div></details>
-<details><summary>Primeiro abate de cada rodada</summary><div class="scroll" id="demo-openings"></div></details></section>
+<details><summary>Primeiros abates e primeiras mortes do elenco</summary><p id="demo-openings-summary" class="muted"></p><div class="scroll" id="demo-openings"></div></details></section>
 
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">OVR e posição geral dependem de cobertura nos oito atributos. A tabela mostra os dados publicados por jogador.</p><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todos</option><option value="matches">Com partidas coletadas</option><option value="notes">Com notas provisórias</option><option value="missing">Sem partidas coletadas</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR</th><th>K/D</th><th>Steam (h)</th><th>Confiança nas notas</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
