@@ -6,14 +6,20 @@ body{background:var(--bg);color:var(--text)}
 .section-nav a:first-child,.section-nav a{color:var(--soft)}
 .section-nav a:hover,.section-nav a:focus-visible{background:#252f22;color:var(--gold)}
 .section-nav .brand{display:flex;align-items:center;gap:10px;padding:4px 0;color:var(--text);white-space:nowrap}
-.brand img{object-fit:contain;border-radius:6px}
+.brand img{object-fit:contain;mix-blend-mode:screen;clip-path:circle(48%)}
 .nav-links{display:flex;overflow:auto}
-.hero{overflow:hidden;background:radial-gradient(ellipse at 78% 30%,#27381f 0%,transparent 45%),linear-gradient(120deg,#161b15,#111310 70%);padding:36px 0 19px;border-bottom:1px solid var(--rail)}
+.hero{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 30%,#27381f 0%,transparent 45%),linear-gradient(120deg,#161b15,#111310 70%);padding:36px 0 19px;border-bottom:1px solid var(--rail)}
 .hero-main{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;min-height:270px;gap:16px}
 .hero h1{font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-size:clamp(3rem,8.5vw,7rem);text-transform:uppercase;font-weight:900;letter-spacing:-.075em;color:#f1f5e9}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p.hero-intro{color:#d1dac9;font-size:1.02rem}
-.hero-logo{width:min(100%,315px);height:auto;justify-self:center;mix-blend-mode:screen;filter:drop-shadow(0 0 24px #8bd62e45)}
+.hero-logo{display:block;width:min(100%,275px);height:auto;justify-self:center;mix-blend-mode:screen;
+  clip-path:polygon(50% 0,92% 18%,93% 32%,100% 38%,100% 45%,94% 53%,98% 85%,76% 79%,50% 100%,23% 80%,0 86%,4% 56%,0 46%,0 36%,8% 31%,8% 18%)}
+.hero-main{min-height:235px}
+.nav-links a{min-height:42px;display:flex;align-items:center}
+#notas-guia{margin:10px 0 16px;color:var(--soft)}
+#notas-guia summary{cursor:pointer;font-weight:700;color:var(--gold)}
+#notas-guia p{margin:.5rem 0 0;max-width:74ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .primary-action,.secondary-action{text-decoration:none;display:inline-block;padding:11px 16px;border:1px solid var(--rail);border-radius:7px;font-weight:750}
 .primary-action{background:var(--gold);color:#142009;border-color:var(--gold)}
