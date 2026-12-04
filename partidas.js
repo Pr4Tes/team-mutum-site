@@ -203,7 +203,7 @@ function renderHomeKills() {
   const [start,end]=matchWindow('previous');
   const month=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(start));
   $('home-ranking-period').textContent='Premier · '+month+' · Todo o elenco';
-  const rows=matchRows.filter(row=>row.modalidade==='Premier'&&row.data>=start&&row.data<=end);
+  const rows=matchRows.filter(row=>row.modalidade==='Premier'&&row.data>=start&&row.data<=end&&list.some(p=>p.steam_id===row.steam_id&&hasRecentData(p)));
   const names=new Map(list.map(player=>[player.steam_id,player.nome_oficial]));
   const leaders=rankingFor(rows,names,'kills');
   matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map((row,i)=>[
@@ -275,6 +275,7 @@ async function refreshMatches() {
     });
     matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...enrichedRows];
     matchLoaded=true;
+    if (results[0].status==='fulfilled') updateRecentRoster(matchRows,...matchWindow('90days'));
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
     renderHomeKills();

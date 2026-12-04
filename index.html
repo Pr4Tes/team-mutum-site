@@ -91,7 +91,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <h3>Desempenho · Maior número de abates</h3>
 <div class="scroll" id="home-kills-ranking" aria-live="polite"><p class="muted">Carregando ranking…</p></div>
 </section>
-<section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todos</option><option value="matches">Com partidas coletadas</option><option value="notes">Com notas provisórias</option><option value="missing">Sem partidas coletadas</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR</th><th>K/D</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
+<section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Jogadores com partidas ou dados recentes. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Elenco recente</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label></div><div class="scroll"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
 </div>
@@ -153,20 +153,64 @@ const f=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
 const shown=value=>value??'—';
 const num=value=>value===null||value===undefined?'—':f.format(value);
 const norm=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const value=(p,k)=>axes.includes(k)?p.atributos_principais[k].nota:k==='hours'?p.estatisticas_verificadas.horas_acumuladas_app_730:k==='rating'?p.estatisticas_verificadas.premier_rating_ultimo_registro:k==='faceit'?p.estatisticas_verificadas.faceit_elo:k==='ovr'?p.ovr:p.premier_recente?.[k==='match'?'partidas':k];
+let recentMatchIds=new Set();
+let recentPremier=new Map();
+let recentDataLoaded=false;
+function recentPremierStats(player) {
+  return recentDataLoaded?recentPremier.get(player.steam_id):player.premier_recente;
+}
+function hasRecentData(player) {
+  return recentMatchIds.has(player.steam_id)||Number.isFinite(recentPremierStats(player)?.partidas)&&recentPremierStats(player).partidas>0;
+}
+function updateRecentRoster(rows, start, end) {
+  recentMatchIds=new Set();
+  recentPremier=new Map();
+  const totals=new Map();
+  for (const row of rows) {
+    if (row.data<start||row.data>end) continue;
+    recentMatchIds.add(row.steam_id);
+    if (row.modalidade!=='Premier') continue;
+    const stat=totals.get(row.steam_id)??{partidas:0,kills:0,deaths:0,damage:0,rounds:0,wins:0,results:0};
+    stat.partidas++;
+    if (Number.isFinite(row.kills)&&Number.isFinite(row.deaths)) {
+      stat.kills+=row.kills;
+      stat.deaths+=row.deaths;
+    }
+    if (Number.isFinite(row.adr_fonte)&&row.rounds>0) {
+      stat.damage+=row.adr_fonte*row.rounds;
+      stat.rounds+=row.rounds;
+    }
+    if (['W','T','L'].includes(row.resultado)) {
+      stat.results++;
+      if (row.resultado==='W') stat.wins++;
+    }
+    totals.set(row.steam_id,stat);
+  }
+  for (const [id,stat] of totals) recentPremier.set(id,{partidas:stat.partidas,
+    kd:stat.deaths?stat.kills/stat.deaths:null,adr:stat.rounds?stat.damage/stat.rounds:null,
+    winrate:stat.results?100*stat.wins/stat.results:null});
+  recentDataLoaded=true;
+  renderRoster();
+  renderChart();
+  renderComparisonChoices();
+  renderComparison();
+}
+const value=(p,k)=>axes.includes(k)?p.atributos_principais[k].nota:k==='hours'?p.estatisticas_verificadas.horas_acumuladas_app_730:k==='rating'?p.estatisticas_verificadas.premier_rating_ultimo_registro:k==='faceit'?p.estatisticas_verificadas.faceit_elo:k==='ovr'?p.ovr:recentPremierStats(p)?.[k==='match'?'partidas':k];
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function option(parent,key,label){const el=node('option',label);el.value=key;parent.append(el);}
 function cell(row,text,el='td'){row.append(node(el,text,text==='—'?'missing':undefined));}
 function selected(){return [...$('checks').querySelectorAll('input:checked')].map(e=>e.value);}
 function search(p){const q=norm($('query').value.trim());return norm(`${p.nome_oficial} ${p.apelido_atual??''} ${p.steam_id}`).includes(q);}
 function hasNotes(p){return axes.some(k=>Number.isFinite(value(p,k)));}
-function filter(p){const v=$('coverage').value;return search(p)&&(v==='all'||v==='matches'&&p.quantidade_partidas||v==='notes'&&hasNotes(p)||v==='missing'&&!p.quantidade_partidas);}
+function filter(p){const v=$('coverage').value;return hasRecentData(p)&&search(p)&&(v==='all'||v==='matches'&&(recentMatchIds.has(p.steam_id)||!recentDataLoaded)||v==='notes'&&hasNotes(p));}
 function order(key,players){return [...players].sort((a,b)=>key==='official'?a.numero-b.numero:(value(b,key)??-Infinity)-(value(a,key)??-Infinity)||a.numero-b.numero);}
 function renderRoster(){
   const items=order($('sort').value,list.filter(filter)); $('roster').replaceChildren();
   for(const p of items){const tr=node('tr');const td=node('td');const button=node('button',p.nome_oficial,'person');button.type='button';button.onclick=()=>{$('player').value=p.steam_id;renderProfile();location.hash='ficha';};td.append(button);tr.append(td);
     for(const item of [p.posicao_ranking_geral,p.ovr,value(p,'match'),value(p,'adr'),value(p,'kd'),value(p,'hours')]) cell(tr,num(item));
-    const confidence=node('td');confidence.append(node('span',p.nivel_confianca,'pill '+norm(p.nivel_confianca)));tr.append(confidence);$('roster').append(tr);}
+    const note=p.nivel_confianca??'Indisponível';
+    cell(tr,note[0].toUpperCase()+note.slice(1).toLowerCase());
+    $('roster').append(tr);}
   if(!items.length){const tr=node('tr'),td=node('td','Nenhum jogador corresponde ao filtro.');td.colSpan=8;tr.append(td);$('roster').append(tr);}
 }
 function renderChart(){
@@ -190,9 +234,19 @@ function renderProfile(){
   const source=node('p',undefined,'source');const a=node('a','Ver fonte CSRep');a.href=p.links.csrep;a.target='_blank';a.rel='noopener';source.append(a);box.append(dl,source);drawRadar(p);
   if (typeof renderPlayerHub==='function') renderPlayerHub();
 }
+function renderComparisonChoices(initial=false){
+  const checked=new Set(selected());
+  const choices=$('checks');choices.replaceChildren();
+  for(const p of list.filter(hasRecentData)){
+    const label=node('label',undefined,'check'),input=node('input');
+    input.type='checkbox';input.value=p.steam_id;
+    input.checked=checked.has(p.steam_id)||(initial&&p.numero<=2);
+    label.append(input,document.createTextNode(p.nome_oficial));choices.append(label);
+  }
+}
 function renderComparison(){
   const chosen=selected();const box=$('comparison');box.replaceChildren();if(chosen.length<2){box.append(node('p','Selecione dois ou mais jogadores para comparar.','muted'));return;}
-  const players=list.filter(p=>chosen.includes(p.steam_id));const table=node('table'),thead=node('thead'),tr=node('tr');cell(tr,'Métrica','th');for(const p of players)cell(tr,p.nome_oficial,'th');thead.append(tr);table.append(thead);const body=node('tbody');
+  const players=list.filter(p=>hasRecentData(p)&&chosen.includes(p.steam_id));const table=node('table'),thead=node('thead'),tr=node('tr');cell(tr,'Métrica','th');for(const p of players)cell(tr,p.nome_oficial,'th');thead.append(tr);table.append(thead);const body=node('tbody');
   for(const key of ['match','adr','kd','winrate','rating','faceit','hours','ovr',...axes]){const row=node('tr');cell(row,metrics[key]);for(const p of players)cell(row,num(value(p,key)));body.append(row);}table.append(body);box.append(table);
 }
 function renderCoverage(){
@@ -204,7 +258,9 @@ for(const [n,label] of [[c.steam_confirmados,'Steam IDs confirmados'],[c.registr
 }
 renderCoverage();
 option($('sort'),'official','Ordem oficial');for(const [key,label] of Object.entries(metrics)){option($('sort'),key,label);option($('metric'),key,label);}
-for(const p of list){option($('player'),p.steam_id,p.nome_oficial);const label=node('label',undefined,'check'),input=node('input');input.type='checkbox';input.value=p.steam_id;input.checked=p.numero<=2;label.append(input,document.createTextNode(p.nome_oficial));$('checks').append(label);}
+$('sort').value='kd';
+for(const p of list) option($('player'),p.steam_id,p.nome_oficial);
+renderComparisonChoices(true);
 $('query').addEventListener('input',()=>{renderRoster();renderChart();});for(const id of ['sort','coverage'])$(id).addEventListener('change',()=>{renderRoster();renderChart();});$('metric').addEventListener('change',renderChart);$('player').addEventListener('change',renderProfile);$('checks').addEventListener('change',renderComparison);$('clear').onclick=()=>{for(const e of $('checks').querySelectorAll('input'))e.checked=false;renderComparison();};
 renderRoster();renderChart();renderProfile();renderComparison();
 
@@ -234,7 +290,7 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=rating-valve-1"></script>
+<script src="partidas.js?v=elenco-90d-1"></script>
 <script src="jogadores.js?v=rating-valve-1"></script>
 <script src="paineis.js?v=preto-equipes-1"></script>
 <script>
