@@ -1,24 +1,16 @@
 'use strict';
 
 let officialScores=null;
-const matchSheetSelect=$('match-sheet-select');
+let openMatchId=null;
 
-function drawMatchSheet() {
-  const status=$('match-sheet-status');
-  const board=$('match-sheet-teams');
-  board.replaceChildren();
-  const score=officialScores?.[matchSheetSelect.value];
-  if (!score) {
-    status.textContent=officialScores?'Nenhum placar completo no recorte.':'Carregando placares completos…';
-    return;
-  }
-  status.textContent='Placar oficial da Valve · '+score.score[score.own]+' : '+score.score[1-score.own];
+function fillScoreboard(board,score) {
   for (const i of [score.own,1-score.own]) {
-    const panel=node('section',undefined,'match-sheet-team match-sheet-team--'+(i===score.own?'own':'opponent'));
-    const title=node('h4',i===score.own?'Equipe do Prates':'Equipe adversária');
+    const own=i===score.own;
+    const panel=node('section',undefined,'match-sheet-team match-sheet-team--'+(own?'own':'opponent'));
+    const title=node('h4',own?'Equipe do Prates':'Equipe adversária');
     title.append(node('strong',String(score.score[i])));
     const box=node('div',undefined,'scroll');
-    box.id='match-sheet-table-'+i;
+    box.id=board.id+'-table-'+i;
     panel.append(title,box);
     board.append(panel);
     const players=[...score.teams[i]].sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
@@ -31,19 +23,56 @@ function drawMatchSheet() {
 }
 
 function renderMatchSheet(rows) {
-  const selected=matchSheetSelect.value;
-  const ids=new Set();
-  matchSheetSelect.replaceChildren();
-  for (const entry of [...rows].sort((a,b)=>b.data.localeCompare(a.data))) {
-    const score=officialScores?.[entry.match_id];
-    if (!score||ids.has(entry.match_id)) continue;
-    ids.add(entry.match_id);
-    const date=entry.data.split('-').reverse().join('/');
-    option(matchSheetSelect,entry.match_id,date+' · '+entry.mapa+' · '+[score.score[score.own],score.score[1-score.own]].join(':'));
+  const list=$('match-cards'), status=$('match-sheet-status');
+  list.replaceChildren();
+  if (!officialScores) {
+    status.textContent='Carregando placares…';
+    return;
   }
-  if (ids.has(selected)) matchSheetSelect.value=selected;
-  matchSheetSelect.disabled=ids.size===0;
-  drawMatchSheet();
+  const available=new Map();
+  for (const row of rows) {
+    if (officialScores[row.match_id]&&!available.has(row.match_id)) available.set(row.match_id,row);
+  }
+  const entries=[...available.values()].sort((a,b)=>b.data.localeCompare(a.data)||
+    (b.inicio_utc??'').localeCompare(a.inicio_utc??''));
+  if (!available.has(openMatchId)) openMatchId=null;
+  status.textContent=entries.length
+    ? entries.length+' partidas com placar completo. Selecione uma para ver as equipes.'
+    : 'Nenhum placar completo no recorte.';
+  const panels=[];
+  for (const [index,row] of entries.entries()) {
+    const score=officialScores[row.match_id];
+    const ours=score.score[score.own], theirs=score.score[1-score.own];
+    const result=ours===theirs?'draw':ours>theirs?'win':'loss';
+    const card=node('article',undefined,'match-card');
+    const button=node('button',undefined,'match-card-row');
+    const date=row.data.split('-').reverse().join('/');
+    const board=node('div',undefined,'match-card-teams');
+    board.id='match-card-teams-'+index;
+    button.type='button';
+    button.setAttribute('aria-controls',board.id);
+    button.append(node('strong',row.mapa,'match-card-map'),node('span',date,'match-card-date muted'),
+      node('strong',ours+' : '+theirs,'match-card-score'),
+      node('span',{draw:'Empate',win:'Vitória',loss:'Derrota'}[result],'match-card-result match-card-'+result),
+      node('span','⌄','match-card-chevron'));
+    button.lastElementChild.setAttribute('aria-hidden','true');
+    const panel={id:row.match_id,board,button,score};
+    panels.push(panel);
+    button.addEventListener('click',()=>{
+      openMatchId=openMatchId===panel.id?null:panel.id;
+      for (const item of panels) updateMatchPanel(item);
+    });
+    card.append(button,board);
+    list.append(card);
+  }
+  for (const panel of panels) updateMatchPanel(panel);
+}
+function updateMatchPanel(panel) {
+  const isOpen=panel.id===openMatchId;
+  panel.button.setAttribute('aria-expanded',String(isOpen));
+  panel.board.hidden=!isOpen;
+  if (!isOpen) panel.board.replaceChildren();
+  else if (!panel.board.children.length) fillScoreboard(panel.board,panel.score);
 }
 
 const historyMetric={
@@ -105,7 +134,6 @@ function renderPlayerTrend(rows) {
   summary.textContent=points.length+' partidas com dados · Último '+num(values[last])+' · Maior '+num(high)+' · Menor '+num(low);
 }
 
-matchSheetSelect.addEventListener('change',drawMatchSheet);
 for (const id of ['trend-metric','trend-line']) $(id).addEventListener('change',renderPlayerHub);
 renderPlayerHub();
 fetch('./placares.json?v=lateral-placar-1').then(response=>{

@@ -253,6 +253,29 @@ function drawHomeDonut(id, entries, unit, empty) {
   });
   root.append(chart,legend);
 }
+function drawHomeKillBars(entries) {
+  const root=$('home-player-kills');
+  root.replaceChildren();
+  if (!entries.length) {
+    root.append(node('p','Nenhum abate registrado neste recorte.','muted'));
+    return;
+  }
+  const total=entries.reduce((sum,entry)=>sum+entry.value,0);
+  root.append(node('p',num(total)+' abates no total','home-bar-total'));
+  const ranking=node('ol',undefined,'home-kill-bars');
+  const max=entries[0].value||1;
+  for (const entry of entries) {
+    const item=node('li');
+    const track=node('span',undefined,'home-kill-track');
+    const bar=node('span',undefined,'home-kill-fill');
+    bar.style.width=100*entry.value/max+'%';
+    track.setAttribute('aria-hidden','true');
+    track.append(bar);
+    item.append(node('span',entry.label),track,node('strong',num(entry.value)));
+    ranking.append(item);
+  }
+  root.append(ranking);
+}
 function renderHomeStats() {
   const [start,end]=matchWindow('90days');
   const date=value=>value.split('-').reverse().join('/');
@@ -278,7 +301,7 @@ function renderHomeStats() {
     label:row.name,value:row.score,color:homeChartColors[i%homeChartColors.length],
   }));
   drawHomeDonut('home-maps',maps,'partidas únicas','Nenhuma partida identificada neste recorte.');
-  drawHomeDonut('home-player-kills',kills,'abates','Nenhum abate registrado neste recorte.');
+  drawHomeKillBars(kills);
   $('home-maps-note').textContent='Conta cada partida identificada uma vez. Registros sem ID ficam fora deste gráfico.';
   $('home-kills-note').textContent='Soma os abates registrados por jogador, do maior para o menor.';
 }

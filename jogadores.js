@@ -110,7 +110,9 @@ function renderPlayerHub() {
   $('player-stats').replaceChildren(
     profileCard('K/D',deaths?num(kills/deaths):'—',num(kills)+' abates / '+num(deaths)+' mortes',kills+deaths?100*kills/(kills+deaths):null),
     profileCard('ADR',num(adr),f.format(rounds)+' rodadas com dados'),
-    profileCard('Headshots',hs===null?'—':num(hs)+'%',hsRows.length+' partidas com dados de HS',hs),
+    profileCard('HS%',hs===null?'—':num(hs)+'%',hsRows.length+' partidas com dados de headshot',hs),
+  );
+  $('player-support-stats').replaceChildren(
     profileCard('Taxa de vitória',winrate===null?'—':num(winrate)+'%',wins+' vitórias em '+results.length+' partidas',winrate),
     profileCard('Assistências',assists.length?num(sum(assists,'assists')):'—',assists.length+' partidas com dados'),
     profileCard('Primeiros abates',fk.length?num(sum(fk,'first_kills')):'—',fk.length+' partidas com dados'),

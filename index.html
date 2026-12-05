@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=graficos-alinhados-1">
+<link rel="stylesheet" href="painel.css?v=interface-4">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
@@ -87,7 +87,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="site-content">
 <div data-page="inicio" id="inicio">
 <header class="hero" id="topo"><div class="wrap">
-<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><p class="hero-intro">Estatísticas do elenco, placares e destaques das demos.</p><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#home-charts">Ver gráficos</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
+<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#home-charts">Ver gráficos</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
 <img class="hero-logo" src="escudo-mutum.jpg" width="1280" height="1280" alt="Escudo oficial do Team Mutum"></div>
 <div class="kpis" id="kpis"></div><div class="hero-meta"><p id="period"></p><p id="sync-status" role="status"></p><p id="profile-source"></p></div></div></header>
 <main id="home-content" class="wrap">
@@ -105,7 +105,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="home-donut-content" id="home-maps"><p class="muted">Carregando partidas…</p></div>
 <p class="muted home-chart-note" id="home-maps-note"></p></article>
 <article class="home-chart-card"><h3>Abates por jogador</h3>
-<div class="home-donut-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
+<div class="home-bar-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
 <p class="muted home-chart-note" id="home-kills-note"></p></article>
 </div></section>
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Jogadores com partidas ou dados recentes. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Elenco recente</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Tabela do elenco"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
@@ -118,12 +118,12 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <label class="control">Modalidade<select id="match-mode"><option value="">Todas</option></select></label><label class="control">Jogador<select id="match-player"><option value="">Todo o elenco</option></select></label></div>
 <p id="match-summary" class="muted" role="status">Carregando partidas…</p>
 </div></div><section class="match-sheet" aria-labelledby="match-sheet-title">
-<h3 id="match-sheet-title">Placar completo da partida</h3>
-<label class="control">Partida<select id="match-sheet-select"></select></label>
-<p id="match-sheet-status" class="muted" role="status"></p><div id="match-sheet-teams"></div>
+<h3 id="match-sheet-title">Partidas com placar completo</h3>
+<p id="match-sheet-status" class="muted" role="status">Carregando placares…</p>
+<div id="match-cards"></div>
 </section>
 <div class="scroll" id="match-ranking"></div>
-<details open><summary>Placares e desempenho por partida</summary><div class="scroll" id="match-rows"></div></details>
+<details><summary>Histórico detalhado por jogador</summary><div class="scroll" id="match-rows"></div></details>
 <details><summary>Adversários cegados por equipe</summary><p id="demo-team-summary" class="muted"></p><div class="scroll" id="demo-teams"></div></details>
 <details><summary>Primeiros abates e primeiras mortes do elenco</summary><p id="demo-openings-summary" class="muted"></p><div class="scroll" id="demo-openings"></div></details></section>
 
@@ -145,7 +145,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3>
 <div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="rating">CS Rating Premier</option><option value="kd">K/D por partida</option><option value="adr">ADR por partida</option></select></label>
 <label class="trend-toggle"><input id="trend-line" type="checkbox" checked> Linha de tendência</label></div>
-<div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section></section>
+<div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
 <section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
 <section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div></div></section>
@@ -307,9 +307,9 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=celular-1"></script>
-<script src="jogadores.js?v=rating-valve-1"></script>
-<script src="paineis.js?v=preto-equipes-1"></script>
+<script src="partidas.js?v=interface-4"></script>
+<script src="jogadores.js?v=interface-4"></script>
+<script src="paineis.js?v=interface-4"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','home-charts','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
