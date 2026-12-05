@@ -3537,5 +3537,203 @@
     "rating_partida": 14351,
     "rating_fonte": "Demo Valve",
     "inicio_utc": "2026-12-01T23:46:07Z"
+  },
+  {
+    "match_id": "3857785529877660128",
+    "steam_id": "76561198137854808",
+    "data": "2026-12-04",
+    "precisao_data": "data_do_arquivo_demo",
+    "inicio_utc": "2026-12-05T00:22:39+00:00",
+    "mapa": "DUST II",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:6",
+    "rounds": 19,
+    "kills": 27,
+    "deaths": 12,
+    "assists": 3,
+    "first_kills": 4,
+    "adr_fonte": 196.8,
+    "fonte": "Valve",
+    "demo_match": {
+      "openings": [
+        {
+          "round": 1,
+          "attacker": null,
+          "victim": null,
+          "weapon": "p250"
+        },
+        {
+          "round": 2,
+          "attacker": null,
+          "victim": null,
+          "weapon": "hegrenade"
+        },
+        {
+          "round": 3,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 4,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 5,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 6,
+          "attacker": null,
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 7,
+          "attacker": null,
+          "victim": null,
+          "weapon": "mp7"
+        },
+        {
+          "round": 8,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 9,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 10,
+          "attacker": null,
+          "victim": null,
+          "weapon": "p90"
+        },
+        {
+          "round": 11,
+          "attacker": null,
+          "victim": null,
+          "weapon": "galilar"
+        },
+        {
+          "round": 12,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 13,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "usp_silencer"
+        },
+        {
+          "round": 14,
+          "attacker": null,
+          "victim": "76561198137854808",
+          "weapon": "mp9"
+        },
+        {
+          "round": 15,
+          "attacker": null,
+          "victim": null,
+          "weapon": "m4a1_silencer"
+        },
+        {
+          "round": 16,
+          "attacker": null,
+          "victim": null,
+          "weapon": "awp"
+        },
+        {
+          "round": 17,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "awp"
+        },
+        {
+          "round": 18,
+          "attacker": "76561198137854808",
+          "victim": null,
+          "weapon": "ak47"
+        },
+        {
+          "round": 19,
+          "attacker": null,
+          "victim": "76561198963815982",
+          "weapon": "m4a1_silencer"
+        }
+      ],
+      "team_flashes": {
+        "allies": 41,
+        "opponents": 36
+      }
+    },
+    "multi_kill_rounds": 10,
+    "flash_assists": 0,
+    "grenade_damage": 31,
+    "enemy_flashes": 9,
+    "he_damage": 31,
+    "headshot_kills": 9,
+    "demo_kills": 27,
+    "friendly_flashes_given": 3,
+    "friendly_flashes_received": 5,
+    "weapon_kills": {
+      "ak47": 8,
+      "awp": 11,
+      "deagle": 2,
+      "m4a1_silencer": 4,
+      "mac10": 2
+    },
+    "rating_anterior": 15742,
+    "rating_partida": 16097,
+    "rating_fonte": "Demo Valve"
+  },
+  {
+    "match_id": "3857785529877660128",
+    "steam_id": "76561198963815982",
+    "data": "2026-12-04",
+    "precisao_data": "data_do_arquivo_demo",
+    "inicio_utc": "2026-12-05T00:22:39+00:00",
+    "mapa": "DUST II",
+    "modalidade": "Premier",
+    "resultado": "W",
+    "placar": "W13:6",
+    "rounds": 19,
+    "kills": 13,
+    "deaths": 8,
+    "assists": 3,
+    "first_kills": 0,
+    "adr_fonte": 108.1,
+    "fonte": "Valve",
+    "multi_kill_rounds": 3,
+    "flash_assists": 0,
+    "grenade_damage": 105,
+    "enemy_flashes": 8,
+    "he_damage": 91,
+    "headshot_kills": 6,
+    "demo_kills": 13,
+    "friendly_flashes_given": 8,
+    "friendly_flashes_received": 2,
+    "weapon_kills": {
+      "ak47": 4,
+      "awp": 4,
+      "deagle": 1,
+      "galilar": 1,
+      "hegrenade": 1,
+      "mp9": 1,
+      "p250": 1
+    },
+    "rating_anterior": 15124,
+    "rating_partida": 15579,
+    "rating_fonte": "Demo Valve"
   }
 ]
