@@ -58,7 +58,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 4478.0,
+        "horas_acumuladas_app_730": 4482.0,
         "premier_rating_ultimo_registro": 15742,
         "faceit_elo": null
       },
@@ -431,7 +431,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3442.0,
+        "horas_acumuladas_app_730": 3450.0,
         "premier_rating_ultimo_registro": 15124,
         "faceit_elo": null
       },
@@ -593,7 +593,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5576.0,
+        "horas_acumuladas_app_730": 5582.0,
         "premier_rating_ultimo_registro": 17707,
         "faceit_elo": 1053.0
       },
@@ -647,7 +647,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5942.0,
+        "horas_acumuladas_app_730": 5946.0,
         "premier_rating_ultimo_registro": 11252,
         "faceit_elo": null
       },
@@ -715,5 +715,5 @@
       "steam_nivel": 11
     }
   ],
-  "ultima_atualizacao_perfis": "2026-12-05T23:52:44+00:00"
+  "ultima_atualizacao_perfis": "2026-12-06T22:05:37+00:00"
 }
