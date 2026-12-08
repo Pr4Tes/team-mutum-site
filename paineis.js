@@ -2,6 +2,21 @@
 
 let officialScores=null;
 let openMatchId=null;
+let handledScoreHash='';
+let scoreLoadFailed=false;
+
+function updateHomeScoreLink() {
+  const latest = [...matchRows].sort(newestMatchFirst)[0];
+  const link = $('home-last-card');
+  const score = latest?.match_id ? officialScores?.[latest.match_id] : null;
+  link.href = score ? '#historico/' + encodeURIComponent(latest.match_id) : '#historico';
+  if (!score) return;
+  const ours=score.score[score.own], theirs=score.score[1-score.own];
+  const result = ours === theirs ? 'T' : ours > theirs ? 'W' : 'L';
+  $('home-last-score').textContent = ours + ' : ' + theirs;
+  $('home-last-result').textContent = matchResultLabel[result];
+  $('home-last-result').dataset.result = result;
+}
 
 function fillScoreboard(board,score) {
   for (const i of [score.own,1-score.own]) {
@@ -26,7 +41,7 @@ function renderMatchSheet(rows) {
   const list=$('match-cards'), status=$('match-sheet-status');
   list.replaceChildren();
   if (!officialScores) {
-    status.textContent='Carregando placares…';
+    status.textContent=scoreLoadFailed?'Placares completos temporariamente indisponíveis.':'Carregando placares…';
     return;
   }
   const available=new Map();
@@ -35,6 +50,14 @@ function renderMatchSheet(rows) {
   }
   const entries=[...available.values()].sort((a,b)=>b.data.localeCompare(a.data)||
     (b.inicio_utc??'').localeCompare(a.inicio_utc??''));
+  const hash = location.hash;
+  const requested = hash.startsWith('#historico/') && hash !== handledScoreHash
+    ? entries.find(row => hash === '#historico/' + encodeURIComponent(row.match_id))?.match_id : null;
+  if (!hash.startsWith('#historico/')) handledScoreHash = '';
+  if (requested) {
+    openMatchId = requested;
+    handledScoreHash = hash;
+  }
   if (!available.has(openMatchId)) openMatchId=null;
   status.textContent=entries.length
     ? entries.length+' partidas com placar completo. Selecione uma para ver as equipes.'
@@ -66,6 +89,11 @@ function renderMatchSheet(rows) {
     list.append(card);
   }
   for (const panel of panels) updateMatchPanel(panel);
+  if (requested) {
+    const target = panels.find(panel => panel.id === requested).button;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
 }
 function updateMatchPanel(panel) {
   const isOpen=panel.id===openMatchId;
@@ -92,8 +120,10 @@ function renderPlayerTrend(rows) {
   const box=$('trend-chart');
   const summary=$('trend-summary');
   box.replaceChildren();
+  const selection=$('trend-selection');
+  selection.textContent='';
   const metric=historyMetric[$('trend-metric').value];
-  const points=[...rows].reverse().map(row=>({date:row.data,value:metric.get(row),source:row.rating_fonte??row.fonte}))
+  const points=[...rows].reverse().map(row=>({date:row.data,value:metric.get(row),source:$('trend-metric').value==='rating'?(row.rating_fonte??row.fonte):row.fonte,map:row.mapa}))
     .filter(point=>Number.isFinite(point.value));
   if (!points.length) {
     summary.textContent='Sem dados para este gráfico na amostra escolhida.';
@@ -103,13 +133,13 @@ function renderPlayerTrend(rows) {
   const pad=(high-low)*.09||Math.max(1,high*.03);
   const min=Math.max(0,low-pad), max=high+pad;
   const last=points.length-1;
-  const x=i=>last?62+683*i/last:403.5;
+  const x=i=>last?58+399*i/last:257.5;
   const y=v=>190-(v-min)*162/(max-min);
-  const chart=trendElement('svg',{viewBox:'0 0 770 226',class:'trend-svg',role:'img',
+  const chart=trendElement('svg',{viewBox:'0 0 470 226',class:'trend-svg',role:'group',
     'aria-label':metric.label+' em '+points.length+' partidas, de '+points[0].date+' a '+points[last].date});
   for(let i=0;i<=4;i++){
     const value=min+(max-min)*i/4, height=y(value);
-    chart.append(trendElement('line',{x1:62,x2:745,y1:height,y2:height,class:'trend-grid'}),
+    chart.append(trendElement('line',{x1:58,x2:457,y1:height,y2:height,class:'trend-grid'}),
       trendElement('text',{x:5,y:height+4},num(value)));
   }
   if(last&&$('trend-line').checked){
@@ -122,16 +152,37 @@ function renderPlayerTrend(rows) {
       y2:y(bound(mean+slope*mid)),class:'trend-fit'}));
   }
   if(last) chart.append(trendElement('polyline',{points:points.map((p,i)=>x(i)+','+y(p.value)).join(' '),class:'trend-series'}));
+  const markers = [];
+  const selectPoint = (i,focus=false) => {
+    markers.forEach((marker,index) => {
+      marker.setAttribute('tabindex',index===i?'0':'-1');
+      marker.setAttribute('aria-pressed',String(index===i));
+    });
+    selection.textContent = describe(points[i]);
+    if (focus) markers[i].focus();
+  };
+  const describe = point => [matchDateLabel(point.date),point.map,metric.label+' '+num(point.value),point.source].filter(Boolean).join(' · ');
   points.forEach((point,i)=>{
-    const dot=trendElement('circle',{cx:x(i),cy:y(point.value),r:points.length>40?2:3});
-    dot.append(trendElement('title',{},point.date.split('-').reverse().join('/')+' · '+num(point.value)+($('trend-metric').value==='rating'&&point.source?' · '+point.source:'')));
-    chart.append(dot);
+    const marker=trendElement('g',{role:'button','aria-label':describe(point),class:'trend-point'});
+    marker.append(trendElement('circle',{cx:x(i),cy:y(point.value),r:14,class:'trend-hit'}),
+      trendElement('circle',{cx:x(i),cy:y(point.value),r:points.length>40?2:3,class:'trend-dot'}),
+      trendElement('title',{},describe(point)));
+    marker.addEventListener('click',()=>selectPoint(i));
+    marker.addEventListener('keydown',event=>{
+      const target = {ArrowLeft: Math.max(0,i-1), ArrowRight:Math.min(last,i+1), Home:0, End:last, Enter:i, ' ':i}[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      selectPoint(target,true);
+    });
+    markers.push(marker);
+    chart.append(marker);
   });
+  selectPoint(last);
   const format=point=>point.date.slice(5).split('-').reverse().join('/');
-  chart.append(trendElement('text',{x:62,y:215},format(points[0])));
-  if(last) chart.append(trendElement('text',{x:745,y:215,'text-anchor':'end'},format(points[last])));
+  chart.append(trendElement('text',{x:58,y:215},format(points[0])));
+  if(last) chart.append(trendElement('text',{x:457,y:215,'text-anchor':'end'},format(points[last])));
   box.append(chart);
-  summary.textContent=points.length+' partidas com dados · Último '+num(values[last])+' · Maior '+num(high)+' · Menor '+num(low);
+  summary.textContent=points.length+' de '+rows.length+' partidas com dados · Último '+num(values[last])+' · Maior '+num(high)+' · Menor '+num(low);
 }
 
 for (const id of ['trend-metric','trend-line']) $(id).addEventListener('change',renderPlayerHub);
@@ -141,8 +192,11 @@ fetch('./placares.json?v=lateral-placar-1').then(response=>{
   return response.json();
 }).then(data=>{
   officialScores=data;
+  updateHomeScoreLink();
+  document.dispatchEvent(new Event('score-data'));
   renderMatches();
 }).catch(()=>{
-  officialScores={};
+  scoreLoadFailed=true;
+  document.dispatchEvent(new Event('score-data'));
   $('match-sheet-status').textContent='Placares completos temporariamente indisponíveis.';
 });

@@ -69,18 +69,19 @@ function renderPlayerHub() {
   steam.target='_blank'; steam.rel='noopener noreferrer';
   name.append(node('span',level,'steam-level'),steam);
 
-  const history=matchRows.filter(r=>r.steam_id===player.steam_id).sort((a,b)=>b.data.localeCompare(a.data) || (b.inicio_utc??'').localeCompare(a.inicio_utc??''));
-  const dated=history.find(r=>r.modalidade==='Premier'&&Number.isFinite(r.rating_partida));
-  const reported=player.premier_rating_informado;
-  const useReported=Number.isFinite(reported?.valor)&&(!dated||reported.data>dated.data||reported.data===dated.data&&dated.rating_fonte!=='Demo Valve');
-  const rating=useReported?reported.valor:(dated?.rating_partida??player.estatisticas_verificadas.premier_rating_ultimo_registro);
-  const ratingNote=useReported?reported.fonte+' · '+reported.data.split('-').reverse().join('/'):
-    dated?'Confirmado em '+(dated.rating_fonte??dated.fonte)+' · '+dated.data.split('-').reverse().join('/'):
-    Number.isFinite(rating)?'Último rating registrado na base':'Sem rating verificado';
+  const history=matchRows.filter(row=>row.steam_id===player.steam_id).sort(newestMatchFirst);
+  const last = history[0];
+  const lastLabel = last ? [matchDateLabel(last.data), last.mapa, last.modalidade, matchResultLabel[last.resultado], last.fonte].filter(Boolean).join(' · ')
+    : matchLoaded ? 'Sem partidas no histórico disponível' : 'Histórico aguardando carregamento';
+  const hours = player.estatisticas_verificadas.horas_acumuladas_app_730;
+  const lastMatch = node('div',undefined,'player-last-match');
+  lastMatch.append(node('strong','Última partida conhecida'),node('span',lastLabel));
+
+  const rating = latestPremierRating(player,history);
   const ladder=node('div',undefined,'player-ladder');
-  ladder.append(node('span','CS Rating Premier','muted'),premierBadge(rating),node('small',ratingNote,'muted'));
+  ladder.append(node('span','Último Rating Premier','muted'),premierBadge(rating?.value),node('small',premierRatingNote(rating),'muted'));
   identity.append(playerAvatar(player,'large'),name,ladder);
-  $('player-heading').replaceChildren(identity);
+  $('player-heading').replaceChildren(identity,lastMatch);
 
   const mode=$('player-mode');
   for (const label of [...new Set(matchRows.map(r=>r.modalidade))].sort()) {
@@ -89,18 +90,11 @@ function renderPlayerHub() {
   const limit=$('player-match-limit').value;
   const filtered=history.filter(r=>!mode.value||r.modalidade===mode.value);
   const rows=limit==='all'?filtered:filtered.slice(0,Number(limit));
-  const kdRows=rows.filter(r=>Number.isFinite(r.kills)&&Number.isFinite(r.deaths));
-  const kills=kdRows.reduce((n,r)=>n+r.kills,0), deaths=kdRows.reduce((n,r)=>n+r.deaths,0);
-  const adrRows=rows.filter(r=>Number.isFinite(r.adr_fonte)&&r.rounds>0);
-  const rounds=adrRows.reduce((n,r)=>n+r.rounds,0);
-  const adr=rounds?adrRows.reduce((n,r)=>n+r.adr_fonte*r.rounds,0)/rounds:null;
+  const {kd, adr, winrate, kills, deaths, rounds, wins, kdCount, adrCount, resultCount} = summarizeMatchSample(rows);
   const hsRows=rows.filter(r=>Number.isFinite(r.headshot_kills)&&r.demo_kills>0);
   const demoKills=hsRows.reduce((n,r)=>n+r.demo_kills,0);
   const headshots=hsRows.reduce((n,r)=>n+r.headshot_kills,0);
   const hs=demoKills?100*headshots/demoKills:null;
-  const results=rows.filter(r=>['W','T','L'].includes(r.resultado));
-  const wins=results.filter(r=>r.resultado==='W').length;
-  const winrate=results.length?100*wins/results.length:null;
   const assists=rows.filter(r=>Number.isFinite(r.assists));
   const fk=rows.filter(r=>Number.isFinite(r.first_kills));
   const sum=(items,key)=>items.reduce((n,r)=>n+r[key],0);
@@ -108,22 +102,23 @@ function renderPlayerHub() {
     ? 'Últimas '+f.format(rows.length)+' partidas disponíveis'+(mode.value?' · '+mode.value:'')+'.'
     : matchLoaded?'Ainda não há partidas nesse recorte.':'Carregando partidas…';
   $('player-stats').replaceChildren(
-    profileCard('K/D',deaths?num(kills/deaths):'—',num(kills)+' abates / '+num(deaths)+' mortes',kills+deaths?100*kills/(kills+deaths):null),
-    profileCard('ADR',num(adr),f.format(rounds)+' rodadas com dados'),
-    profileCard('HS%',hs===null?'—':num(hs)+'%',hsRows.length+' partidas com dados de headshot',hs),
+    profileCard('K/D',num(kd),f.format(kdCount)+' partidas com abates e mortes',kills+deaths?100*kills/(kills+deaths):null),
+    profileCard('ADR',num(adr),f.format(adrCount)+' partidas · '+f.format(rounds)+' rodadas'),
+    profileCard('Vitórias',winrate===null?'—':num(winrate)+'%',wins+' de '+resultCount+' partidas'),
   );
   $('player-support-stats').replaceChildren(
-    profileCard('Taxa de vitória',winrate===null?'—':num(winrate)+'%',wins+' vitórias em '+results.length+' partidas',winrate),
+    profileCard('Horas no CS2',num(hours),'Perfil público Steam'),
+    profileCard('HS%',hs===null?'—':num(hs)+'%',hsRows.length+' partidas com dados de headshot',hs),
     profileCard('Assistências',assists.length?num(sum(assists,'assists')):'—',assists.length+' partidas com dados'),
     profileCard('Primeiros abates',fk.length?num(sum(fk,'first_kills')):'—',fk.length+' partidas com dados'),
   );
-  matchesTable('player-match-table',['Data','Mapa','Modo','Placar','Premier','K / D / A','FK','Primeiras mortes','ADR','HS','Fonte'],rows.map(r=>[
+  matchesTable('player-match-table',['Data','Mapa','Modo','Placar','Premier','K / D / A','FK','Primeiras mortes','ADR','HS','Fonte'],history.map(r=>[
     r.data.split('-').reverse().join('/'),r.mapa,r.modalidade,r.placar,'',
     [r.kills,r.deaths,r.assists].map(num).join(' / '),num(r.first_kills),num(r.opening_deaths??r.first_deaths),
     num(r.adr_fonte),r.demo_kills?num(100*r.headshot_kills/r.demo_kills)+'%':'—',r.fonte,
   ]));
   [...$('player-match-table').querySelectorAll('tbody tr')].forEach((tr,i)=>{
-    const row=rows[i];
+    const row=history[i];
     const badge=premierBadge(row.modalidade==='Premier'?row.rating_partida:null);
     if (Number.isFinite(row.rating_anterior)&&row.rating_fonte==='Demo Valve') {
       badge.title+=' · Demo Valve · Antes: '+num(row.rating_anterior)+' · Depois: '+num(row.rating_partida);
@@ -131,19 +126,18 @@ function renderPlayerHub() {
     tr.cells[4].append(badge);
   });
   if (typeof renderPlayerTrend==='function') renderPlayerTrend(rows);
-  if (!rows.length) $('player-match-table').append(node('p',matchLoaded?'Nenhuma partida para exibir.':'Carregando partidas…','muted'));
+  if (!history.length) $('player-match-table').append(node('p',matchLoaded?'Nenhuma partida para exibir.':'Carregando partidas…','muted'));
 }
 
 $('profile-tabs').addEventListener('click',event=>{
   const button=event.target.closest('[data-profile-tab]');
   if (!button) return;
-  const selected=button.dataset.profileTab;
   for (const tab of $('profile-tabs').querySelectorAll('button')) {
     const on=tab===button;
     tab.setAttribute('aria-pressed',String(on));
     $('player-'+tab.dataset.profileTab).hidden=!on;
   }
-  $('player-sample').hidden=selected==='attributes';
+
 });
 $('player-search').addEventListener('input',renderPlayerHub);
 for (const id of ['player-match-limit','player-mode']) $(id).addEventListener('change',renderPlayerHub);

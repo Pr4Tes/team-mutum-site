@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=interface-4">
+<link rel="stylesheet" href="painel.css?v=painel-4">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
@@ -87,8 +87,13 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="site-content">
 <div data-page="inicio" id="inicio">
 <header class="hero" id="topo"><div class="wrap">
-<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#home-charts">Ver gráficos</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
-<img class="hero-logo" src="escudo-mutum.jpg" width="1280" height="1280" alt="Escudo oficial do Team Mutum"></div>
+<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1></div>
+<img class="hero-logo" src="escudo-mutum.jpg" width="825" height="825" alt="Escudo oficial do Team Mutum"></div>
+<nav class="home-highlights" aria-label="Destaques do painel">
+<a href="#historico" id="home-last-card"><span>Última partida registrada</span><strong id="home-last-match">Carregando…</strong><div class="home-last-result"><b id="home-last-score"></b><span id="home-last-result"></span></div><small id="home-last-match-detail"></small></a>
+<a href="#partidas"><span>Ranking Premier · 90 dias</span><strong id="home-ranking-leader">Carregando…</strong><small id="home-ranking-leader-detail"></small></a>
+<a href="#sincronizacao"><span>Status de sincronização</span><strong id="home-sync">Carregando…</strong><small id="home-sync-detail"></small></a>
+</nav>
 <div class="kpis" id="kpis"></div><div class="hero-meta"><p id="period"></p><p id="sync-status" role="status"></p><p id="profile-source"></p></div></div></header>
 <main id="home-content" class="wrap">
 <section class="panel" id="partidas" aria-labelledby="title-home-ranking">
@@ -108,13 +113,14 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="home-bar-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
 <p class="muted home-chart-note" id="home-kills-note"></p></article>
 </div></section>
-<section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Jogadores com partidas ou dados recentes. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Elenco recente</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Tabela do elenco"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th></tr></thead><tbody id="roster"></tbody></table></div></section>
+<section class="panel" id="sincronizacao"><h2>Status de sincronização</h2><p id="browser-check" class="muted">Verificação no navegador · Sem registro</p><div id="status-sync" aria-live="polite">Carregando…</div><div id="sync-coverage"></div></section>
+<section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Elenco completo e amostra Premier dos últimos 90 dias. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todo o elenco</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label><label class="control">Atividade<select id="activity"><option value="">Todas</option><option value="ativo">Ativo</option><option value="pouco">Pouco ativo</option><option value="inativo">Inativo</option><option value="desconhecida">Desconhecida</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Tabela do elenco"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th><th>Atividade</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
 </div>
 </main></div>
 <main class="wrap route-page" data-page="historico" hidden><section class="panel" id="historico"><h2>Histórico de partidas</h2>
-<div id="history-filters"><div id="shared-match-filters"><div class="controls"><label class="control">Período<select id="match-period"><option value="week">Esta semana</option><option value="month">Este mês</option><option value="previous">Mês passado</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
+<div id="history-filters"><div id="shared-match-filters"><div class="controls"><label class="control">Período<select id="match-period"><option value="7days">Últimos 7 dias</option><option value="30days">Últimos 30 dias</option><option value="week">Esta semana</option><option value="month">Este mês</option><option value="previous">Mês passado</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
 <label class="control">Modalidade<select id="match-mode"><option value="">Todas</option></select></label><label class="control">Jogador<select id="match-player"><option value="">Todo o elenco</option></select></label></div>
 <p id="match-summary" class="muted" role="status">Carregando partidas…</p>
 </div></div><section class="match-sheet" aria-labelledby="match-sheet-title">
@@ -140,17 +146,19 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <button type="button" data-profile-tab="matches" aria-pressed="false">Partidas</button>
 <button type="button" data-profile-tab="attributes" aria-pressed="false">Atributos</button>
 </div>
-<div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="all">Todas as disponíveis</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
-<section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div>
-<section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3>
-<div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="rating">CS Rating Premier</option><option value="kd">K/D por partida</option><option value="adr">ADR por partida</option></select></label>
+<section id="player-overview"><div class="profile-metrics" id="player-stats"></div><section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3><div id="trend-chart"></div><p id="trend-selection" class="muted" aria-live="polite"></p><p id="trend-summary" class="muted"></p><p id="player-scope" class="muted"></p><div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="20" selected>Últimas 20</option><option value="all">Todas as disponíveis</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
+<div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="adr">ADR por partida</option><option value="kd">K/D por partida</option><option value="rating">CS Rating Premier</option></select></label>
 <label class="trend-toggle"><input id="trend-line" type="checkbox" checked> Linha de tendência</label></div>
-<div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
+</section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
 <section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
 <section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div></div></section>
 </main>
-<main class="wrap route-page" data-page="comparar" hidden><section class="panel" id="comparar" aria-labelledby="title-compare"><h2 id="title-compare">Comparar jogadores selecionados</h2><div id="checks" class="checks" aria-label="Jogadores para comparar"></div><button class="button" id="clear" type="button">Limpar seleção</button><div id="comparison" class="scroll" style="margin-top:12px"></div></section>
+<main class="wrap route-page" data-page="comparar" hidden><section class="panel" id="comparar" aria-labelledby="title-compare"><h2 id="title-compare">Comparar jogadores selecionados</h2><div id="checks" class="checks" aria-label="Jogadores para comparar"></div><button class="button" id="clear" type="button">Limpar seleção</button><div class="controls comparison-controls">
+<label class="control">Período da comparação<select id="comparison-period"><option value="7days">Últimos 7 dias</option><option value="30days">Últimos 30 dias</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
+<label class="control">Modalidade da comparação<select id="comparison-mode"><option value="Premier">Premier</option></select></label>
+</div><p id="comparison-scope" class="muted" role="status"></p><div id="comparison" class="scroll"></div>
+<details id="comparison-profile-details" hidden><summary>Rating, horas Steam e atributos publicados</summary><div id="comparison-profile" class="scroll"></div></details></section>
 <section class="panel" id="ranking-detalhado"><h2>Rankings por estatística</h2><div id="compare-filters"></div><div class="ranking-board" id="ranking-board" aria-label="Líderes do recorte"></div>
 <section class="ranking-explorer" aria-labelledby="title-explorer"><h3 id="title-explorer">Classificação por estatística</h3>
 <div class="metric-groups" id="metric-groups" role="group" aria-label="Categorias de estatísticas"></div>
@@ -161,10 +169,10 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 </div>
 <script>
 'use strict';
-let data={"data_consulta": "2026-12-04", "cobertura": {"steam_confirmados": 13, "registros_jogador_partida": 515, "csrep_com_partidas": 12, "notas_provisorias": 18}, "pesos_ovr_pct": {"AIM": 22, "IMP": 18, "IQ": 12, "CLT": 12, "CON": 12, "UTL": 10, "MOV": 7, "TEAM": 7}, "jogadores": [{"numero": 1, "nome_oficial": "Prates", "apelido_atual": "Pr4Tes", "steam_id": "76561198137854808", "quantidade_partidas": 101, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "MÉDIA", "habilidades_especiais": [], "principal_destaque": "80,2 de ADR em 52 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561198137854808"}, "atributos_principais": {"AIM": {"nota": 49}, "IMP": {"nota": 73}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 47}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 4467.0, "premier_rating_ultimo_registro": 15000.0, "faceit_elo": null}, "premier_recente": {"partidas": 52, "adr": 80.1502, "kd": 0.8912, "winrate": 48.0769}}, {"numero": 2, "nome_oficial": "Véio do Corcel", "apelido_atual": "VEIO DO CORCEL", "steam_id": "76561199000030440", "quantidade_partidas": 28, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561199000030440"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 3537.0, "premier_rating_ultimo_registro": 17350.0, "faceit_elo": 1246.0}, "premier_recente": {"partidas": 9, "adr": 91.4016, "kd": 1.2326, "winrate": 55.5556}}, {"numero": 3, "nome_oficial": "Everton", "apelido_atual": "evercf;", "steam_id": "76561198057441236", "quantidade_partidas": 2, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561198057441236"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": null, "faceit_elo": null}, "premier_recente": null}, {"numero": 4, "nome_oficial": "Magrelo", "apelido_atual": "Magrelo Quase gordo", "steam_id": "76561198918545292", "quantidade_partidas": 30, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561198918545292"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": 9155.0, "faceit_elo": null}, "premier_recente": {"partidas": 8, "adr": 80.7216, "kd": 1.0741, "winrate": 75.0}}, {"numero": 5, "nome_oficial": "Kyo", "apelido_atual": "kyo[F]", "steam_id": "76561197973553682", "quantidade_partidas": 82, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "MÉDIA", "habilidades_especiais": [], "principal_destaque": "81 de ADR em 51 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561197973553682"}, "atributos_principais": {"AIM": {"nota": 45}, "IMP": {"nota": 73}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 50}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": 24411.0, "faceit_elo": null}, "premier_recente": {"partidas": 51, "adr": 81.022, "kd": 1.1608, "winrate": 47.0588}}, {"numero": 6, "nome_oficial": "Junin do Agro", "apelido_atual": "Junin Agro", "steam_id": "76561199559651405", "quantidade_partidas": 77, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561199559651405"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 1268.0, "premier_rating_ultimo_registro": 7677.0, "faceit_elo": null}, "premier_recente": {"partidas": 3, "adr": 72.5034, "kd": 1.0256, "winrate": 66.6667}}, {"numero": 7, "nome_oficial": "Léo Amaral", "apelido_atual": "Stronda", "steam_id": "76561198889158216", "quantidade_partidas": null, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561198889158216"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": null, "faceit_elo": null}, "premier_recente": null}, {"numero": 8, "nome_oficial": "Béia", "apelido_atual": "Béia Hasbulla", "steam_id": "76561198963815982", "quantidade_partidas": 49, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "MÉDIA", "habilidades_especiais": [], "principal_destaque": "79,8 de ADR em 22 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561198963815982"}, "atributos_principais": {"AIM": {"nota": 44}, "IMP": {"nota": 68}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 44}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 3431.0, "premier_rating_ultimo_registro": 14879.0, "faceit_elo": null}, "premier_recente": {"partidas": 22, "adr": 79.8129, "kd": 1.2013, "winrate": 50.0}}, {"numero": 9, "nome_oficial": "ÂvvZ", "apelido_atual": "ÂvvZ", "steam_id": "76561198170417547", "quantidade_partidas": 51, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "BAIXA", "habilidades_especiais": [], "principal_destaque": "59,4 de ADR em 14 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561198170417547"}, "atributos_principais": {"AIM": {"nota": 58}, "IMP": {"nota": 32}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 48}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 1665.0, "premier_rating_ultimo_registro": 8640.0, "faceit_elo": 970.0}, "premier_recente": {"partidas": 14, "adr": 59.4217, "kd": 0.569, "winrate": 35.7143}}, {"numero": 10, "nome_oficial": "Novelli", "apelido_atual": "Novelli", "steam_id": "76561198358902431", "quantidade_partidas": 2, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561198358902431"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": null, "faceit_elo": null}, "premier_recente": {"partidas": 1, "adr": 41.1, "kd": 0.3636, "winrate": 0.0}}, {"numero": 11, "nome_oficial": "Nestor", "apelido_atual": "NESTOR CERVERÓ", "steam_id": "76561198840007881", "quantidade_partidas": 53, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "MÉDIA", "habilidades_especiais": [], "principal_destaque": "73,4 de ADR em 21 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561198840007881"}, "atributos_principais": {"AIM": {"nota": 54}, "IMP": {"nota": 52}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 52}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 5573.0, "premier_rating_ultimo_registro": 16960.0, "faceit_elo": 1053.0}, "premier_recente": {"partidas": 21, "adr": 73.387, "kd": 0.8885, "winrate": 47.619}}, {"numero": 12, "nome_oficial": "T.r.", "apelido_atual": "T.r.", "steam_id": "76561198025935378", "quantidade_partidas": 39, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "BAIXA", "habilidades_especiais": [], "principal_destaque": "70,4 de ADR em 31 partidas Premier dos últimos 90 dias", "links": {"csrep": "https://csrep.gg/player/76561198025935378"}, "atributos_principais": {"AIM": {"nota": 50}, "IMP": {"nota": 51}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": 53}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": 5937.0, "premier_rating_ultimo_registro": 10640.0, "faceit_elo": null}, "premier_recente": {"partidas": 31, "adr": 70.4259, "kd": 0.9172, "winrate": 45.1613}}, {"numero": 13, "nome_oficial": "Xerife", "apelido_atual": "MEXERICA", "steam_id": "76561197994986412", "quantidade_partidas": 1, "posicao_ranking_geral": null, "ovr": null, "nivel_confianca": "INDISPONÍVEL", "habilidades_especiais": [], "principal_destaque": null, "links": {"csrep": "https://csrep.gg/player/76561197994986412"}, "atributos_principais": {"AIM": {"nota": null}, "IMP": {"nota": null}, "IQ": {"nota": null}, "CLT": {"nota": null}, "CON": {"nota": null}, "UTL": {"nota": null}, "MOV": {"nota": null}, "TEAM": {"nota": null}}, "estatisticas_verificadas": {"horas_acumuladas_app_730": null, "premier_rating_ultimo_registro": null, "faceit_elo": null}, "premier_recente": {"partidas": 1, "adr": 24.8, "kd": 0.125, "winrate": 0.0}}]};
+let data={"data_consulta":"2026-12-04","cobertura":{"steam_confirmados":13,"registros_jogador_partida":515,"csrep_com_partidas":12,"notas_provisorias":18},"pesos_ovr_pct":{"AIM":22,"IMP":18,"IQ":12,"CLT":12,"CON":12,"UTL":10,"MOV":7,"TEAM":7},"jogadores":[{"numero":1,"nome_oficial":"Prates","apelido_atual":"Pr4Tes","steam_id":"76561198137854808","quantidade_partidas":101,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"MÉDIA","habilidades_especiais":[],"principal_destaque":"80,2 de ADR em 52 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561198137854808"},"atributos_principais":{"AIM":{"nota":49},"IMP":{"nota":73},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":47},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":4467,"premier_rating_ultimo_registro":15000},"premier_recente":{"partidas":52,"adr":80.1502,"kd":0.8912,"winrate":48.0769}},{"numero":2,"nome_oficial":"Véio do Corcel","apelido_atual":"VEIO DO CORCEL","steam_id":"76561199000030440","quantidade_partidas":28,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561199000030440"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":3537,"premier_rating_ultimo_registro":17350},"premier_recente":{"partidas":9,"adr":91.4016,"kd":1.2326,"winrate":55.5556}},{"numero":3,"nome_oficial":"Everton","apelido_atual":"evercf;","steam_id":"76561198057441236","quantidade_partidas":2,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561198057441236"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":null},"premier_recente":null},{"numero":4,"nome_oficial":"Magrelo","apelido_atual":"Magrelo Quase gordo","steam_id":"76561198918545292","quantidade_partidas":30,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561198918545292"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":9155},"premier_recente":{"partidas":8,"adr":80.7216,"kd":1.0741,"winrate":75}},{"numero":5,"nome_oficial":"Kyo","apelido_atual":"kyo[F]","steam_id":"76561197973553682","quantidade_partidas":82,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"MÉDIA","habilidades_especiais":[],"principal_destaque":"81 de ADR em 51 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561197973553682"},"atributos_principais":{"AIM":{"nota":45},"IMP":{"nota":73},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":50},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":24411},"premier_recente":{"partidas":51,"adr":81.022,"kd":1.1608,"winrate":47.0588}},{"numero":6,"nome_oficial":"Junin do Agro","apelido_atual":"Junin Agro","steam_id":"76561199559651405","quantidade_partidas":77,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561199559651405"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":1268,"premier_rating_ultimo_registro":7677},"premier_recente":{"partidas":3,"adr":72.5034,"kd":1.0256,"winrate":66.6667}},{"numero":7,"nome_oficial":"Léo Amaral","apelido_atual":"Stronda","steam_id":"76561198889158216","quantidade_partidas":null,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561198889158216"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":null},"premier_recente":null},{"numero":8,"nome_oficial":"Béia","apelido_atual":"Béia Hasbulla","steam_id":"76561198963815982","quantidade_partidas":49,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"MÉDIA","habilidades_especiais":[],"principal_destaque":"79,8 de ADR em 22 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561198963815982"},"atributos_principais":{"AIM":{"nota":44},"IMP":{"nota":68},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":44},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":3431,"premier_rating_ultimo_registro":14879},"premier_recente":{"partidas":22,"adr":79.8129,"kd":1.2013,"winrate":50}},{"numero":9,"nome_oficial":"ÂvvZ","apelido_atual":"ÂvvZ","steam_id":"76561198170417547","quantidade_partidas":51,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"BAIXA","habilidades_especiais":[],"principal_destaque":"59,4 de ADR em 14 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561198170417547"},"atributos_principais":{"AIM":{"nota":58},"IMP":{"nota":32},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":48},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":1665,"premier_rating_ultimo_registro":8640},"premier_recente":{"partidas":14,"adr":59.4217,"kd":0.569,"winrate":35.7143}},{"numero":10,"nome_oficial":"Novelli","apelido_atual":"Novelli","steam_id":"76561198358902431","quantidade_partidas":2,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561198358902431"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":null},"premier_recente":{"partidas":1,"adr":41.1,"kd":0.3636,"winrate":0}},{"numero":11,"nome_oficial":"Nestor","apelido_atual":"NESTOR CERVERÓ","steam_id":"76561198840007881","quantidade_partidas":53,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"MÉDIA","habilidades_especiais":[],"principal_destaque":"73,4 de ADR em 21 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561198840007881"},"atributos_principais":{"AIM":{"nota":54},"IMP":{"nota":52},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":52},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":5573,"premier_rating_ultimo_registro":16960},"premier_recente":{"partidas":21,"adr":73.387,"kd":0.8885,"winrate":47.619}},{"numero":12,"nome_oficial":"T.r.","apelido_atual":"T.r.","steam_id":"76561198025935378","quantidade_partidas":39,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"BAIXA","habilidades_especiais":[],"principal_destaque":"70,4 de ADR em 31 partidas Premier dos últimos 90 dias","links":{"csrep":"https://csrep.gg/player/76561198025935378"},"atributos_principais":{"AIM":{"nota":50},"IMP":{"nota":51},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":53},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":5937,"premier_rating_ultimo_registro":10640},"premier_recente":{"partidas":31,"adr":70.4259,"kd":0.9172,"winrate":45.1613}},{"numero":13,"nome_oficial":"Xerife","apelido_atual":"MEXERICA","steam_id":"76561197994986412","quantidade_partidas":1,"posicao_ranking_geral":null,"ovr":null,"nivel_confianca":"INDISPONÍVEL","habilidades_especiais":[],"principal_destaque":null,"links":{"csrep":"https://csrep.gg/player/76561197994986412"},"atributos_principais":{"AIM":{"nota":null},"IMP":{"nota":null},"IQ":{"nota":null},"CLT":{"nota":null},"CON":{"nota":null},"UTL":{"nota":null},"MOV":{"nota":null},"TEAM":{"nota":null}},"estatisticas_verificadas":{"horas_acumuladas_app_730":null,"premier_rating_ultimo_registro":null},"premier_recente":{"partidas":1,"adr":24.8,"kd":0.125,"winrate":0}}]};
 let list=data.jogadores;
 const axes=Object.keys(data.pesos_ovr_pct);
-const metrics={adr:'ADR Premier',kd:'K/D Premier',winrate:'Vitórias Premier (%)',match:'Partidas Premier',hours:'Horas Steam',rating:'Último Premier Rating observado',faceit:'Elo FACEIT',ovr:'OVR',AIM:'AIM — Mira',IMP:'IMP — Impacto',IQ:'IQ — Inteligência de jogo',CLT:'CLT — Clutch',CON:'CON — Consistência',UTL:'UTL — Utilitárias',MOV:'MOV — Movimentação',TEAM:'TEAM — Trabalho em equipe'};
+const metrics={adr:'ADR Premier',kd:'K/D Premier',winrate:'Vitórias Premier (%)',match:'Partidas Premier',hours:'Horas Steam',rating:'Último Premier Rating observado',ovr:'OVR',AIM:'AIM — Mira',IMP:'IMP — Impacto',IQ:'IQ — Inteligência de jogo',CLT:'CLT — Clutch',CON:'CON — Consistência',UTL:'UTL — Utilitárias',MOV:'MOV — Movimentação',TEAM:'TEAM — Trabalho em equipe'};
 const $=id=>document.getElementById(id);
 const f=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
 const shown=value=>value??'—';
@@ -212,14 +220,22 @@ function updateRecentRoster(rows, start, end) {
   renderComparisonChoices();
   renderComparison();
 }
-const value=(p,k)=>axes.includes(k)?p.atributos_principais[k].nota:k==='hours'?p.estatisticas_verificadas.horas_acumuladas_app_730:k==='rating'?p.estatisticas_verificadas.premier_rating_ultimo_registro:k==='faceit'?p.estatisticas_verificadas.faceit_elo:k==='ovr'?p.ovr:recentPremierStats(p)?.[k==='match'?'partidas':k];
+const value=(p,k)=>axes.includes(k)?p.atributos_principais[k].nota:k==='hours'?p.estatisticas_verificadas.horas_acumuladas_app_730:k==='rating'?p.estatisticas_verificadas.premier_rating_ultimo_registro:k==='ovr'?p.ovr:recentPremierStats(p)?.[k==='match'?'partidas':k];
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function option(parent,key,label){const el=node('option',label);el.value=key;parent.append(el);}
 function cell(row,text,el='td'){row.append(node(el,text,text==='—'?'missing':undefined));}
 function selected(){return [...$('checks').querySelectorAll('input:checked')].map(e=>e.value);}
 function search(p){const q=norm($('query').value.trim());return norm(`${p.nome_oficial} ${p.apelido_atual??''} ${p.steam_id}`).includes(q);}
 function hasNotes(p){return axes.some(k=>Number.isFinite(value(p,k)));}
-function filter(p){const v=$('coverage').value;return hasRecentData(p)&&search(p)&&(v==='all'||v==='matches'&&(recentMatchIds.has(p.steam_id)||!recentDataLoaded)||v==='notes'&&hasNotes(p));}
+const activityDays = {active: 30, low: 90};
+const latestMatchByPlayer = new Map();
+function activityFor(id) {
+  const latest = latestMatchByPlayer.get(id);
+  if (!latest) return 'desconhecida';
+  const age = (Date.parse(matchWindow('90days')[1]) - Date.parse(latest)) / 86400000;
+  return age <= activityDays.active ? 'ativo' : age <= activityDays.low ? 'pouco' : 'inativo';
+}
+function filter(p){const v=$('coverage').value;return (!$('activity').value||$('activity').value===activityFor(p.steam_id))&&search(p)&&(v==='all'||v==='matches'&&(recentMatchIds.has(p.steam_id)||!recentDataLoaded)||v==='notes'&&hasNotes(p));}
 function order(key,players){return [...players].sort((a,b)=>key==='official'?a.numero-b.numero:(value(b,key)??-Infinity)-(value(a,key)??-Infinity)||a.numero-b.numero);}
 function renderRoster(){
   const items=order($('sort').value,list.filter(filter)); $('roster').replaceChildren();
@@ -227,13 +243,13 @@ function renderRoster(){
     for(const item of [p.posicao_ranking_geral,p.ovr,value(p,'match'),value(p,'adr'),value(p,'kd'),value(p,'hours')]) cell(tr,num(item));
     const note=p.nivel_confianca??'Indisponível';
     cell(tr,note[0].toUpperCase()+note.slice(1).toLowerCase());
-    $('roster').append(tr);}
-  if(!items.length){const tr=node('tr'),td=node('td','Nenhum jogador corresponde ao filtro.');td.colSpan=8;tr.append(td);$('roster').append(tr);}
+    cell(tr, {ativo:'Ativo',pouco:'Pouco ativo',inativo:'Inativo',desconhecida:'Desconhecida'}[activityFor(p.steam_id)]); $('roster').append(tr);}
+  if(!items.length){const tr=node('tr'),td=node('td','Nenhum jogador corresponde ao filtro.');td.colSpan=9;tr.append(td);$('roster').append(tr);}
 }
 function renderChart(){
   const key=$('metric').value;const pool=list.filter(filter);const items=order(key,pool.filter(p=>Number.isFinite(value(p,key))));const absolute=axes.includes(key)||key==='winrate';
   const top=absolute?100:Math.max(1,...items.map(p=>value(p,key)));$('chart').replaceChildren();
-  $('chartScope').textContent=`${items.length} de ${pool.length} jogadores filtrados com dados. ${key==='hours'?'Horas acumuladas do app 730.':key==='faceit'?'Perfis FACEIT vinculados pelo Steam ID.':key==='rating'?'Datas de partida podem variar.':axes.includes(key)?'Notas provisórias na escala 0–99.':'Amostra Premier dos últimos 90 dias.'}`;
+  $('chartScope').textContent=`${items.length} de ${pool.length} jogadores filtrados com dados. ${key==='hours'?'Horas acumuladas do app 730.':key==='rating'?'Datas de partida podem variar.':axes.includes(key)?'Notas provisórias na escala 0–99.':'Amostra Premier dos últimos 90 dias.'}`;
   for(const p of items){const row=node('div',undefined,'barrow');const track=node('div',undefined,'track');track.setAttribute('aria-hidden','true');const bar=node('div',undefined,'fill');bar.style.width=`${Math.max(0,value(p,key))/top*100}%`;track.append(bar);row.append(node('span',p.nome_oficial),track,node('span',num(value(p,key)),'num'));$('chart').append(row);}
   if(!items.length)$('chart').append(node('div','Sem dados disponíveis para este recorte.','message'));
 }
@@ -247,14 +263,14 @@ function drawRadar(p){
 }
 function renderProfile(){
   const p=list.find(x=>x.steam_id===$('player').value);const box=$('profile');box.replaceChildren();const dl=node('dl');
-  for(const [k,v] of [['Apelido Steam',p.apelido_atual],['Base da avaliação',p.nivel_confianca],['Partidas coletadas',p.quantidade_partidas],['Amostra Premier 90 d',value(p,'match')],['Elo FACEIT',num(value(p,'faceit'))],['Destaque',p.principal_destaque],['Habilidades especiais',p.habilidades_especiais.join(', ')||null]]){const group=node('div');group.append(node('dt',k),node('dd',shown(v)));dl.append(group);}
+  for(const [k,v] of [['Apelido Steam',p.apelido_atual],['Base da avaliação',p.nivel_confianca],['Partidas coletadas',p.quantidade_partidas],['Amostra Premier 90 d',value(p,'match')],['Destaque',p.principal_destaque],['Habilidades especiais',p.habilidades_especiais.join(', ')||null]]){const group=node('div');group.append(node('dt',k),node('dd',shown(v)));dl.append(group);}
   const source=node('p',undefined,'source');const a=node('a','Ver fonte CSRep');a.href=p.links.csrep;a.target='_blank';a.rel='noopener';source.append(a);box.append(dl,source);drawRadar(p);
   if (typeof renderPlayerHub==='function') renderPlayerHub();
 }
 function renderComparisonChoices(initial=false){
   const checked=new Set(selected());
   const choices=$('checks');choices.replaceChildren();
-  for(const p of list.filter(hasRecentData)){
+  for(const p of list){
     const label=node('label',undefined,'check'),input=node('input');
     input.type='checkbox';input.value=p.steam_id;
     input.checked=checked.has(p.steam_id)||(initial&&p.numero<=2);
@@ -262,23 +278,34 @@ function renderComparisonChoices(initial=false){
   }
 }
 function renderComparison(){
-  const chosen=selected();const box=$('comparison');box.replaceChildren();if(chosen.length<2){box.append(node('p','Selecione dois ou mais jogadores para comparar.','muted'));return;}
-  const players=list.filter(p=>hasRecentData(p)&&chosen.includes(p.steam_id));const table=node('table'),thead=node('thead'),tr=node('tr');cell(tr,'Métrica','th');for(const p of players)cell(tr,p.nome_oficial,'th');thead.append(tr);table.append(thead);const body=node('tbody');
-  for(const key of ['match','adr','kd','winrate','rating','faceit','hours','ovr',...axes]){const row=node('tr');cell(row,metrics[key]);for(const p of players)cell(row,num(value(p,key)));body.append(row);}table.append(body);box.append(table);
+  const chosen = new Set(selected());
+  const players = list.filter(player => chosen.has(player.steam_id));
+  const scope = $('comparison-scope');
+  $('comparison').replaceChildren();
+  $('comparison-profile').replaceChildren();
+  $('comparison-profile-details').hidden = players.length < 2;
+  if (players.length < 2) {
+    scope.textContent = 'Selecione dois ou mais jogadores para comparar.';
+    return;
+  }
+  if (typeof renderComparisonTables === 'function') renderComparisonTables(players);
+  else scope.textContent = 'Carregando histórico para comparação…';
 }
 function renderCoverage(){
 $('kpis').replaceChildren();
 const c=data.cobertura;
 $('profile-source').textContent=data.ultima_atualizacao_perfis ? `Última atualização dos perfis públicos: ${new Date(data.ultima_atualizacao_perfis).toLocaleString('pt-BR',{timeZone:'America/Cuiaba',dateStyle:'short',timeStyle:'short'})}` : 'Perfis públicos aguardando a primeira atualização automática.';
 $('period').textContent=`Consulta de ${data.data_consulta.split('-').reverse().join('/')} · Recorte recente de 90 dias para Premier`;
-for(const [n,label] of [[c.steam_confirmados,'Steam IDs confirmados'],[c.registros_jogador_partida,'Registros de jogador em partidas'],[c.csrep_com_partidas,'Jogadores com partidas'],[c.notas_provisorias,'Notas provisórias']]){const card=node('div',undefined,'kpi');card.append(node('strong',f.format(n)),node('span',label));$('kpis').append(card);}
+for(const [n,label] of [[c.steam_confirmados,'Steam IDs confirmados'],[c.registros_jogador_partida,'Registros da base CSRep'],[c.csrep_com_partidas,'Jogadores com partidas'],[c.notas_provisorias,'Notas provisórias']]){const card=node('div',undefined,'kpi');if(label==='Registros da base CSRep') card.id='kpi-match-records';card.append(node('strong',f.format(n)),node('span',label));$('kpis').append(card);}
+if (typeof renderSyncCoverage === 'function') renderSyncCoverage();
 }
 renderCoverage();
 option($('sort'),'official','Ordem oficial');for(const [key,label] of Object.entries(metrics)){option($('sort'),key,label);option($('metric'),key,label);}
 $('sort').value='kd';
 for(const p of list) option($('player'),p.steam_id,p.nome_oficial);
 renderComparisonChoices(true);
-$('query').addEventListener('input',()=>{renderRoster();renderChart();});for(const id of ['sort','coverage'])$(id).addEventListener('change',()=>{renderRoster();renderChart();});$('metric').addEventListener('change',renderChart);$('player').addEventListener('change',renderProfile);$('checks').addEventListener('change',renderComparison);$('clear').onclick=()=>{for(const e of $('checks').querySelectorAll('input'))e.checked=false;renderComparison();};
+$('query').addEventListener('input',()=>{renderRoster();renderChart();});for(const id of ['sort','coverage','activity'])$(id).addEventListener('change',()=>{renderRoster();renderChart();});$('metric').addEventListener('change',renderChart);$('player').addEventListener('change',renderProfile);$('checks').addEventListener('change',renderComparison);
+for (const id of ['comparison-period','comparison-mode']) $(id).addEventListener('change',renderComparison);$('clear').onclick=()=>{for(const e of $('checks').querySelectorAll('input'))e.checked=false;renderComparison();};
 renderRoster();renderChart();renderProfile();renderComparison();
 
 const refreshInterval = 120000;
@@ -297,7 +324,9 @@ async function refreshPublishedStats() {
       list = next.jogadores;
       renderCoverage(); renderRoster(); renderChart(); renderProfile(); renderComparison();
     }
-    $('sync-status').textContent = `Base publicada verificada às ${new Date().toLocaleTimeString('pt-BR')} · Nova verificação em 2 minutos`;
+    const checked = new Date().toLocaleString('pt-BR',{timeZone:'America/Cuiaba',dateStyle:'short',timeStyle:'short'});
+    $('browser-check').textContent = 'Base lida pelo navegador em ' + checked + ' (Cuiabá).';
+    $('sync-status').textContent = 'O navegador consulta a base publicada a cada 2 minutos.';
   } catch {
     $('sync-status').textContent = 'A verificação falhou. Exibindo a última base disponível.';
   } finally {
@@ -307,11 +336,11 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=interface-4"></script>
-<script src="jogadores.js?v=interface-4"></script>
-<script src="paineis.js?v=interface-4"></script>
+<script src="partidas.js?v=painel-3"></script>
+<script src="jogadores.js?v=painel-3"></script>
+<script src="paineis.js?v=painel-3"></script>
 <script>
-const homeAnchors=new Set(['topo','partidas','home-charts','elenco','metricas']);
+const homeAnchors=new Set(['topo','partidas','home-charts','sincronizacao','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape'&&!document.body.classList.contains('sidebar-compact')&&compactMedia.matches) {
@@ -321,7 +350,8 @@ document.addEventListener('keydown',event=>{
 });
 function showPage() {
   const hash=location.hash.slice(1);
-  const route=routePages.some(page=>page.dataset.page===hash)?hash:'inicio';
+  const scoreRoute = hash.startsWith('historico/') && hash.length > 'historico/'.length;
+  const route=scoreRoute?'historico':routePages.some(page=>page.dataset.page===hash)?hash:'inicio';
   for (const page of routePages) page.hidden=page.dataset.page!==route;
   for (const link of document.querySelectorAll('.site-nav a')) {
     if (link.dataset.route===route) link.setAttribute('aria-current','page');
@@ -330,6 +360,13 @@ function showPage() {
   $(route==='comparar'?'compare-filters':'history-filters').append($('shared-match-filters'));
   if (homeAnchors.has(hash)) $(hash)?.scrollIntoView();
   else window.scrollTo(0,0);
+  if (!scoreRoute) handledScoreHash='';
+  if (scoreRoute) {
+    $('match-period').value='all';
+    $('match-mode').value='';
+    $('match-player').value='';
+    renderMatches();
+  }
   if (compactMedia.matches) setSidebar(true);
 }
 const sidebarToggle=$('sidebar-toggle');
@@ -346,5 +383,6 @@ sidebarToggle.addEventListener('click',()=>setSidebar(!document.body.classList.c
 window.addEventListener('hashchange',showPage);
 showPage();
 </script>
+<script src="sincronizacao.js?v=painel-3" defer></script>
 </body>
 </html>

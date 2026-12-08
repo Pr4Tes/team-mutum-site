@@ -58,9 +58,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 4484.0,
-        "premier_rating_ultimo_registro": 15742,
-        "faceit_elo": null
+        "horas_acumuladas_app_730": 4484,
+        "premier_rating_ultimo_registro": 15742
       },
       "premier_recente": {
         "partidas": 52,
@@ -117,9 +116,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3538.0,
-        "premier_rating_ultimo_registro": 18104,
-        "faceit_elo": 1246.0
+        "horas_acumuladas_app_730": 3538,
+        "premier_rating_ultimo_registro": 18104
       },
       "premier_recente": {
         "partidas": 9,
@@ -172,8 +170,7 @@
       },
       "estatisticas_verificadas": {
         "horas_acumuladas_app_730": null,
-        "premier_rating_ultimo_registro": null,
-        "faceit_elo": null
+        "premier_rating_ultimo_registro": null
       },
       "premier_recente": null,
       "steam_avatar": "https://avatars.akamai.steamstatic.com/7621ad075d3ccc025fd1ef8fecb52bc778b8ad57_full.jpg",
@@ -221,14 +218,13 @@
       },
       "estatisticas_verificadas": {
         "horas_acumuladas_app_730": null,
-        "premier_rating_ultimo_registro": 9155.0,
-        "faceit_elo": null
+        "premier_rating_ultimo_registro": 9155
       },
       "premier_recente": {
         "partidas": 8,
         "adr": 80.7216,
         "kd": 1.0741,
-        "winrate": 75.0
+        "winrate": 75
       },
       "steam_avatar": "https://avatars.akamai.steamstatic.com/a2ec52af945316fb9e6718601e67a52e7f0facb8_full.jpg",
       "steam_nivel": 6
@@ -274,9 +270,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3020.0,
-        "premier_rating_ultimo_registro": 24999,
-        "faceit_elo": null
+        "horas_acumuladas_app_730": 3020,
+        "premier_rating_ultimo_registro": 24999
       },
       "premier_recente": {
         "partidas": 51,
@@ -328,9 +323,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 1268.0,
-        "premier_rating_ultimo_registro": 7677.0,
-        "faceit_elo": null
+        "horas_acumuladas_app_730": 1268,
+        "premier_rating_ultimo_registro": 7677
       },
       "premier_recente": {
         "partidas": 3,
@@ -383,8 +377,7 @@
       },
       "estatisticas_verificadas": {
         "horas_acumuladas_app_730": null,
-        "premier_rating_ultimo_registro": null,
-        "faceit_elo": null
+        "premier_rating_ultimo_registro": null
       },
       "premier_recente": null,
       "steam_avatar": "https://avatars.akamai.steamstatic.com/a3a1a8b7209802608588b4bbbb0bf88cfb5f13f2_full.jpg",
@@ -431,15 +424,14 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3454.0,
-        "premier_rating_ultimo_registro": 15124,
-        "faceit_elo": null
+        "horas_acumuladas_app_730": 3454,
+        "premier_rating_ultimo_registro": 15124
       },
       "premier_recente": {
         "partidas": 22,
         "adr": 79.8129,
         "kd": 1.2013,
-        "winrate": 50.0
+        "winrate": 50
       },
       "steam_avatar": "https://avatars.akamai.steamstatic.com/dc92d099aa919a51a3990722ee5d74fac0a5c521_full.jpg",
       "steam_nivel": 23
@@ -485,9 +477,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 1669.0,
-        "premier_rating_ultimo_registro": 8995,
-        "faceit_elo": 970.0
+        "horas_acumuladas_app_730": 1669,
+        "premier_rating_ultimo_registro": 8995
       },
       "premier_recente": {
         "partidas": 14,
@@ -540,14 +531,13 @@
       },
       "estatisticas_verificadas": {
         "horas_acumuladas_app_730": null,
-        "premier_rating_ultimo_registro": null,
-        "faceit_elo": null
+        "premier_rating_ultimo_registro": null
       },
       "premier_recente": {
         "partidas": 1,
         "adr": 41.1,
         "kd": 0.3636,
-        "winrate": 0.0
+        "winrate": 0
       },
       "steam_avatar": "https://avatars.akamai.steamstatic.com/1ab3dc20d211cd6cd730faebb1ad50731688f689_full.jpg",
       "steam_nivel": 8
@@ -593,9 +583,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5583.0,
-        "premier_rating_ultimo_registro": 17707,
-        "faceit_elo": 1053.0
+        "horas_acumuladas_app_730": 5583,
+        "premier_rating_ultimo_registro": 17707
       },
       "premier_recente": {
         "partidas": 21,
@@ -647,9 +636,8 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5951.0,
-        "premier_rating_ultimo_registro": 11252,
-        "faceit_elo": null
+        "horas_acumuladas_app_730": 5951,
+        "premier_rating_ultimo_registro": 11252
       },
       "premier_recente": {
         "partidas": 31,
@@ -702,14 +690,13 @@
       },
       "estatisticas_verificadas": {
         "horas_acumuladas_app_730": null,
-        "premier_rating_ultimo_registro": null,
-        "faceit_elo": null
+        "premier_rating_ultimo_registro": null
       },
       "premier_recente": {
         "partidas": 1,
         "adr": 24.8,
         "kd": 0.125,
-        "winrate": 0.0
+        "winrate": 0
       },
       "steam_avatar": "https://avatars.akamai.steamstatic.com/e20756417f98e5097162561651539379d4bfa12c_full.jpg",
       "steam_nivel": 11
