@@ -15,6 +15,11 @@ async function renderSyncStatus() {
     errors && !successes ? ['red', 'Falha de comunicação · dados anteriores preservados'] :
     stale || !successes || successes < steam.jogadores_consultados ? ['yellow', 'Dados anteriores preservados para alguns perfis ou coleta atrasada'] :
     ['green', 'Coleta bem-sucedida'];
+  const summary = document.getElementById('home-sync');
+  summary.dataset.state = state[0];
+  summary.textContent = {gray:'Sem coleta registrada',red:'Falha na coleta',yellow:'Coleta parcial ou atrasada',green:'Steam sincronizada'}[state[0]];
+  const lastSuccess = syncTime(steam.ultimo_sucesso);
+  document.getElementById('home-sync-detail').textContent = lastSuccess ? 'Último sucesso em Cuiabá · ' + lastSuccess : 'Ver detalhes por fonte';
   const rows = [
     ['Versão preparada para publicação', syncTime(publicacao)],
     ['Última tentativa de coleta Steam', syncTime(steam.ultima_tentativa)],
@@ -54,5 +59,6 @@ document.addEventListener('match-data', renderSyncCoverage);
 document.addEventListener('score-data', renderSyncCoverage);
 renderSyncCoverage();
 renderSyncStatus().catch(() => {
+  document.getElementById('home-sync').textContent = 'Status indisponível';
   document.getElementById('status-sync').textContent = 'Status de sincronização temporariamente indisponível.';
 });

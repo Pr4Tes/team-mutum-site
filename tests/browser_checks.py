@@ -26,6 +26,16 @@ def check(browser, url, output, baseline):
             assert page.locator('img[src*="escudo-mutum"]').first.evaluate('(img) => img.naturalWidth > 0')
             if not baseline:
                 expect(page.locator('#status-sync')).to_contain_text('Steam')
+                expect(page.locator('#home-last-match')).not_to_have_text('Carregando…')
+                expect(page.locator('#home-last-match-detail')).to_contain_text('Premier')
+                expect(page.locator('#home-ranking-leader')).not_to_have_text('Carregando…')
+                expect(page.locator('#home-sync')).not_to_have_text('Carregando…')
+                page.locator('.home-highlights a[href="#sincronizacao"]').click()
+                expect(page.locator('#sincronizacao')).to_be_in_viewport()
+                page.locator('.home-highlights a[href="#historico"]').click()
+                expect(page.locator('[data-page="historico"]')).to_be_visible()
+                page.evaluate("location.hash = 'inicio'")
+                expect(page.locator('[data-page="inicio"]')).to_be_visible()
                 expect(page.locator('#roster tbody tr, #roster > tr')).to_have_count(13)
                 page.locator('#activity').select_option('desconhecida')
                 assert page.locator('#roster > tr').count() < 13
@@ -57,10 +67,35 @@ def check(browser, url, output, baseline):
                         page.locator('#match-period').select_option('all')
                 if route == 'ficha':
                     expect(page.locator('#player-stats')).to_be_visible()
+                    if not baseline:
+                        expect(page.locator('.player-last-match')).to_contain_text('Última partida conhecida')
+                        expect(page.locator('.player-ladder small')).to_contain_text('/')
+                        expect(page.locator('#player-match-limit')).to_have_value('20')
+                        expect(page.locator('#trend-metric')).to_have_value('adr')
+                        expect(page.locator('#trend-summary')).to_contain_text('partidas com dados')
+                        expect(page.locator('#player-stats')).to_contain_text('partidas')
                 if route == 'comparar':
                     assert page.locator('#checks input').count() > 0
                     page.locator('#checks input').first.check()
                     expect(page.locator('#comparison table')).to_be_visible()
+                    if not baseline:
+                        total = page.locator('#comparison tbody tr').first
+                        expect(total).to_contain_text('Partidas no recorte')
+                        page.locator('#comparison-period').select_option('all')
+                        expect(page.locator('#comparison-scope')).to_contain_text('Premier · Todo o histórico')
+                        premier_totals = total.inner_text()
+                        page.locator('#comparison-mode').select_option('Competitive')
+                        expect(page.locator('#comparison-scope')).to_contain_text('Competitive · Todo o histórico')
+                        assert total.inner_text() != premier_totals
+                        expect(page.locator('#comparison tbody')).to_contain_text('Partidas com ADR')
+                        expect(page.locator('#match-mode')).to_have_value('')
+                        page.locator('#comparison-mode').select_option('Premier')
+                        page.locator('#comparison-period').select_option('7days')
+                        assert total.inner_text() != premier_totals
+                if not baseline and route in ('ficha', 'comparar') and width in (390,1920):
+                    page.evaluate('window.scrollTo(0,0)')
+                    page.screenshot(path=output / f'{route}-{width}.png', animations='disabled')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
     (output / 'browser.json').write_text(json.dumps(stats, indent=2), encoding='utf-8')
     print(f'{len(stats)} resoluções verificadas')

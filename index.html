@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=sincronizacao-1">
+<link rel="stylesheet" href="painel.css?v=elenco-2">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
@@ -87,8 +87,13 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="site-content">
 <div data-page="inicio" id="inicio">
 <header class="hero" id="topo"><div class="wrap">
-<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1><div class="hero-actions"><a class="primary-action" href="#partidas">Ver ranking de abates</a><a class="secondary-action" href="#home-charts">Ver gráficos</a><a class="secondary-action" href="#historico">Ver partidas</a></div></div>
+<div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1></div>
 <img class="hero-logo" src="escudo-mutum.jpg" width="825" height="825" alt="Escudo oficial do Team Mutum"></div>
+<nav class="home-highlights" aria-label="Destaques do painel">
+<a href="#historico"><span>Última partida registrada</span><strong id="home-last-match">Carregando…</strong><small id="home-last-match-detail"></small></a>
+<a href="#partidas"><span>Ranking Premier · 90 dias</span><strong id="home-ranking-leader">Carregando…</strong><small id="home-ranking-leader-detail"></small></a>
+<a href="#sincronizacao"><span>Status de sincronização</span><strong id="home-sync">Carregando…</strong><small id="home-sync-detail"></small></a>
+</nav>
 <div class="kpis" id="kpis"></div><div class="hero-meta"><p id="period"></p><p id="sync-status" role="status"></p><p id="profile-source"></p></div></div></header>
 <main id="home-content" class="wrap">
 <section class="panel" id="partidas" aria-labelledby="title-home-ranking">
@@ -141,17 +146,21 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <button type="button" data-profile-tab="matches" aria-pressed="false">Partidas</button>
 <button type="button" data-profile-tab="attributes" aria-pressed="false">Atributos</button>
 </div>
-<div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="all">Todas as disponíveis</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
+<div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="20" selected>Últimas 20</option><option value="all">Todas as disponíveis</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
 <section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div>
 <section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3>
-<div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="rating">CS Rating Premier</option><option value="kd">K/D por partida</option><option value="adr">ADR por partida</option></select></label>
+<div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="adr">ADR por partida</option><option value="kd">K/D por partida</option><option value="rating">CS Rating Premier</option></select></label>
 <label class="trend-toggle"><input id="trend-line" type="checkbox" checked> Linha de tendência</label></div>
 <div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
 <section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
 <section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div></div></section>
 </main>
-<main class="wrap route-page" data-page="comparar" hidden><section class="panel" id="comparar" aria-labelledby="title-compare"><h2 id="title-compare">Comparar jogadores selecionados</h2><div id="checks" class="checks" aria-label="Jogadores para comparar"></div><button class="button" id="clear" type="button">Limpar seleção</button><div id="comparison" class="scroll" style="margin-top:12px"></div></section>
+<main class="wrap route-page" data-page="comparar" hidden><section class="panel" id="comparar" aria-labelledby="title-compare"><h2 id="title-compare">Comparar jogadores selecionados</h2><div id="checks" class="checks" aria-label="Jogadores para comparar"></div><button class="button" id="clear" type="button">Limpar seleção</button><div class="controls comparison-controls">
+<label class="control">Período da comparação<select id="comparison-period"><option value="7days">Últimos 7 dias</option><option value="30days">Últimos 30 dias</option><option value="90days" selected>Últimos 90 dias</option><option value="all">Todo o histórico</option></select></label>
+<label class="control">Modalidade da comparação<select id="comparison-mode"><option value="Premier">Premier</option></select></label>
+</div><p id="comparison-scope" class="muted" role="status"></p><div id="comparison" class="scroll"></div>
+<details id="comparison-profile-details" hidden><summary>Rating, horas Steam e atributos publicados</summary><div id="comparison-profile" class="scroll"></div></details></section>
 <section class="panel" id="ranking-detalhado"><h2>Rankings por estatística</h2><div id="compare-filters"></div><div class="ranking-board" id="ranking-board" aria-label="Líderes do recorte"></div>
 <section class="ranking-explorer" aria-labelledby="title-explorer"><h3 id="title-explorer">Classificação por estatística</h3>
 <div class="metric-groups" id="metric-groups" role="group" aria-label="Categorias de estatísticas"></div>
@@ -271,9 +280,18 @@ function renderComparisonChoices(initial=false){
   }
 }
 function renderComparison(){
-  const chosen=selected();const box=$('comparison');box.replaceChildren();if(chosen.length<2){box.append(node('p','Selecione dois ou mais jogadores para comparar.','muted'));return;}
-  const players=list.filter(p=>chosen.includes(p.steam_id));const table=node('table'),thead=node('thead'),tr=node('tr');cell(tr,'Métrica','th');for(const p of players)cell(tr,p.nome_oficial,'th');thead.append(tr);table.append(thead);const body=node('tbody');
-  for(const key of ['match','adr','kd','winrate','rating','hours','ovr',...axes]){const row=node('tr');cell(row,metrics[key]);for(const p of players)cell(row,num(value(p,key)));body.append(row);}table.append(body);box.append(table);
+  const chosen = new Set(selected());
+  const players = list.filter(player => chosen.has(player.steam_id));
+  const scope = $('comparison-scope');
+  $('comparison').replaceChildren();
+  $('comparison-profile').replaceChildren();
+  $('comparison-profile-details').hidden = players.length < 2;
+  if (players.length < 2) {
+    scope.textContent = 'Selecione dois ou mais jogadores para comparar.';
+    return;
+  }
+  if (typeof renderComparisonTables === 'function') renderComparisonTables(players);
+  else scope.textContent = 'Carregando histórico para comparação…';
 }
 function renderCoverage(){
 $('kpis').replaceChildren();
@@ -287,7 +305,8 @@ option($('sort'),'official','Ordem oficial');for(const [key,label] of Object.ent
 $('sort').value='kd';
 for(const p of list) option($('player'),p.steam_id,p.nome_oficial);
 renderComparisonChoices(true);
-$('query').addEventListener('input',()=>{renderRoster();renderChart();});for(const id of ['sort','coverage','activity'])$(id).addEventListener('change',()=>{renderRoster();renderChart();});$('metric').addEventListener('change',renderChart);$('player').addEventListener('change',renderProfile);$('checks').addEventListener('change',renderComparison);$('clear').onclick=()=>{for(const e of $('checks').querySelectorAll('input'))e.checked=false;renderComparison();};
+$('query').addEventListener('input',()=>{renderRoster();renderChart();});for(const id of ['sort','coverage','activity'])$(id).addEventListener('change',()=>{renderRoster();renderChart();});$('metric').addEventListener('change',renderChart);$('player').addEventListener('change',renderProfile);$('checks').addEventListener('change',renderComparison);
+for (const id of ['comparison-period','comparison-mode']) $(id).addEventListener('change',renderComparison);$('clear').onclick=()=>{for(const e of $('checks').querySelectorAll('input'))e.checked=false;renderComparison();};
 renderRoster();renderChart();renderProfile();renderComparison();
 
 const refreshInterval = 120000;
@@ -316,8 +335,8 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=sincronizacao-1"></script>
-<script src="jogadores.js?v=interface-4"></script>
+<script src="partidas.js?v=elenco-2"></script>
+<script src="jogadores.js?v=elenco-2"></script>
 <script src="paineis.js?v=interface-4"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','home-charts','sincronizacao','elenco','metricas']);
@@ -355,6 +374,6 @@ sidebarToggle.addEventListener('click',()=>setSidebar(!document.body.classList.c
 window.addEventListener('hashchange',showPage);
 showPage();
 </script>
-<script src="sincronizacao.js" defer></script>
+<script src="sincronizacao.js?v=elenco-2" defer></script>
 </body>
 </html>

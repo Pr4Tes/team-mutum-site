@@ -1,5 +1,11 @@
 # Mudanças
 
+## Início, perfis e comparação
+
+- Destaques na página inicial com última partida registrada, liderança Premier no recorte de 90 dias e situação da sincronização.
+- Perfis com última partida conhecida, horas Steam, fonte e data do Rating Premier quando disponíveis, evolução recente e amostra por métrica.
+- Comparação de ADR, K/D e taxa de vitória com período e modalidade compartilhados entre jogadores e cobertura por métrica. Rating publicado, horas e atributos continuam acessíveis em uma seção própria.
+
 ## Versão candidata de 8 de dezembro de 2026
 
 - Remoção do FACEIT do coletor, métricas e arquivos ativos. O histórico anterior permanece no ponto de restauração.

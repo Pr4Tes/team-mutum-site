@@ -19,6 +19,56 @@ function matchWindow(kind) {
   if (kind === 'previous') return [iso(new Date(Date.UTC(y,m-2,1))),iso(new Date(Date.UTC(y,m-1,0)))];
   return null;
 }
+const matchDateLabel = date => date.split('-').reverse().join('/');
+const matchResultLabel = {W:'Vitória', T:'Empate', L:'Derrota'};
+const newestMatchFirst = (a,b) => b.data.localeCompare(a.data) ||
+  (b.inicio_utc ?? '').localeCompare(a.inicio_utc ?? '');
+
+function summarizeMatchSample(rows) {
+  const kdRows = rows.filter(row => Number.isFinite(row.kills) && Number.isFinite(row.deaths));
+  const kills = kdRows.reduce((total,row) => total + row.kills,0);
+  const deaths = kdRows.reduce((total,row) => total + row.deaths,0);
+  const adrRows = rows.filter(row => Number.isFinite(row.adr_fonte) && row.rounds > 0);
+  const rounds = adrRows.reduce((total,row) => total + row.rounds,0);
+  const results = rows.filter(row => Object.hasOwn(matchResultLabel,row.resultado));
+  const wins = results.filter(row => row.resultado === 'W').length;
+  return {
+    kd: deaths ? kills / deaths : null,
+    adr: rounds ? adrRows.reduce((total,row) => total + row.adr_fonte * row.rounds,0) / rounds : null,
+    winrate: results.length ? 100 * wins / results.length : null,
+    kills, deaths, rounds, wins, kdCount: kdRows.length, adrCount: adrRows.length, resultCount: results.length,
+  };
+}
+
+function renderComparisonTables(players) {
+  const period = $('comparison-period');
+  const range = matchWindow(period.value);
+  const mode = $('comparison-mode').value;
+  const sampleLabel = range ? range.map(matchDateLabel).join(' a ') : 'Todo o histórico';
+  $('comparison-scope').textContent = matchLoaded
+    ? mode + ' · ' + sampleLabel + ' · Amostra por métrica abaixo de cada valor.'
+    : 'Histórico indisponível para comparação.';
+  const headings = ['Métrica', ...players.map(player => player.nome_oficial)];
+  matchesTable('comparison-profile', headings, ['rating','hours','ovr',...axes].map(key => [
+    metrics[key], ...players.map(player => num(value(player,key))),
+  ]));
+  if (!matchLoaded) return;
+  const samples = players.map(player => {
+    const rows = matchRows.filter(row => row.steam_id === player.steam_id && row.modalidade === mode &&
+      (!range || (row.data >= range[0] && row.data <= range[1])));
+    return {...summarizeMatchSample(rows), length: rows.length};
+  });
+  matchesTable('comparison', headings, [
+    ['Partidas no recorte', ...samples.map(sample => f.format(sample.length))],
+    ['ADR', ...samples.map(sample => num(sample.adr))],
+    ['Partidas com ADR', ...samples.map(sample => f.format(sample.adrCount))],
+    ['K/D', ...samples.map(sample => num(sample.kd))],
+    ['Partidas com K/D', ...samples.map(sample => f.format(sample.kdCount))],
+    ['Taxa de vitória', ...samples.map(sample => sample.winrate === null ? '—' : num(sample.winrate) + '%')],
+    ['Partidas com resultado', ...samples.map(sample => f.format(sample.resultCount))],
+  ]);
+}
+
 function matchesTable(id, headings, rows) {
   const container = $(id);
   container.replaceChildren();
@@ -280,11 +330,20 @@ function drawHomeKillBars(entries) {
 }
 function renderHomeStats() {
   const [start,end]=matchWindow('90days');
-  const date=value=>value.split('-').reverse().join('/');
+  const date=matchDateLabel;
   $('home-ranking-period').textContent='Premier · '+date(start)+' a '+date(end)+' · Todo o elenco';
   const names=new Map(list.map(player=>[player.steam_id,player.nome_oficial]));
   const rows=matchRows.filter(row=>names.has(row.steam_id)&&row.data>=start&&row.data<=end);
   const leaders=rankingFor(rows.filter(row=>row.modalidade==='Premier'),names,'kills');
+  const leader = leaders[0];
+  const tied = leader ? leaders.filter(row => row.score === leader.score).length : 0;
+  $('home-ranking-leader').textContent = leader ? tied > 1 ? 'Liderança empatada' : leader.name : 'Sem dados no recorte';
+  $('home-ranking-leader-detail').textContent = leader ? leader.label + ' abates' : '';
+  const last = [...matchRows].sort(newestMatchFirst)[0];
+  $('home-last-match').textContent = last?.mapa ?? 'Sem partida registrada';
+  $('home-last-match-detail').textContent = last ? [date(last.data), last.modalidade,
+    [matchResultLabel[last.resultado], /^([WTL])?\d+\s*:\s*\d+$/.test(last.placar ?? '') ? last.placar.replace(/^[WTL]/,'') : null].filter(Boolean).join(' ')
+  ].filter(Boolean).join(' · ') : '';
   matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map(row=>[
     leaders.findIndex(leader=>leader.score===row.score)+1,row.name,row.count,row.label,
   ]));
@@ -380,7 +439,12 @@ async function refreshMatches() {
     renderRoster();
     if (results[0].status==='fulfilled') updateRecentRoster(matchRows,...matchWindow('90days'));
     const options=new Set([...$('match-mode').options].map(e=>e.value));
-    for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
+    const comparisonModes = new Set([...$('comparison-mode').options].map(item => item.value));
+    for (const mode of [...new Set(matchRows.map(row => row.modalidade))].filter(Boolean).sort()) {
+      if (!options.has(mode)) option($('match-mode'),mode,mode);
+      if (!comparisonModes.has(mode)) option($('comparison-mode'),mode,mode);
+    }
+    renderComparison();
     renderHomeStats();
     renderMatches();
     if (results.some(result=>result.status==='rejected')) {
@@ -390,6 +454,9 @@ async function refreshMatches() {
   } catch {
     if (!matchLoaded) {
       $('match-summary').textContent='Histórico temporariamente indisponível.';
+      $('home-last-match').textContent='Histórico indisponível';
+      $('home-ranking-leader').textContent='Ranking indisponível';
+      renderComparison();
       $('home-kills-ranking').textContent='O ranking está temporariamente indisponível.';
       $('home-maps').textContent='Gráfico temporariamente indisponível.';
       $('home-player-kills').textContent='Gráfico temporariamente indisponível.';
