@@ -260,3 +260,8 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
   .home-highlights a{padding:.45rem .65rem;min-height:44px}
   .home-highlights a span,.home-highlights a small{font-size:.8rem}
 }
+
+@media(max-width:440px){
+  .comparison-controls{flex-direction:column;align-items:stretch}
+  .comparison-controls .control{flex:0 0 auto;margin:0;max-width:none}
+}
