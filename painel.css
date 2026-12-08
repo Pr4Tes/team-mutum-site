@@ -265,3 +265,50 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
   .comparison-controls{flex-direction:column;align-items:stretch}
   .comparison-controls .control{flex:0 0 auto;margin:0;max-width:none}
 }
+
+.home-highlights{grid-template-columns:1.35fr 1fr 1fr}
+#home-last-card{background:linear-gradient(130deg,#202d19,#11171a 72%);border-color:#557143}
+#home-last-card strong{font-size:1.3rem;letter-spacing:.02em}
+.home-last-result{display:flex;align-items:center;gap:.6rem;line-height:1.1}
+.home-last-result b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+#home-last-result:not(:empty){font-size:.82rem;padding:.25em .5em;border:1px solid currentColor;border-radius:.35rem}
+#home-last-result[data-result="W"]{color:#c5f6a0}
+#home-last-result[data-result="L"]{color:#ffada6}
+#home-last-result[data-result="T"]{color:#f4dc94}
+.coverage-list{display:grid;grid-template-columns:2fr 1fr;gap:.4rem .75rem}
+.coverage-list dd{margin:0;font-variant-numeric:tabular-nums}
+#sync-coverage h3{margin-bottom:.5rem}
+#player-stats .profile-metric{min-height:0;padding:.55rem .6rem;border-radius:9px}
+#player-stats .profile-metric h3{margin-bottom:.2rem}
+#player-stats .profile-metric p{margin:.2rem 0 0}
+#player-stats .profile-donut{display:none}
+#player-sample{margin:.4rem 0;padding:.45rem}
+#player-sample .control,.trend-controls .control{margin:0}
+.trend-panel{border-radius:9px;padding:.75rem;margin-top:.7rem}
+.trend-svg{max-height:340px}
+.trend-svg text{font-size:15px}
+.trend-hit{fill:transparent;cursor:pointer}
+.trend-point .trend-dot{pointer-events:none;fill:#b1e781}
+.trend-point[aria-pressed="true"] .trend-dot,.trend-point:focus-visible .trend-dot{fill:#eefbdc;stroke:#548036;stroke-width:4px;r:5px}
+#trend-selection{margin:.25rem 0 .55rem;padding:.4rem .55rem;border-left:2px solid #98d364;color:#eef2e8;overflow-wrap:anywhere}
+#trend-selection:empty{display:none}
+#comparison-profile td{white-space:normal}
+@media(max-width:620px){
+  .home-highlights{grid-template-columns:minmax(0,1fr)}
+  #player-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  #player-stats .profile-metric{padding:.4rem;overflow-wrap:anywhere}
+  #player-stats .profile-metric strong{font-size:1rem}
+  #player-stats .profile-metric p{font-size:.76rem}
+  #player-heading .player-identity{padding:.5rem}
+  .player-last-match{padding:.4rem 0;font-size:.88rem}
+  #player-sample select,.trend-controls select{min-height:44px}
+}
+
+#trend-chart .trend-svg{display:block;width:100%}
+#trend-summary,#player-scope{margin-bottom:.45rem}
+.trend-controls{margin-bottom:0}
+@media(max-width:620px){
+  #player-heading .player-name .secondary-action{padding:.3rem .55rem;margin-top:.2rem}
+  #player-overview .trend-panel h3{margin-bottom:.35rem}
+  #player-overview .trend-svg{margin-top:0}
+}

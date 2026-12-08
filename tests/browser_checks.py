@@ -2,6 +2,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import threading
 from pathlib import Path
 
@@ -32,8 +33,17 @@ def check(browser, url, output, baseline):
                 expect(page.locator('#home-sync')).not_to_have_text('Carregando…')
                 page.locator('.home-highlights a[href="#sincronizacao"]').click()
                 expect(page.locator('#sincronizacao')).to_be_in_viewport()
-                page.locator('.home-highlights a[href="#historico"]').click()
+                expect(page.locator('#browser-check')).to_contain_text('Cuiabá')
+                expect(page.locator('#sync-coverage')).to_contain_text('Partidas com identificador')
+                expect(page.locator('#sync-coverage')).to_contain_text('CSRep · registros da fonte')
+                expect(page.locator('#sync-coverage')).to_contain_text('Valve · registros da fonte')
+                expect(page.locator('#kpi-match-records')).to_contain_text('consolidados')
+                last_card = page.locator('#home-last-card')
+                expect(last_card).to_have_attribute('href', re.compile(r'^#historico/.+'))
+                last_card.click()
                 expect(page.locator('[data-page="historico"]')).to_be_visible()
+                expect(page.locator('.match-card-row[aria-expanded="true"]')).to_be_visible()
+                expect(page.locator('.match-card-teams:not([hidden]) table').first).to_be_visible()
                 page.evaluate("location.hash = 'inicio'")
                 expect(page.locator('[data-page="inicio"]')).to_be_visible()
                 expect(page.locator('#roster tbody tr, #roster > tr')).to_have_count(13)
@@ -74,6 +84,20 @@ def check(browser, url, output, baseline):
                         expect(page.locator('#trend-metric')).to_have_value('adr')
                         expect(page.locator('#trend-summary')).to_contain_text('partidas com dados')
                         expect(page.locator('#player-stats')).to_contain_text('partidas')
+                        profile_rating = page.locator('.player-ladder .premier-badge').inner_text()
+                        profile_rating_note = page.locator('.player-ladder small').inner_text()
+                        point = page.locator('.trend-point[tabindex="0"]')
+                        expect(point).to_have_count(1)
+                        point.focus()
+                        page.keyboard.press('ArrowLeft')
+                        expect(page.locator('.trend-point[aria-pressed="true"]')).to_be_focused()
+                        expect(page.locator('#trend-selection')).to_contain_text('ADR')
+                        page.locator('#trend-metric').select_option('rating')
+                        expect(page.locator('#trend-selection')).to_contain_text('CS Rating Premier')
+                        page.locator('#trend-metric').select_option('adr')
+                        page.locator('[data-profile-tab="matches"]').click()
+                        assert page.locator('#player-match-table tbody tr').count() >= 20
+                        page.locator('[data-profile-tab="overview"]').click()
                 if route == 'comparar':
                     assert page.locator('#checks input').count() > 0
                     page.locator('#checks input').first.check()
@@ -92,11 +116,41 @@ def check(browser, url, output, baseline):
                         page.locator('#comparison-mode').select_option('Premier')
                         page.locator('#comparison-period').select_option('7days')
                         assert total.inner_text() != premier_totals
+                        page.locator('#comparison-profile-details summary').click()
+                        expect(page.locator('#comparison-profile tbody tr').nth(0).locator('td').nth(1)).to_have_text(profile_rating)
+                        expect(page.locator('#comparison-profile tbody tr').nth(1).locator('td').nth(1)).to_have_text(profile_rating_note)
                 if not baseline and route in ('ficha', 'comparar') and width in (390,1920):
                     page.evaluate('window.scrollTo(0,0)')
-                    page.screenshot(path=output / f'{route}-{width}.png', animations='disabled')
+                    page.screenshot(path=output / f'{route}-{width}.png', animations='disabled', full_page=route=='ficha')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors, errors
+    if not baseline:
+        with browser.new_context() as context:
+            page = context.new_page()
+            page.route('**/partidas-valve.json', lambda route: route.fulfill(status=503))
+            page.goto(url)
+            expect(page.locator('#kpi-match-records')).to_contain_text('cobertura parcial')
+            expect(page.locator('#sync-coverage')).to_contain_text('Valve · registros da fonte')
+            expect(page.locator('#sync-coverage')).to_contain_text('Fonte indisponível')
+            expect(page.locator('#sync-coverage')).to_contain_text('CSRep · registros da fonte')
+            assert page.evaluate("matchRows.length === matchFeeds.CSRep.rows.length && matchRows.length > 0")
+            page.unroute('**/partidas-valve.json')
+            page.evaluate('refreshMatches()')
+            expect(page.locator('#kpi-match-records')).to_contain_text('consolidados')
+            page.route('**/partidas-valve.json', lambda route: route.fulfill(status=503))
+            page.evaluate('refreshMatches()')
+            expect(page.locator('#sync-coverage')).to_contain_text('última leitura preservada')
+            assert page.evaluate("""() => {
+                const player = {steam_id:'fixture', estatisticas_verificadas:{}, premier_rating_informado:
+                  {valor:11111,data:'2026-01-02',fonte:'Declaração'}};
+                const match = {steam_id:'fixture',modalidade:'Premier',rating_partida:12345,
+                  data:'2026-01-02',rating_fonte:'Demo Valve'};
+                const older = {...match,data:'2026-01-01',rating_partida:10000};
+                return latestPremierRating(player,[older,match]).value===12345 &&
+                  latestPremierRating(player,[match,older]).value===12345 &&
+                  latestPremierRating(player,[older]).kind==='reported' &&
+                  latestPremierRating({...player,premier_rating_informado:null},[])===null;
+            }""")
     (output / 'browser.json').write_text(json.dumps(stats, indent=2), encoding='utf-8')
     print(f'{len(stats)} resoluções verificadas')
 

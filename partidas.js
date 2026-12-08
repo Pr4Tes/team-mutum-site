@@ -2,6 +2,9 @@
 const matchControls = ['match-period','match-mode','match-player','demo-stat'];
 let matchRows = [];
 let matchLoaded = false;
+const matchFeeds = {CSRep: {rows:null,state:'loading'}, Valve: {rows:null,state:'loading'}};
+const matchCoveragePartial = () => Object.values(matchFeeds).some(feed => feed.state !== 'ready');
+const matchIdentity = row => row.match_id ?? (row.external_match_id ? row.fonte + ':' + row.external_match_id : null);
 let matchRefreshing = false;
 const days = 86400000;
 function matchWindow(kind) {
@@ -23,6 +26,31 @@ const matchDateLabel = date => date.split('-').reverse().join('/');
 const matchResultLabel = {W:'Vitória', T:'Empate', L:'Derrota'};
 const newestMatchFirst = (a,b) => b.data.localeCompare(a.data) ||
   (b.inicio_utc ?? '').localeCompare(a.inicio_utc ?? '');
+
+function latestPremierRating(player, rows = matchRows) {
+  const candidates = rows.filter(row => row.steam_id === player.steam_id && row.modalidade === 'Premier' &&
+    row.data && Number.isFinite(row.rating_partida)).map(row => ({
+      value: row.rating_partida, date: row.data, time: row.inicio_utc ?? '',
+      source: row.rating_fonte ?? row.fonte, kind: row.rating_fonte === 'Demo Valve' ? 'demo' : 'match',
+    }));
+  const reported = player.premier_rating_informado;
+  if (reported?.data && Number.isFinite(reported.valor)) {
+    candidates.push({value:reported.valor,date:reported.data,time:'',source:reported.fonte,kind:'reported'});
+  }
+  const priorities = {demo:2,reported:1,match:0};
+  candidates.sort((a,b) => b.date.localeCompare(a.date) || priorities[b.kind]-priorities[a.kind] ||
+    b.time.localeCompare(a.time) || (a.source ?? '').localeCompare(b.source ?? '') || b.value-a.value);
+  if (candidates.length) return candidates[0];
+  const historical = player.estatisticas_verificadas.premier_rating_ultimo_registro;
+  return Number.isFinite(historical) ? {value:historical,kind:'historical'} : null;
+}
+
+function premierRatingNote(rating) {
+  if (!rating) return 'Sem rating registrado';
+  if (!rating.date) return 'Base histórica · data sem registro';
+  return [rating.kind === 'reported' ? 'Informado' : null, rating.source, matchDateLabel(rating.date)]
+    .filter(Boolean).join(' · ');
+}
 
 function summarizeMatchSample(rows) {
   const kdRows = rows.filter(row => Number.isFinite(row.kills) && Number.isFinite(row.deaths));
@@ -46,12 +74,15 @@ function renderComparisonTables(players) {
   const mode = $('comparison-mode').value;
   const sampleLabel = range ? range.map(matchDateLabel).join(' a ') : 'Todo o histórico';
   $('comparison-scope').textContent = matchLoaded
-    ? mode + ' · ' + sampleLabel + ' · Amostra por métrica abaixo de cada valor.'
+    ? mode + ' · ' + sampleLabel + ' · Amostra por métrica abaixo de cada valor.' + (matchCoveragePartial() ? ' Cobertura parcial.' : '')
     : 'Histórico indisponível para comparação.';
   const headings = ['Métrica', ...players.map(player => player.nome_oficial)];
-  matchesTable('comparison-profile', headings, ['rating','hours','ovr',...axes].map(key => [
-    metrics[key], ...players.map(player => num(value(player,key))),
-  ]));
+  const ratings = players.map(player => latestPremierRating(player));
+  matchesTable('comparison-profile', headings, [
+    ['Último Rating Premier conhecido', ...ratings.map(rating => num(rating?.value))],
+    ['Fonte e data do Rating', ...ratings.map(premierRatingNote)],
+    ...['hours','ovr',...axes].map(key => [metrics[key], ...players.map(player => num(value(player,key)))]),
+  ]);
   if (!matchLoaded) return;
   const samples = players.map(player => {
     const rows = matchRows.filter(row => row.steam_id === player.steam_id && row.modalidade === mode &&
@@ -341,9 +372,12 @@ function renderHomeStats() {
   $('home-ranking-leader-detail').textContent = leader ? leader.label + ' abates' : '';
   const last = [...matchRows].sort(newestMatchFirst)[0];
   $('home-last-match').textContent = last?.mapa ?? 'Sem partida registrada';
-  $('home-last-match-detail').textContent = last ? [date(last.data), last.modalidade,
-    [matchResultLabel[last.resultado], /^([WTL])?\d+\s*:\s*\d+$/.test(last.placar ?? '') ? last.placar.replace(/^[WTL]/,'') : null].filter(Boolean).join(' ')
-  ].filter(Boolean).join(' · ') : '';
+  $('home-last-match-detail').textContent = last ? [date(last.data), last.modalidade].filter(Boolean).join(' · ') : '';
+  const score = $('home-last-score'), result = $('home-last-result');
+  score.textContent = /^([WTL])?\d+\s*:\s*\d+$/.test(last?.placar ?? '') ? last.placar.replace(/^[WTL]/,'') : '';
+  result.textContent = matchResultLabel[last?.resultado] ?? '';
+  result.dataset.result = last?.resultado ?? '';
+  if (typeof updateHomeScoreLink === 'function') updateHomeScoreLink();
   matchesTable('home-kills-ranking',['Posição','Jogador','Partidas com dados','Abates'],leaders.map(row=>[
     leaders.findIndex(leader=>leader.score===row.score)+1,row.name,row.count,row.label,
   ]));
@@ -351,7 +385,7 @@ function renderHomeStats() {
 
   const matches=new Map();
   for (const row of rows) {
-    const id=row.match_id??(row.external_match_id?row.fonte+':'+row.external_match_id:null);
+    const id=matchIdentity(row);
     if (id&&row.mapa) matches.set(id,row.mapa);
   }
   const mapCounts=new Map();
@@ -387,6 +421,7 @@ function renderMatches() {
   const scoreboard=[...totals].sort((a,b)=>(b[1].stats[0][0]-a[1].stats[0][0])||names.get(a[0]).localeCompare(names.get(b[0]),'pt-BR'));
   const label=range?`${formatDate(range[0])} a ${formatDate(range[1])}`:'Todo o histórico disponível';
   $('match-summary').textContent=filtered.length?`${label} · ${filtered.length} registros de jogador · Fontes: ${[...new Set(filtered.map(r=>r.fonte))].sort().join(', ')}.`:`${label} · Nenhum registro disponível para este filtro.`;
+  if (matchCoveragePartial()) $('match-summary').append(' Cobertura parcial por falha em uma fonte.');
   matchesTable('match-ranking',['Jogador','Registros','Abates','Mortes','Assistências','Primeiros abates','Empates','ADR'],scoreboard.map(([id,t])=>[names.get(id),t.count,...t.stats.map(([n,known])=>known?n:null),t.ties,t.rounds?num(t.damage/t.rounds):null]));
   matchesTable('match-rows',['Data','Jogador','Mapa','Modo','Placar','A/M/A','Primeiros abates','ADR','Impacto','Fonte'],[...filtered].sort((a,b)=>b.data.localeCompare(a.data)).map(r=>[formatDate(r.data),names.get(r.steam_id),r.mapa,r.modalidade,r.placar,fields.slice(0,3).map(k=>r[k]??'—').join(' / '),r.first_kills,r.adr_fonte==null?null:num(r.adr_fonte),r.weapon_kills?impactPoints(r):null,r.fonte]));
 }
@@ -405,8 +440,21 @@ async function refreshMatches() {
       readMatchRows('./partidas.json'),
       readMatchRows('./partidas-valve.json'),
     ]);
-    if (results.every(result=>result.status==='rejected')) throw new Error('Fontes indisponíveis');
-    const [rows,valveRows]=results.map(result=>result.value??[]);
+    results.forEach((result,index) => {
+      const feed = index === 0 ? matchFeeds.CSRep : matchFeeds.Valve;
+      if (result.status === 'fulfilled') {
+        feed.rows = result.value;
+        feed.state = 'ready';
+      } else {
+        feed.state = feed.rows ? 'preserved' : 'unavailable';
+      }
+    });
+    if (Object.values(matchFeeds).every(feed => feed.rows === null)) {
+      document.dispatchEvent(new Event('match-data'));
+      throw new Error('Fontes indisponíveis');
+    }
+    const rows = matchFeeds.CSRep.rows ?? [];
+    const valveRows = matchFeeds.Valve.rows ?? [];
     const overlaps = (existing, verified) =>
       existing.steam_id===verified.steam_id && existing.modalidade===verified.modalidade &&
       existing.mapa===verified.mapa && existing.placar===verified.placar &&
@@ -447,9 +495,6 @@ async function refreshMatches() {
     renderComparison();
     renderHomeStats();
     renderMatches();
-    if (results.some(result=>result.status==='rejected')) {
-      $('match-summary').append(' Uma das fontes está temporariamente indisponível.');
-    }
     if (typeof renderPlayerHub==='function') renderPlayerHub();
   } catch {
     if (!matchLoaded) {

@@ -24,7 +24,9 @@ async function renderSyncStatus() {
     ['Versão preparada para publicação', syncTime(publicacao)],
     ['Última tentativa de coleta Steam', syncTime(steam.ultima_tentativa)],
     ['Última coleta bem-sucedida da Steam', syncTime(steam.ultimo_sucesso)],
+    ['Última tentativa de coleta CSRep', syncTime(csrep.ultima_tentativa)],
     ['Última coleta bem-sucedida do CSRep', syncTime(csrep.ultimo_sucesso) ?? 'Histórico importado · horário sem registro'],
+    ['Última tentativa de importação Valve', syncTime(valve.ultima_tentativa)],
     ['Última importação da Valve', syncTime(valve.ultima_importacao) ?? 'Histórico importado · horário sem registro'],
     ['Novas partidas encontradas', novas_partidas],
     ['Jogadores consultados na Steam', steam.jogadores_consultados],
@@ -43,17 +45,33 @@ async function renderSyncStatus() {
   panel.replaceChildren(badge, details);
 }
 function renderSyncCoverage() {
-  const counts = [];
+  const panel = $('sync-coverage');
+  const details = node('dl',undefined,'coverage-list');
+  const counts = Object.entries(matchFeeds).map(([name,feed]) => [name + ' · registros da fonte',
+    feed.rows ? f.format(feed.rows.length) + (feed.state==='preserved'?' · última leitura preservada':'') :
+      feed.state==='loading'?'Carregando…':'Fonte indisponível']);
   if (matchLoaded) {
-    const identified = new Set(matchRows.map(row => row.match_id ?? (row.external_match_id ? row.fonte + ':' + row.external_match_id : null)).filter(Boolean));
-    const detailed = new Set(matchRows.filter(row => row.demo_match).map(row => row.match_id));
-    counts.push(identified.size + ' partidas com identificador',
-      matchRows.length + ' registros jogador-partida',
-      detailed.size + ' partidas com dados detalhados de demo');
+    const identified = new Set(matchRows.map(matchIdentity).filter(Boolean));
+    const unidentified = matchRows.filter(row => !matchIdentity(row)).length;
+    counts.push(['Histórico consolidado · registros jogador-partida',f.format(matchRows.length)],
+      ['Partidas com identificador',f.format(identified.size)],
+      ['Registros sem identificador de partida',f.format(unidentified)]);
+    const kpi = $('kpi-match-records');
+    kpi.replaceChildren(node('strong',f.format(matchRows.length)),node('span',matchCoveragePartial() ?
+      'Registros jogador-partida · cobertura parcial' : 'Registros jogador-partida consolidados'));
   }
-  if (officialScores) counts.push(Object.keys(officialScores).length + ' placares completos disponíveis');
-  const panel = document.getElementById('sync-coverage');
-  panel.textContent = counts.join(' · ');
+  counts.push(['Placares completos',officialScores ? f.format(Object.keys(officialScores).length) :
+    scoreLoadFailed?'Fonte indisponível':'Carregando…']);
+  for (const [label,value] of counts) details.append(node('dt',label),node('dd',value));
+  const warnings = [];
+  if (matchCoveragePartial() && Object.values(matchFeeds).some(feed => ['unavailable','preserved'].includes(feed.state))) {
+    warnings.push('Cobertura parcial: falha na leitura de uma ou mais fontes.');
+  }
+  if (matchRows.some(row => !matchIdentity(row))) {
+    warnings.push('Parte do histórico tem registros sem ID confirmado. O total de partidas únicas permanece desconhecido.');
+  }
+  panel.replaceChildren(node('h3','Cobertura dos dados'),details);
+  if (warnings.length) panel.append(node('p',warnings.join(' '),'muted'));
 }
 document.addEventListener('match-data', renderSyncCoverage);
 document.addEventListener('score-data', renderSyncCoverage);

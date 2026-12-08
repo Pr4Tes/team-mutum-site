@@ -24,7 +24,7 @@ main{padding-top:22px!important;padding-bottom:38px!important}.panel{background:
 #match-ranking{margin-bottom:12px}#partidas details{border:1px solid var(--rail);border-radius:8px;padding:12px 14px}#partidas summary{cursor:pointer;color:var(--gold);font-weight:750}#partidas details[open] summary{margin-bottom:12px}
 @media(max-width:620px){.hero{padding-top:26px}.panel{padding:14px}.controls{padding:10px;gap:8px}.controls .control{flex:1 1 135px;min-width:0}.section-nav a{padding:8px 10px;font-size:.87rem}th,td{padding:9px 8px}}
 </style>
-<link rel="stylesheet" href="painel.css?v=elenco-3">
+<link rel="stylesheet" href="painel.css?v=painel-3">
 <style>
 :root{--sidebar-wide:220px;--sidebar-icon:68px}
 [hidden]{display:none!important}
@@ -90,7 +90,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="hero-main"><div><p class="eyebrow">Counter-Strike 2</p><h1>Team <em>Mutum</em></h1></div>
 <img class="hero-logo" src="escudo-mutum.jpg" width="825" height="825" alt="Escudo oficial do Team Mutum"></div>
 <nav class="home-highlights" aria-label="Destaques do painel">
-<a href="#historico"><span>Última partida registrada</span><strong id="home-last-match">Carregando…</strong><small id="home-last-match-detail"></small></a>
+<a href="#historico" id="home-last-card"><span>Última partida registrada</span><strong id="home-last-match">Carregando…</strong><div class="home-last-result"><b id="home-last-score"></b><span id="home-last-result"></span></div><small id="home-last-match-detail"></small></a>
 <a href="#partidas"><span>Ranking Premier · 90 dias</span><strong id="home-ranking-leader">Carregando…</strong><small id="home-ranking-leader-detail"></small></a>
 <a href="#sincronizacao"><span>Status de sincronização</span><strong id="home-sync">Carregando…</strong><small id="home-sync-detail"></small></a>
 </nav>
@@ -113,7 +113,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="home-bar-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
 <p class="muted home-chart-note" id="home-kills-note"></p></article>
 </div></section>
-<section class="panel" id="sincronizacao"><h2>Status de sincronização</h2><div id="status-sync" aria-live="polite">Carregando…</div><div id="sync-coverage"></div></section>
+<section class="panel" id="sincronizacao"><h2>Status de sincronização</h2><p id="browser-check" class="muted">Verificação no navegador · Sem registro</p><div id="status-sync" aria-live="polite">Carregando…</div><div id="sync-coverage"></div></section>
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Elenco completo e amostra Premier dos últimos 90 dias. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todo o elenco</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label><label class="control">Atividade<select id="activity"><option value="">Todas</option><option value="ativo">Ativo</option><option value="pouco">Pouco ativo</option><option value="inativo">Inativo</option><option value="desconhecida">Desconhecida</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Tabela do elenco"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th><th>Atividade</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
@@ -146,12 +146,10 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <button type="button" data-profile-tab="matches" aria-pressed="false">Partidas</button>
 <button type="button" data-profile-tab="attributes" aria-pressed="false">Atributos</button>
 </div>
-<div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="20" selected>Últimas 20</option><option value="all">Todas as disponíveis</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
-<section id="player-overview"><p id="player-scope" class="muted"></p><div class="profile-metrics" id="player-stats"></div>
-<section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3>
+<section id="player-overview"><div class="profile-metrics" id="player-stats"></div><section class="trend-panel" aria-labelledby="trend-title"><h3 id="trend-title">Evolução nas partidas</h3><div id="trend-chart"></div><p id="trend-selection" class="muted" aria-live="polite"></p><p id="trend-summary" class="muted"></p><p id="player-scope" class="muted"></p><div id="player-sample" class="controls"><label class="control">Amostra<select id="player-match-limit"><option value="20" selected>Últimas 20</option><option value="all">Todas as disponíveis</option><option value="50">Últimas 50</option><option value="100">Últimas 100</option></select></label><label class="control">Modo<select id="player-mode"><option value="">Todos</option><option value="Premier">Premier</option></select></label></div>
 <div class="trend-controls"><label class="control">Gráfico<select id="trend-metric"><option value="adr">ADR por partida</option><option value="kd">K/D por partida</option><option value="rating">CS Rating Premier</option></select></label>
 <label class="trend-toggle"><input id="trend-line" type="checkbox" checked> Linha de tendência</label></div>
-<div id="trend-chart"></div><p id="trend-summary" class="muted"></p></section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
+</section><div class="profile-metrics profile-support" id="player-support-stats"></div></section>
 <section id="player-matches" hidden><div id="player-match-table" class="scroll"></div></section>
 <section id="player-attributes" hidden><div id="profile"></div><svg id="radar" role="img" aria-label="Radar dos atributos provisórios" class="radar" viewBox="0 0 280 240"></svg><p class="muted" id="radarNote"></p></section>
 </div></div></section>
@@ -298,7 +296,8 @@ $('kpis').replaceChildren();
 const c=data.cobertura;
 $('profile-source').textContent=data.ultima_atualizacao_perfis ? `Última atualização dos perfis públicos: ${new Date(data.ultima_atualizacao_perfis).toLocaleString('pt-BR',{timeZone:'America/Cuiaba',dateStyle:'short',timeStyle:'short'})}` : 'Perfis públicos aguardando a primeira atualização automática.';
 $('period').textContent=`Consulta de ${data.data_consulta.split('-').reverse().join('/')} · Recorte recente de 90 dias para Premier`;
-for(const [n,label] of [[c.steam_confirmados,'Steam IDs confirmados'],[c.registros_jogador_partida,'Registros de jogador em partidas'],[c.csrep_com_partidas,'Jogadores com partidas'],[c.notas_provisorias,'Notas provisórias']]){const card=node('div',undefined,'kpi');card.append(node('strong',f.format(n)),node('span',label));$('kpis').append(card);}
+for(const [n,label] of [[c.steam_confirmados,'Steam IDs confirmados'],[c.registros_jogador_partida,'Registros da base CSRep'],[c.csrep_com_partidas,'Jogadores com partidas'],[c.notas_provisorias,'Notas provisórias']]){const card=node('div',undefined,'kpi');if(label==='Registros da base CSRep') card.id='kpi-match-records';card.append(node('strong',f.format(n)),node('span',label));$('kpis').append(card);}
+if (typeof renderSyncCoverage === 'function') renderSyncCoverage();
 }
 renderCoverage();
 option($('sort'),'official','Ordem oficial');for(const [key,label] of Object.entries(metrics)){option($('sort'),key,label);option($('metric'),key,label);}
@@ -325,7 +324,9 @@ async function refreshPublishedStats() {
       list = next.jogadores;
       renderCoverage(); renderRoster(); renderChart(); renderProfile(); renderComparison();
     }
-    $('sync-status').textContent = `Base publicada verificada às ${new Date().toLocaleTimeString('pt-BR')} · Nova verificação em 2 minutos`;
+    const checked = new Date().toLocaleString('pt-BR',{timeZone:'America/Cuiaba',dateStyle:'short',timeStyle:'short'});
+    $('browser-check').textContent = 'Base lida pelo navegador em ' + checked + ' (Cuiabá).';
+    $('sync-status').textContent = 'O navegador consulta a base publicada a cada 2 minutos.';
   } catch {
     $('sync-status').textContent = 'A verificação falhou. Exibindo a última base disponível.';
   } finally {
@@ -335,9 +336,9 @@ async function refreshPublishedStats() {
 refreshPublishedStats();
 setInterval(refreshPublishedStats, refreshInterval);
 </script>
-<script src="partidas.js?v=elenco-2"></script>
-<script src="jogadores.js?v=elenco-2"></script>
-<script src="paineis.js?v=interface-4"></script>
+<script src="partidas.js?v=painel-3"></script>
+<script src="jogadores.js?v=painel-3"></script>
+<script src="paineis.js?v=painel-3"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','home-charts','sincronizacao','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
@@ -349,7 +350,8 @@ document.addEventListener('keydown',event=>{
 });
 function showPage() {
   const hash=location.hash.slice(1);
-  const route=routePages.some(page=>page.dataset.page===hash)?hash:'inicio';
+  const scoreRoute = hash.startsWith('historico/') && hash.length > 'historico/'.length;
+  const route=scoreRoute?'historico':routePages.some(page=>page.dataset.page===hash)?hash:'inicio';
   for (const page of routePages) page.hidden=page.dataset.page!==route;
   for (const link of document.querySelectorAll('.site-nav a')) {
     if (link.dataset.route===route) link.setAttribute('aria-current','page');
@@ -358,6 +360,13 @@ function showPage() {
   $(route==='comparar'?'compare-filters':'history-filters').append($('shared-match-filters'));
   if (homeAnchors.has(hash)) $(hash)?.scrollIntoView();
   else window.scrollTo(0,0);
+  if (!scoreRoute) handledScoreHash='';
+  if (scoreRoute) {
+    $('match-period').value='all';
+    $('match-mode').value='';
+    $('match-player').value='';
+    renderMatches();
+  }
   if (compactMedia.matches) setSidebar(true);
 }
 const sidebarToggle=$('sidebar-toggle');
@@ -374,6 +383,6 @@ sidebarToggle.addEventListener('click',()=>setSidebar(!document.body.classList.c
 window.addEventListener('hashchange',showPage);
 showPage();
 </script>
-<script src="sincronizacao.js?v=elenco-2" defer></script>
+<script src="sincronizacao.js?v=painel-3" defer></script>
 </body>
 </html>

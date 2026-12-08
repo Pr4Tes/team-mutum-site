@@ -1,5 +1,11 @@
 # Mudanças
 
+## Rating, cobertura e evolução
+
+- Regra compartilhada para selecionar o Rating Premier da ficha e da comparação, com fonte e data.
+- Cobertura por fonte e histórico consolidado na página inicial. Uma falha de leitura preserva a última resposta válida da sessão.
+- Placar completo acessível no cartão da última partida. Gráfico de evolução mais compacto, com seleção por toque e teclado e indicação da amostra.
+
 ## Início, perfis e comparação
 
 - Destaques na página inicial com última partida registrada, liderança Premier no recorte de 90 dias e situação da sincronização.
