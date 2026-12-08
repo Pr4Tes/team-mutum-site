@@ -141,6 +141,7 @@ fetch('./placares.json?v=lateral-placar-1').then(response=>{
   return response.json();
 }).then(data=>{
   officialScores=data;
+  document.dispatchEvent(new Event('score-data'));
   renderMatches();
 }).catch(()=>{
   officialScores={};

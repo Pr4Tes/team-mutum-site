@@ -1,0 +1,18 @@
+{
+  "steam": {
+    "ultima_tentativa": null,
+    "ultimo_sucesso": null,
+    "jogadores_consultados": null,
+    "resultados": {}
+  },
+  "csrep": {
+    "ultimo_sucesso": null,
+    "estado": "importacao_existente"
+  },
+  "valve": {
+    "ultima_importacao": null,
+    "estado": "importacao_existente"
+  },
+  "publicacao": null,
+  "novas_partidas": null
+}

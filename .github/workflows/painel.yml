@@ -1,54 +1,81 @@
 name: Atualizar e publicar painel
 on:
   schedule:
-    - cron: '2-59/5 * * * *'
+    - cron: '17 1,13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+
 permissions:
   contents: read
 concurrency:
-  group: painel-publico
+  group: painel-${{ github.event_name == 'pull_request' && github.ref || 'publico' }}
   cancel-in-progress: false
+
 jobs:
-  atualizar:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar Steam
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 coletar_publico.py
+      - name: Testar dados e coleta
+        run: |
+          mkdir -p test-results
+          set -o pipefail
+          python3 -m unittest discover -s tests -v 2>&1 | tee test-results/unit.log
+      - name: Preparar site
+        run: |
+          mkdir public
+          cp index.html painel.css escudo-mutum.jpg jogadores.js paineis.js partidas.js partidas.json partidas-valve.json placares.json estatisticas.json sincronizacao.js sincronizacao.json .nojekyll public/
+          python3 -c 'import json, pathlib; from coletar_publico import utc_now; p=pathlib.Path("public/sincronizacao.json"); d=json.loads(p.read_text()); d["publicacao"]=utc_now(); p.write_text(json.dumps(d))'
+      - name: Testar site no Chromium
+        run: |
+          python3 -m pip install playwright==1.65.3
+          python3 -m playwright install --with-deps chromium
+          python3 tests/browser_checks.py --root public
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-dos-testes
+          path: test-results
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: public
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        with:
+          name: snapshot-steam
+          path: |
+            estatisticas.json
+            sincronizacao.json
+
+  persistir:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: verificar
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: read
-    outputs:
-      publicar: ${{ steps.snapshot.outputs.publicar }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Consultar dados públicos
-        if: github.event_name != 'push'
-        env:
-          FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
-        run: python3 coletar_publico.py
-      - name: Versionar os dados e preparar publicação
-        id: snapshot
-        run: |
-          if ! git diff --quiet -- estatisticas.json partidas.json; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add estatisticas.json partidas.json
-            git commit -m 'Atualiza estatísticas públicas do elenco'
-            git push origin HEAD:main
-          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            echo 'publicar=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo 'publicar=true' >> "$GITHUB_OUTPUT"
-          mkdir public
-          cp index.html painel.css escudo-mutum.jpg jogadores.js paineis.js partidas.js partidas.json partidas-valve.json placares.json estatisticas.json .nojekyll public/
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.snapshot.outputs.publicar == 'true'
+      - uses: actions/download-artifact@v4
         with:
-          path: public
+          name: snapshot-steam
+      - run: |
+          if git diff --quiet -- estatisticas.json sincronizacao.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add estatisticas.json sincronizacao.json
+          git commit -m 'Atualiza perfis e status de sincronização'
+          git push origin HEAD:main
+
   publicar:
-    if: needs.atualizar.outputs.publicar == 'true'
-    needs: atualizar
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.verificar.result == 'success' && (needs.persistir.result == 'success' || needs.persistir.result == 'skipped') }}
+    needs: [verificar, persistir]
     runs-on: ubuntu-latest
     permissions:
       pages: write

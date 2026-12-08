@@ -232,3 +232,11 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
   .match-card-result{font-size:.75rem}
   .home-kill-bars li{grid-template-columns:minmax(77px,1fr) minmax(26px,1fr) 2.85rem;gap:5px}
 }
+
+#status-sync dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.35rem .8rem;margin-block:.75rem}
+#status-sync dd{margin:0}
+#status-sync [data-state]{border-inline-start:3px solid #a1a8ab;padding-inline-start:.65rem}
+#status-sync [data-state="green"]{border-color:#8bd352}
+#status-sync [data-state="yellow"]{border-color:#eac659}
+#status-sync [data-state="red"]{border-color:#ff8177}
+#sync-coverage{margin-top:.75rem}

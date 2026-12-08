@@ -8,7 +8,9 @@ function matchWindow(kind) {
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Cuiaba',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const [y,m] = today.split('-').map(Number);
   const iso = d => d.toISOString().slice(0,10);
-  if (kind === '90days') return [iso(new Date(Date.parse(today)-89*days)),today];
+  if (['7days','30days','90days'].includes(kind)) {
+    return [iso(new Date(Date.parse(today)-(parseInt(kind,10)-1)*days)),today];
+  }
   if (kind === 'week') {
     const d = new Date(`${today}T00:00:00Z`);
     return [iso(new Date(+d-((d.getUTCDay()+6)%7)*days)),today];
@@ -360,15 +362,22 @@ async function refreshMatches() {
       }
     }
     const verifiedRows=valveRows.map(row=>({...row,opening_deaths:openingDeaths.get(row.match_id+':'+row.steam_id)??0}));
+    const linkedRows=new Set();
     const enrichedRows=verifiedRows.map(row=>{
       const candidates=rows.filter(existing=>overlaps(existing,row));
-      const linked=candidates.length===1?candidates[0]:null;
+      const linked=candidates.length===1 && verifiedRows.filter(verified=>overlaps(candidates[0],verified)).length===1 ? candidates[0] : null;
+      if (linked) linkedRows.add(linked);
       return {...row,rating_partida:row.rating_partida??linked?.rating_partida,
         rating_fonte:row.rating_fonte??(Number.isFinite(linked?.rating_partida)?linked.fonte:null),
         ttd_ms:linked?.ttd_ms,preaim_graus:linked?.preaim_graus};
     });
-    matchRows=[...rows.filter(row=>!verifiedRows.some(verified=>overlaps(row,verified))), ...enrichedRows];
+    matchRows=[...rows.filter(row=>!linkedRows.has(row)), ...enrichedRows];
     matchLoaded=true;
+    document.dispatchEvent(new Event('match-data'));
+    for (const row of matchRows) {
+      if (row.data > (latestMatchByPlayer.get(row.steam_id) ?? '')) latestMatchByPlayer.set(row.steam_id,row.data);
+    }
+    renderRoster();
     if (results[0].status==='fulfilled') updateRecentRoster(matchRows,...matchWindow('90days'));
     const options=new Set([...$('match-mode').options].map(e=>e.value));
     for(const mode of [...new Set(matchRows.map(r=>r.modalidade))].sort()) if(!options.has(mode)) option($('match-mode'),mode,mode);
