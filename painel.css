@@ -287,7 +287,7 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
 .trend-panel{border-radius:9px;padding:.75rem;margin-top:.7rem}
 .trend-svg{max-height:340px}
 .trend-svg text{font-size:15px}
-.trend-hit{fill:transparent;cursor:pointer}
+.trend-svg .trend-hit{fill:transparent;cursor:pointer}
 .trend-point .trend-dot{pointer-events:none;fill:#b1e781}
 .trend-point[aria-pressed="true"] .trend-dot,.trend-point:focus-visible .trend-dot{fill:#eefbdc;stroke:#548036;stroke-width:4px;r:5px}
 #trend-selection{margin:.25rem 0 .55rem;padding:.4rem .55rem;border-left:2px solid #98d364;color:#eef2e8;overflow-wrap:anywhere}
@@ -304,7 +304,7 @@ select,input[type=search],.button{border-color:#41444e;background:#101115}
   #player-sample select,.trend-controls select{min-height:44px}
 }
 
-#trend-chart .trend-svg{display:block;width:100%}
+#trend-chart .trend-svg{display:block;width:100%;min-width:0;min-height:0}
 #trend-summary,#player-scope{margin-bottom:.45rem}
 .trend-controls{margin-bottom:0}
 @media(max-width:620px){
