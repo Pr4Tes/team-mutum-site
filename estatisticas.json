@@ -58,7 +58,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 4491.0,
+        "horas_acumuladas_app_730": 4493.0,
         "premier_rating_ultimo_registro": 15742,
         "faceit_elo": null
       },
@@ -274,7 +274,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3027.0,
+        "horas_acumuladas_app_730": 3029.0,
         "premier_rating_ultimo_registro": 24999,
         "faceit_elo": null
       },
@@ -387,7 +387,7 @@
         "faceit_elo": null
       },
       "premier_recente": null,
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/a3a1a8b7209802608588b4bbbb0bf88cfb5f13f2_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/a3a1a8b7209802608588b4bbbb0bf88cfb5f13f2_full.jpg",
       "steam_nivel": 7
     },
     {
@@ -431,7 +431,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3455.0,
+        "horas_acumuladas_app_730": 3458.0,
         "premier_rating_ultimo_registro": 15124,
         "faceit_elo": null
       },
@@ -441,7 +441,7 @@
         "kd": 1.2013,
         "winrate": 50.0
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/dc92d099aa919a51a3990722ee5d74fac0a5c521_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/dc92d099aa919a51a3990722ee5d74fac0a5c521_full.jpg",
       "steam_nivel": 23
     },
     {
@@ -485,7 +485,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 1670.0,
+        "horas_acumuladas_app_730": 1675.0,
         "premier_rating_ultimo_registro": 8995,
         "faceit_elo": 970.0
       },
@@ -495,7 +495,7 @@
         "kd": 0.569,
         "winrate": 35.7143
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/69f8522146c0098605569f222508173d799840b1_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/69f8522146c0098605569f222508173d799840b1_full.jpg",
       "steam_nivel": 10
     },
     {
@@ -549,7 +549,7 @@
         "kd": 0.3636,
         "winrate": 0.0
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/1ab3dc20d211cd6cd730faebb1ad50731688f689_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/1ab3dc20d211cd6cd730faebb1ad50731688f689_full.jpg",
       "steam_nivel": 8
     },
     {
@@ -593,7 +593,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5583.0,
+        "horas_acumuladas_app_730": 5585.0,
         "premier_rating_ultimo_registro": 17707,
         "faceit_elo": 1053.0
       },
@@ -603,7 +603,7 @@
         "kd": 0.8885,
         "winrate": 47.619
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/3ae0d4eb243fbf671bbe195a4a1257d963cec470_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/3ae0d4eb243fbf671bbe195a4a1257d963cec470_full.jpg",
       "steam_nivel": 10
     },
     {
@@ -647,7 +647,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 5952.0,
+        "horas_acumuladas_app_730": 5961.0,
         "premier_rating_ultimo_registro": 11252,
         "faceit_elo": null
       },
@@ -657,7 +657,7 @@
         "kd": 0.9172,
         "winrate": 45.1613
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/c2116719d67ecff03e03735f41fd7cde50fd964f_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/c2116719d67ecff03e03735f41fd7cde50fd964f_full.jpg",
       "steam_nivel": 11
     },
     {
@@ -711,9 +711,9 @@
         "kd": 0.125,
         "winrate": 0.0
       },
-      "steam_avatar": "https://avatars.akamai.steamstatic.com/e20756417f98e5097162561651539379d4bfa12c_full.jpg",
+      "steam_avatar": "https://avatars.fastly.steamstatic.com/e20756417f98e5097162561651539379d4bfa12c_full.jpg",
       "steam_nivel": 11
     }
   ],
-  "ultima_atualizacao_perfis": "2026-12-10T03:43:57+00:00"
+  "ultima_atualizacao_perfis": "2026-12-10T18:58:48+00:00"
 }
