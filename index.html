@@ -113,7 +113,7 @@ body.sidebar-compact{--sidebar-current:var(--sidebar-icon)}
 <div class="home-bar-content" id="home-player-kills"><p class="muted">Carregando abates…</p></div>
 <p class="muted home-chart-note" id="home-kills-note"></p></article>
 </div></section>
-<section class="panel" id="sincronizacao"><h2>Status de sincronização</h2><p id="browser-check" class="muted">Verificação no navegador · Sem registro</p><div id="status-sync" aria-live="polite">Carregando…</div><div id="sync-coverage"></div></section>
+<section class="panel" id="sincronizacao"><h2>Status de sincronização</h2><p id="browser-check" class="muted">Verificação no navegador · Sem registro</p><div id="status-sync" aria-live="polite">Carregando…</div><div id="sync-coverage"></div><h3>Importação Valve</h3><div id="valve-sync" aria-live="polite">Carregando…</div></section>
 <section class="panel" id="elenco" aria-labelledby="title-list"><h2 id="title-list">Elenco e ranking geral</h2><p class="muted">Elenco completo e amostra Premier dos últimos 90 dias. OVR e posição geral dependem de dados nos oito atributos.</p><details id="notas-guia"><summary>O que é a base da avaliação?</summary><p>Indica quanta evidência temos para as notas provisórias das cartas, como mira e impacto. <strong>Média</strong> indica que ao menos uma nota tem amostra maior e dados de comparação. <strong>Baixa</strong> indica que há somente notas com base limitada. <strong>Indisponível</strong> indica que ainda não há dados suficientes para atribuir uma nota. Abates, mortes e os demais números de partida são apresentados diretamente das fontes.</p></details><div class="controls"><label class="control">Buscar jogador<input id="query" type="search" placeholder="Nome ou Steam ID"></label><label class="control">Ordenar por<select id="sort"></select></label><label class="control">Cobertura<select id="coverage"><option value="all">Todo o elenco</option><option value="matches">Com partidas recentes</option><option value="notes">Com notas provisórias</option></select></label><label class="control">Atividade<select id="activity"><option value="">Todas</option><option value="ativo">Ativo</option><option value="pouco">Pouco ativo</option><option value="inativo">Inativo</option><option value="desconhecida">Desconhecida</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Tabela do elenco"><table><thead><tr><th>Jogador</th><th>Posição</th><th>OVR</th><th>N Premier 90 d</th><th>ADR Premier</th><th>K/D Premier</th><th>Steam (h)</th><th>Base da avaliação</th><th>Atividade</th></tr></thead><tbody id="roster"></tbody></table></div></section>
 <div class="two">
 <section class="panel" id="metricas" aria-labelledby="title-chart"><h2 id="title-chart">Comparação por métrica</h2><label class="control">Métrica<select id="metric"></select></label><p id="chartScope" class="muted"></p><div class="chart" id="chart"></div></section>
@@ -338,7 +338,7 @@ setInterval(refreshPublishedStats, refreshInterval);
 </script>
 <script src="partidas.js?v=painel-3"></script>
 <script src="jogadores.js?v=painel-3"></script>
-<script src="paineis.js?v=painel-3"></script>
+<script src="paineis.js?v=valve-1"></script>
 <script>
 const homeAnchors=new Set(['topo','partidas','home-charts','sincronizacao','elenco','metricas']);
 const routePages=[...document.querySelectorAll('[data-page]')];
@@ -383,6 +383,6 @@ sidebarToggle.addEventListener('click',()=>setSidebar(!document.body.classList.c
 window.addEventListener('hashchange',showPage);
 showPage();
 </script>
-<script src="sincronizacao.js?v=painel-3" defer></script>
+<script src="sincronizacao.js?v=valve-1" defer></script>
 </body>
 </html>

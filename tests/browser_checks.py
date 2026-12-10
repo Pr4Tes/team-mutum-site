@@ -34,6 +34,7 @@ def check(browser, url, output, baseline):
                 page.locator('.home-highlights a[href="#sincronizacao"]').click()
                 expect(page.locator('#sincronizacao')).to_be_in_viewport()
                 expect(page.locator('#browser-check')).to_contain_text('Cuiabá')
+                expect(page.locator('#valve-sync')).to_contain_text('Última publicação confirmada')
                 expect(page.locator('#sync-coverage')).to_contain_text('Partidas com identificador')
                 expect(page.locator('#sync-coverage')).to_contain_text('CSRep · registros da fonte')
                 expect(page.locator('#sync-coverage')).to_contain_text('Valve · registros da fonte')
