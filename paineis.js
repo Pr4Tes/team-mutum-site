@@ -22,7 +22,7 @@ function fillScoreboard(board,score) {
   for (const i of [score.own,1-score.own]) {
     const own=i===score.own;
     const panel=node('section',undefined,'match-sheet-team match-sheet-team--'+(own?'own':'opponent'));
-    const title=node('h4',own?'Equipe do Prates':'Equipe adversária');
+    const title=node('h4',own?'Equipe do elenco':'Equipe adversária');
     title.append(node('strong',String(score.score[i])));
     const box=node('div',undefined,'scroll');
     box.id=board.id+'-table-'+i;

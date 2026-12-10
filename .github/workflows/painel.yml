@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, auditoria-sincronizacao]
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
       - name: Preparar site
         run: |
           mkdir public
-          cp index.html painel.css escudo-mutum.jpg jogadores.js paineis.js partidas.js partidas.json partidas-valve.json placares.json estatisticas.json sincronizacao.js sincronizacao.json .nojekyll public/
+          cp index.html painel.css escudo-mutum.jpg jogadores.js paineis.js partidas.js partidas.json partidas-valve.json placares.json estatisticas.json sincronizacao.js sincronizacao.json valve-sync.json .nojekyll public/
           python3 -c 'import json, pathlib; from coletar_publico import utc_now; p=pathlib.Path("public/sincronizacao.json"); d=json.loads(p.read_text()); d["publicacao"]=utc_now(); p.write_text(json.dumps(d))'
       - name: Testar site no Chromium
         run: |

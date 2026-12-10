@@ -27,7 +27,7 @@ async function renderSyncStatus() {
     ['Última tentativa de coleta CSRep', syncTime(csrep.ultima_tentativa)],
     ['Última coleta bem-sucedida do CSRep', syncTime(csrep.ultimo_sucesso) ?? 'Histórico importado · horário sem registro'],
     ['Última tentativa de importação Valve', syncTime(valve.ultima_tentativa)],
-    ['Última importação da Valve', syncTime(valve.ultima_importacao) ?? 'Histórico importado · horário sem registro'],
+    ['Última importação manual da Valve', syncTime(valve.ultima_importacao) ?? 'Histórico importado · horário sem registro'],
     ['Novas partidas encontradas', novas_partidas],
     ['Jogadores consultados na Steam', steam.jogadores_consultados],
   ];
@@ -80,3 +80,35 @@ renderSyncStatus().catch(() => {
   document.getElementById('home-sync').textContent = 'Status indisponível';
   document.getElementById('status-sync').textContent = 'Status de sincronização temporariamente indisponível.';
 });
+
+async function renderValveSync() {
+  const panel = $('valve-sync');
+  try {
+    const response = await fetch('./valve-sync.json',{cache:'no-store'});
+    if (!response.ok) throw new Error('Dados indisponíveis');
+    const snapshot = await response.json();
+    const details = node('dl',undefined,'coverage-list');
+    const entries = [
+      ['Última busca por partidas',syncTime(snapshot.ultima_busca)],
+      ['Última partida encontrada na fila',syncTime(snapshot.ultima_partida_encontrada)],
+      ['Última partida processada',syncTime(snapshot.ultima_partida_processada)],
+      ['Último processamento',syncTime(snapshot.ultimo_processamento)],
+      ['Última publicação confirmada',syncTime(snapshot.ultima_publicacao_confirmada)],
+    ];
+    const warnings = [];
+    if (snapshot.publicacao_falhou) warnings.push('Falha anterior na publicação. Histórico preservado.');
+    if (snapshot.resolucao_falhou) warnings.push('Consulta dos replays indisponível.');
+    if (snapshot.resultado_busca === 'failure' || snapshot.resultado_busca === 'rate_limited') warnings.push('Busca Steam com falha ou limitação.');
+    if (snapshot.resultado_busca === 'ok' && snapshot.novas === 0) warnings.push('Nenhuma partida nova identificada na fila.');
+    if (snapshot.aguardando > 0) warnings.push(snapshot.aguardando+' aguardando demo.');
+    if (snapshot.falhas > 0) warnings.push(snapshot.falhas+' com falha e nova tentativa prevista.');
+    if (snapshot.processadas_pendentes > 0) warnings.push(snapshot.processadas_pendentes+' aguardando confirmação no site.');
+    for (const [label,value] of entries) details.append(node('dt',label),node('dd',value ?? 'Sem registro'));
+    panel.replaceChildren(details);
+    if (warnings.length) panel.append(node('p',warnings.join(' '),'muted'));
+  } catch {
+    panel.textContent = 'Estado da importação Valve indisponível.';
+  }
+}
+renderValveSync();
+setInterval(renderValveSync,120000);
