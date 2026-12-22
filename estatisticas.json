@@ -431,7 +431,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 3515.0,
+        "horas_acumuladas_app_730": 3517.0,
         "premier_rating_ultimo_registro": 15124,
         "faceit_elo": null
       },
@@ -550,7 +550,7 @@
         "winrate": 0.0
       },
       "steam_avatar": "https://avatars.akamai.steamstatic.com/1ab3dc20d211cd6cd730faebb1ad50731688f689_full.jpg",
-      "steam_nivel": 8
+      "steam_nivel": 10
     },
     {
       "numero": 11,
@@ -715,5 +715,5 @@
       "steam_nivel": 12
     }
   ],
-  "ultima_atualizacao_perfis": "2026-12-21T08:16:43+00:00"
+  "ultima_atualizacao_perfis": "2026-12-22T06:55:24+00:00"
 }
