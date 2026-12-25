@@ -485,7 +485,7 @@
         }
       },
       "estatisticas_verificadas": {
-        "horas_acumuladas_app_730": 1694.0,
+        "horas_acumuladas_app_730": 1695.0,
         "premier_rating_ultimo_registro": 8995,
         "faceit_elo": 970.0
       },
@@ -715,5 +715,5 @@
       "steam_nivel": 12
     }
   ],
-  "ultima_atualizacao_perfis": "2026-12-25T05:49:40+00:00"
+  "ultima_atualizacao_perfis": "2026-12-25T19:04:33+00:00"
 }
